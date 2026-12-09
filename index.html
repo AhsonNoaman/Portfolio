@@ -282,6 +282,7 @@ footer .num{font-size:11px;}
 .reveal.in.stagger>*:nth-child(4){transition-delay:.24s;}
 .reveal.in.stagger>*:nth-child(5){transition-delay:.31s;}
 .reveal.in.stagger>*:nth-child(6){transition-delay:.38s;}
+.reveal.in.stagger>*:nth-child(7){transition-delay:.45s;}
 
 /* ══ RESPONSIVE ═══════════════════════════════════════════════════════ */
 @media(max-width:1000px){
@@ -341,7 +342,7 @@ footer .num{font-size:11px;}
   <h1><span id="name-scramble">Ahson</span><br><em>Noaman</em></h1>
   <p class="tagline">Product and strategy on operational problems. Heading toward the teams that put software <strong>inside real operations</strong> and then measure whether it helped.</p>
       <div class="meta">
-        <span class="mchip live"><span class="dot"></span>Incoming PM, Data · Gemini</span>
+        <span class="mchip live"><span class="dot"></span>PM Intern, Data · Gemini</span>
         <span class="mchip">Prev. Strategy &amp; Ops · Uber</span>
         <span class="mchip">BBA '27 · Laurier</span>
       </div>
@@ -379,8 +380,8 @@ footer .num{font-size:11px;}
   <!-- ── SELECTED WORK ── -->
   <section id="work">
     <div class="section-label reveal">Selected work</div>
-    <h2 class="section-title reveal">Three systems, and the <em>evals that judged them.</em></h2>
-    <p class="section-sub reveal">Each one is a full build: a typed object model, an agent that can only reach data through it, and a measurement designed before the result was known. Two of the three returned findings that contradicted the premise I started with. Those are published as the headline rather than buried.</p>
+    <h2 class="section-title reveal">Four systems, and the <em>evals that judged them.</em></h2>
+    <p class="section-sub reveal">Each one is a full build: a typed object model, an agent that can only reach data through it, and a measurement designed before the result was known. Three of the four returned findings that contradicted the premise I started with. Those are published as the headline rather than buried.</p>
 
     <div class="dossiers">
 
@@ -613,6 +614,73 @@ footer .num{font-size:11px;}
         </div>
       </article>
 
+      <!-- ══ 04 SYBIL-DESK ══ -->
+      <article class="glass dossier reveal">
+        <div class="dsr-head">
+          <span class="dsr-idx num">04</span>
+          <h3 class="dsr-name">sybil-desk</h3>
+          <span class="dsr-kicker">Review desk for airdrop sybil clusters</span>
+          <div class="dsr-tags">
+            <span class="tg hot">Live</span><span class="tg">Eval run</span><span class="tg">SQL · Python</span>
+          </div>
+        </div>
+        <div class="dsr-body">
+          <div class="dsr-prose">
+            <p class="lead">A desk where a person decides whether a group of wallets is one operator farming an airdrop. It groups <span class="num">434,786</span> LayerZero users by the address that sent each one its first ETH, checks every group for two independent kinds of evidence, and queues the claims. Nothing is excluded until a named person applies an action whose preconditions pass.</p>
+            <p>The pipeline is plain SQL into DuckDB. On top of it sit an ontology of six object types and fourteen typed links, actions that check every named precondition and report each failure before anything is written, and a decision log that is only ever appended to. The agent gets three read-only tools and no way to apply anything. Its case brief is drafted by deterministic code, and the tests check that everything it cites exists.</p>
+
+            <div class="finding">
+              <div class="flabel">The premise test, and the ceiling</div>
+              <p>Sharing a funder turned out to be barely evidence: every member of every cluster is on LayerZero's lists at <span class="num">13.6%</span>, against <span class="num">12.1%</span> for everyone. Requiring wallets that were <strong>funded together and started together</strong> lifts that to <span class="num">35.0%</span>, against <span class="num">27.4%</span> where only one kind of evidence fires. The unflattering parts are published too: the biggest claim on the desk, five linked clusters and <span class="num">521</span> wallets, is <span class="num">18.0%</span> listed, and only <span class="num">8.4%</span> of what LayerZero listed sits in any cluster at all, because most of it was funded straight from exchanges.</p>
+            </div>
+
+            <div class="metrics">
+              <div class="metric"><div class="mv">434,786</div><div class="mk">Wallets, real data</div></div>
+              <div class="metric"><div class="mv">35.0%</div><div class="mk">Agreement, vs 12.1%</div></div>
+              <div class="metric"><div class="mv">22</div><div class="mk">Decisions recorded</div></div>
+              <div class="metric"><div class="mv">77</div><div class="mk">Tests, mypy strict</div></div>
+            </div>
+            <div class="repro"><span class="pr">$</span> make demo <span style="color:var(--fg-f)"># the whole desk on a synthetic fixture. no download.</span></div>
+            <div class="dsr-links">
+              <a class="lnk live magnetic" href="https://ahsonnoaman.github.io/sybil-desk/" target="_blank" rel="noopener">See every cluster ↗</a>
+              <a class="lnk magnetic" href="https://github.com/AhsonNoaman/sybil-desk" target="_blank" rel="noopener">Repository ↗</a>
+            </div>
+          </div>
+
+          <figure class="fig">
+            <figcaption>
+              <div class="fig-title">How often LayerZero listed what each policy flags</div>
+              <div class="fig-sub">Share of the flagged wallets on either of LayerZero's two lists, over the same 485 clusters. The dashed line is the rate across all 434,786 wallets.</div>
+            </figcaption>
+            <svg viewBox="0 0 320 200" role="img" aria-label="Horizontal bar chart. Flagging every member of every cluster: 13.6 percent listed. Clusters where exactly one evidence family fires: 27.4 percent. Both families, the desk's rule: 35.0 percent. Across all wallets: 12.1 percent.">
+              <line class="gl" x1="124" y1="30" x2="124" y2="176"/>
+              <line class="gl" x1="217" y1="30" x2="217" y2="176"/>
+              <line class="gl" x1="310" y1="30" x2="310" y2="176"/>
+              <g>
+                <text class="ax" x="118" y="55"  text-anchor="end">Shared funder alone</text>
+                <text class="ax" x="118" y="103" text-anchor="end">Exactly one family</text>
+                <text class="ax" x="118" y="147" text-anchor="end">Both families</text>
+                <text class="ax" x="118" y="157" text-anchor="end" fill="var(--accent)">the rule</text>
+              </g>
+              <g fill="var(--series-1)">
+                <path fill-opacity=".45" d="M124,46 L170.6,46 Q174.6,46 174.6,50 L174.6,54 Q174.6,58 170.6,58 L124,58 Z"/>
+                <path fill-opacity=".45" d="M124,94 L221.9,94 Q225.9,94 225.9,98 L225.9,102 Q225.9,106 221.9,106 L124,106 Z"/>
+                <path d="M124,142 L250.2,142 Q254.2,142 254.2,146 L254.2,150 Q254.2,154 250.2,154 L124,154 Z"/>
+              </g>
+              <line x1="169" y1="30" x2="169" y2="176" stroke="var(--fg-f)" stroke-width="1" stroke-dasharray="3 3"/>
+              <text class="ax" x="169" y="22" text-anchor="middle">all wallets 12.1%</text>
+              <text class="dl" x="179.6" y="55">13.6%</text>
+              <text class="dl" x="230.9" y="103">27.4%</text>
+              <text class="dl" x="259.2" y="151">35.0%</text>
+              <text class="ax" x="124" y="188" text-anchor="middle">0</text>
+              <text class="ax" x="217" y="188" text-anchor="middle">25</text>
+              <text class="ax" x="310" y="188" text-anchor="middle">50%</text>
+            </svg>
+            <div class="fig-note">Agreement, not accuracy: the lists are a second reviewer, not the truth. The rule's 95% interval, from resampling whole clusters, is <span class="num">25.9%</span> to <span class="num">44.3%</span>.</div>
+          </figure>
+        </div>
+      </article>
+
     </div>
   </section>
 
@@ -622,16 +690,25 @@ footer .num{font-size:11px;}
     <h2 class="section-title reveal">Where the <em>reps</em> came from.</h2>
     <div class="exp-list reveal stagger">
       <div class="glass exp next magnetic">
-        <div class="date">Fall 2026<br>Incoming</div>
+        <div class="date">2026</div>
         <div class="body">
           <div class="role">Product Manager Intern, Data</div>
           <div class="company">Gemini <span>· New York, NY</span></div>
-          <div class="desc">Joining the data team at the crypto and fintech exchange, on product for internal data platforms and the surfaces built on them.</div>
+          <div class="desc">Product for internal data platforms and the surfaces built on them, on the data team at the crypto and fintech exchange.</div>
         </div>
         <div class="tag">Product</div>
       </div>
-    <div class="glass exp magnetic">
-        <div class="date">May – Aug 2026</div>
+      <div class="glass exp magnetic">
+        <div class="date">2027<br>Incoming</div>
+        <div class="body">
+          <div class="role">Finance Intern</div>
+          <div class="company">1Password <span>· Remote</span></div>
+          <div class="desc">Joining the finance team, remotely, for the next academic term.</div>
+        </div>
+        <div class="tag">Finance</div>
+      </div>
+      <div class="glass exp magnetic">
+        <div class="date">2026</div>
         <div class="body">
           <div class="role">Strategy &amp; Operations Intern</div>
           <div class="company">Uber <span>· Toronto, ON</span></div>
@@ -640,7 +717,7 @@ footer .num{font-size:11px;}
         <div class="tag">Strategy</div>
       </div>
       <div class="glass exp magnetic">
-        <div class="date">Jan 2026 – Now</div>
+        <div class="date">2026 – Now</div>
         <div class="body">
           <div class="role">Head of Investments</div>
           <div class="company">Dorm <span>· Waterloo, ON</span></div>
