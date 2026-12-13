@@ -113,6 +113,7 @@ body.open .scrim{opacity:1;pointer-events:auto}
 .sheet h2 em{color:var(--red)}
 .sheet .lede{font:400 19px/1.5 var(--sans);color:#3a342b;max-width:34em;margin-bottom:34px}
 .sheet h3{font:400 30px/1 var(--serif);margin:0 0 6px}
+.sheet .sub{font:400 36px/1 var(--serif);margin:44px 0 10px}.sheet .sub em{color:var(--red)}
 .sheet p{font-size:15.5px;line-height:1.6;color:#3a342b;max-width:36em}
 .sheet p+p{margin-top:10px}
 .sheet strong{color:var(--ink);font-weight:600}
@@ -251,8 +252,8 @@ body.open .scrim{opacity:1;pointer-events:auto}
       <rect x="150" y="386" width="160" height="38" rx="7" fill="#d3d1cc" stroke="#a5a39e"/>
     </svg>
     <canvas id="scr" width="832" height="492" aria-hidden="true"></canvas><i class="notch" aria-hidden="true"></i>
-    <span class="prompt" aria-hidden="true">~/work $ 4 bets, each with a verdict<i></i></span>
-    <span class="tape"><b>01</b>the work</span><span class="sr">The work: what shipped, and four bets with their verdicts</span>
+    <span class="prompt" aria-hidden="true">~/work $ 20+ ideas → launch blockers, P1, P2<i></i></span>
+    <span class="tape"><b>01</b>the work</span><span class="sr">The work: what I shipped</span>
   </button>
 
   <!-- boarding pass: the route -->
@@ -269,7 +270,7 @@ body.open .scrim{opacity:1;pointer-events:auto}
         <text x="16" y="48">PASSENGER</text><text x="16" y="112">CLASS</text><text x="116" y="112">SEAT</text><text x="216" y="112">GATE</text>
       </g>
       <g font-family="JetBrains Mono,monospace" font-weight="700" font-size="12" fill="#1c1915">
-        <text x="86" y="48">NOAMAN / AHSON</text><text x="16" y="130">PRODUCT</text><text x="116" y="130">DATA</text><text x="216" y="130">2026</text>
+        <text x="86" y="48">NOAMAN / AHSON</text><text x="16" y="130">PRODUCT</text><text x="116" y="130">1A</text><text x="216" y="130">2026</text>
       </g>
       <g fill="#1c1915"><rect x="318" y="44" width="3" height="76"/><rect x="324" y="44" width="1.5" height="76"/><rect x="329" y="44" width="4" height="76"/><rect x="336" y="44" width="1.5" height="76"/><rect x="341" y="44" width="2.5" height="76"/><rect x="347" y="44" width="5" height="76"/><rect x="355" y="44" width="1.5" height="76"/><rect x="360" y="44" width="3" height="76"/><rect x="366" y="44" width="1.5" height="76"/><rect x="371" y="44" width="4" height="76"/><rect x="378" y="44" width="2" height="76"/><rect x="384" y="44" width="5" height="76"/><rect x="392" y="44" width="2" height="76"/></g>
       <text x="356" y="140" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" letter-spacing="1.5" fill="#5b5347">7 LEGS</text>
@@ -379,12 +380,22 @@ body.open .scrim{opacity:1;pointer-events:auto}
 <!-- ══ FILES ═══════════════════════════════════════════════ -->
 <section class="sheet" id="f-work" hidden role="dialog" aria-modal="true" aria-labelledby="h-work">
   <div class="file"><span>File 01 · the laptop</span><button data-close>put it back ✕</button></div>
-  <h2 id="h-work">Four bets, <em>four verdicts.</em></h2>
-  <p class="lede">Each build starts with a person and a decision they have to make, not with a model. Each was judged by a test written before the result was known. Three of the four came back against my own premise, and the product changed because of it.</p>
+  <h2 id="h-work">What I <em>shipped.</em></h2>
+  <p class="lede">I do the whole job: find the problem, size it, write the requirements, get Engineering, Legal and Compliance to yes, and stay until it launches. Five things from this year, then four I built on my own time.</p>
 
-  <article class="case"><div><div class="k">Shipped with real users</div><h3>At Uber and Gemini</h3></div><div class="big">2<small>airports live<br>with Uber Reserve</small></div>
-    <div class="body"><dl class="dl"><dt>Uber</dt><dd>Shipped Reserve airport pickup at Billy Bishop and Edmonton, working across product, legal and airport operations. Built a lead-intelligence tool now used by three business lines.</dd><dt>Gemini</dt><dd>Product for internal data platforms and the surfaces built on them.</dd></dl>
-    <div class="links"><button data-goto="route">The full route →</button></div></div></article>
+  <article class="case"><div><div class="k">Gemini · product manager intern</div><h3>Rebuilt the recovery service</h3></div><div class="big">8<small>person team,<br>I ran the standup</small></div>
+    <div class="body"><dl class="dl"><dt>Problem</dt><dd>When an account goes negative, or a card account turns out to be fraudulent, the exchange has to recover what it is owed. The service that does that was due a rebuild.</dd><dt>Owned</dt><dd>The PRD, the success metrics and the v1, v2, v3 roadmap that Engineering, Risk and Legal adopted as their 6 to 9 month plan. Sized the problem in SQL and sorted 20+ feature ideas into launch blockers, P1 and P2.</dd><dt>Shipped</dt><dd>Launched in November 2026. The collections strategy that follows it is what I am writing now.</dd></dl></div></article>
+  <article class="case"><div><div class="k">Gemini · credit card</div><h3>A new reward on the card, pitch to sign-off</h3></div><div class="big">7<small>open decisions closed<br>in one review</small></div>
+    <div class="body"><dl class="dl"><dt>Problem</dt><dd>A kind of reward the card had never offered.</dd><dt>Owned</dt><dd>Helped pitch it, then owned requirements and design: five customer and admin surfaces in Figma, the data model engineers build from, the edge cases, and the operations tool with dual-control approvals and a full audit trail.</dd><dt>Outcome</dt><dd>Taken through Engineering, Legal, Compliance and Marketing. Launch deck delivered after compliance review.</dd></dl></div></article>
+  <article class="case"><div><div class="k">Uber · strategy &amp; operations</div><h3>Reserve airport pickup</h3></div><div class="big">2<small>airports<br>launched</small></div>
+    <div class="body"><dl class="dl"><dt>Owned</dt><dd>Requirements, the rider experience with product and design, the pickup geofences, release criteria across legal and airport operations, and the test plan.</dd><dt>Shipped</dt><dd>Live at Billy Bishop and Edmonton.</dd></dl></div></article>
+  <article class="case"><div><div class="k">Uber · built solo</div><h3>A lead-intelligence tool for sales</h3></div><div class="big">3<small>sales teams,<br>every Monday</small></div>
+    <div class="body"><dl class="dl"><dt>Problem</dt><dd>Three sales teams were researching their accounts by hand every week.</dd><dt>Owned</dt><dd>Discovery interviews, requirements, the build with AI coding tools, and the production handoff.</dd><dt>Shipped</dt><dd>Runs unattended every Monday and surfaces expiring contracts and dropped RFPs.</dd></dl></div></article>
+  <article class="case"><div><div class="k">Uber · growth</div><h3>An acquisition experiment for Courier</h3></div><div class="big">A/B<small>designed, sized<br>and cleared</small></div>
+    <div class="body"><dl class="dl"><dt>Owned</dt><dd>Two customer segments, the redemption forecast, the sample sizes and the treatment split, then legal and French-language approval.</dd><dt>Found</dt><dd>The national model steering marketing spend was counting commuters as riders. Rebuilt it in SQL on where riders actually live.</dd></dl></div></article>
+
+  <h3 class="sub">On my own time: <em>four bets, four verdicts.</em></h3>
+  <p style="margin-bottom:22px">Each starts with a person and a decision, and was judged by a test written before the result was known. Three of the four came back against my own premise.</p>
 
   <article class="case"><div><div class="k">01 · support operations</div><h3>triage</h3></div><div class="big">0.22<small>calibration error<br>target was 0.02</small></div>
     <div class="body"><dl class="dl"><dt>Operator</dt><dd>A support lead deciding how much of the complaint queue can close without a person.</dd><dt>Decision</dt><dd>Close with an explanation, or escalate to someone who can grant relief.</dd><dt>The call</dt><dd>Not ready to ship. On 396,952 real CFPB complaints its confidence was miscalibrated, and no setting kept wrong closures under 10%. The deliverable became the curve that shows a support lead exactly that.</dd></dl>
@@ -416,20 +427,20 @@ body.open .scrim{opacity:1;pointer-events:auto}
 <section class="sheet" id="f-route" hidden role="dialog" aria-modal="true" aria-labelledby="h-route">
   <div class="file"><span>File 03 · the boarding pass</span><button data-close>put it back ✕</button></div>
   <h2 id="h-route">Toronto, Waterloo, <em>New York.</em></h2>
-  <p class="lede">Seven legs so far. Most recent first.</p>
-  <div class="leg"><div class="yr">2027</div><div class="dot"></div><div><div class="co">1Password · remote · incoming</div><h3>Finance Intern</h3><p>Joining the finance team for the next academic term.</p></div></div>
-  <div class="leg now"><div class="yr">2026</div><div class="dot"></div><div><div class="co">Gemini · New York</div><h3>Product Manager Intern, Data</h3><p>Product for internal data platforms and the surfaces built on them, on the data team at the crypto and fintech exchange.</p></div></div>
-  <div class="leg"><div class="yr">2026</div><div class="dot"></div><div><div class="co">Uber · Toronto</div><h3>Strategy &amp; Operations Intern</h3><p>Shipped Reserve airport pickup at Billy Bishop and Edmonton, working across product, legal and airport operations. Built an internal lead-intelligence tool now used by three business lines.</p></div></div>
-  <div class="leg"><div class="yr">2025–26</div><div class="dot"></div><div><div class="co">DormDAO · Waterloo</div><h3>Head of Investments</h3><p>See the notebook.</p></div></div>
+  <p class="lede">Seven legs.</p>
+<div class="leg now"><div class="yr">2026</div><div class="dot"></div><div><div class="co">Gemini · New York</div><h3>Product Manager Intern</h3><p>PM on an 8-person team. Led product for the rebuild of the recovery service through launch, and took a new credit-card reward from pitch to compliance sign-off.</p></div></div>
+  <div class="leg"><div class="yr">2026</div><div class="dot"></div><div><div class="co">Uber · Toronto</div><h3>Strategy &amp; Operations Intern</h3><p>Launched Reserve airport pickup at two airports, ran an acquisition experiment for Uber Courier end to end, and built a lead-intelligence tool three sales teams use every week.</p></div></div>
+  <div class="leg"><div class="yr">2027</div><div class="dot"></div><div><div class="co">1Password · remote</div><h3>Finance Intern</h3><p>Finance operations.</p></div></div>
+  <div class="leg"><div class="yr">2026</div><div class="dot"></div><div><div class="co">DormDAO · Waterloo</div><h3>Head of Investments</h3><p>See the notebook.</p></div></div>
   <div class="leg"><div class="yr">2025</div><div class="dot"></div><div><div class="co">Books Beyond</div><h3>Finance &amp; Operations Analyst</h3><p>Built the KPI dashboards and forecasting model the team now runs on, compressing the reporting cycle by 60%.</p></div></div>
-  <div class="leg"><div class="yr">2024</div><div class="dot"></div><div><div class="co">HotTakes · remote</div><h3>Business Development Intern</h3><p>Turned user research into 15 prioritised recommendations for the growth roadmap.</p></div></div>
+  <div class="leg"><div class="yr">2024</div><div class="dot"></div><div><div class="co">HotTakes · remote</div><h3>Business Development Intern</h3><p>Turned user feedback and behavioural data into 15+ prioritised requirements, user stories and acceptance criteria that shaped the V2 roadmap of a consumer app.</p></div></div>
   <div class="leg"><div class="yr">2022–23</div><div class="dot"></div><div><div class="co">ArenaX Labs · Toronto</div><h3>AI Operations &amp; Automation Analyst</h3><p>Wrote the Python pipelines that replaced manual operational workflows at a machine-learning games studio, cutting overhead by 70%.</p></div></div>
 </section>
 
 <section class="sheet" id="f-about" hidden role="dialog" aria-modal="true" aria-labelledby="h-about">
   <div class="file"><span>File 00 · the name tag</span><button data-close>put it back ✕</button></div>
   <h2 id="h-about">Hello. <em>I'm Ahson.</em></h2>
-  <p class="lede">I work on product for data platforms at Gemini, and before that on strategy and operations at Uber. I am finishing a BBA at Wilfrid Laurier in 2027.</p>
+  <p class="lede">I am a product manager intern at Gemini, where I led product for a service rebuild through launch and took a new credit-card reward from pitch to compliance sign-off. Before that, strategy and operations at Uber. I am finishing a BBA with a minor in computer science at Wilfrid Laurier.</p>
   <p>The work I want sits between two jobs. <strong>Product</strong>: deciding what gets built and for whom. <strong>AI strategy and deployment</strong>: sitting with the people who run an operation, finding the one decision software could actually improve, and then proving whether it did.</p>
   <p>I build with AI every day, and it is how everything on the laptop got made: Claude Code and Cursor doing most of the typing, me deciding what to build and how it gets judged.</p>
   <p>Everything on this desk is mine: the projects, the route, the bad poker hand. Move the lamp around.</p>
@@ -549,32 +560,29 @@ addEventListener('keydown', e => {
 /* ── email, assembled at runtime ── */
 (() => { const a = ['ahson', 'noaman'].join('') + '@' + ['gmail', 'com'].join('.'); const m = $('#mail'); m.href = 'mailto:' + a; m.textContent = a; })();
 
-/* ── the laptop screen: clusters from sybil-desk, drawn live ── */
+/* ── the laptop screen: a backlog being sorted into a roadmap ── */
 (() => {
-  const c = scr.getContext('2d'), W = scr.width, H = scr.height;
-  let seed = 20240501; const rnd = () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
-  const cl = [];
-  for (let i = 0; i < 22; i++) {
-    const n = 10 + Math.floor(rnd() ** 2.2 * 70), listed = rnd() < .3 ? rnd() : rnd() * .08;
-    cl.push({ x: 60 + rnd() * (W - 120), y: 50 + rnd() * (H - 150), n, R: 14 + Math.sqrt(n) * 5.5, ph: rnd() * 6.28, sp: .1 + rnd() * .25,
-      seeds: Array.from({ length: n }, (_, k) => ({ a: k / n * 6.283 + rnd() * .1, r: .55 + rnd() * .45, hit: rnd() < listed })) });
-  }
+  const c = scr.getContext('2d'), W = scr.width, H = scr.height, cols = ['BACKLOG', 'V1 · LAUNCH', 'V2', 'V3'], cw = 186, x0 = 28, gap = 12;
+  const tint = ['#e2513f', '#f1d56b', '#6fd3b4'], tag = ['P0', 'P1', 'P2'], slot = [0, 0, 0];
+  const cards = [0, 1, 0, 2, 1, 0, 0, 2, 1, 0, 1, 2].map((p, i) => ({ p, w: .45 + (i * 37 % 50) / 100, s: slot[p]++ }));
+  const T = 700, total = cards.length * T + 4200;
+  const rr = (x, y, w, h, r) => { c.beginPath(); c.roundRect(x, y, w, h, r); };
   function draw(t) {
+    const u = RM ? total - 1000 : t % total;
     c.fillStyle = '#06090a'; c.fillRect(0, 0, W, H);
-    for (const k of cl) {
-      const rot = k.ph + t * k.sp * .0004, br = 1 + Math.sin(t * .0008 + k.ph) * .04;
-      c.lineWidth = 1;
-      for (const s of k.seeds) {
-        const x = k.x + Math.cos(s.a + rot) * k.R * s.r * br, y = k.y + Math.sin(s.a + rot) * k.R * s.r * br;
-        c.strokeStyle = s.hit ? 'rgba(196,55,43,.5)' : 'rgba(111,211,180,.22)';
-        c.beginPath(); c.moveTo(k.x, k.y); c.lineTo(x, y); c.stroke();
-        c.fillStyle = s.hit ? '#e2513f' : '#6fd3b4'; c.beginPath(); c.arc(x, y, s.hit ? 2.6 : 2, 0, 6.283); c.fill();
-      }
-      c.fillStyle = '#efe6d2'; c.beginPath(); c.arc(k.x, k.y, 3.2, 0, 6.283); c.fill();
-    }
+    cols.forEach((n, i) => { const x = x0 + i * (cw + gap); c.font = '500 15px "JetBrains Mono", monospace'; c.fillStyle = 'rgba(111,211,180,.8)'; c.fillText(n, x + 2, 40); c.fillStyle = 'rgba(111,211,180,.07)'; rr(x, 54, cw, 346, 8); c.fill(); });
+    cards.forEach((k, i) => {
+      const e = Math.min(1, Math.max(0, (u - 600 - i * T) / 620)), m = e * e * (3 - 2 * e);
+      const ax = x0 + 8, ay = 64 + i * 27, bx = x0 + (k.p + 1) * (cw + gap) + 8, by = 64 + k.s * 27;
+      const x = ax + (bx - ax) * m, y = ay + (by - ay) * m - Math.sin(m * Math.PI) * 16;
+      c.fillStyle = '#17231f'; rr(x, y, cw - 16, 22, 5); c.fill();
+      c.fillStyle = tint[k.p]; rr(x + 6, y + 5, 30, 12, 3); c.fill();
+      c.fillStyle = '#06090a'; c.font = '700 9px "JetBrains Mono", monospace'; c.fillText(tag[k.p], x + 14, y + 14.5);
+      c.fillStyle = 'rgba(239,230,210,.5)'; rr(x + 44, y + 8, (cw - 72) * k.w, 6, 3); c.fill();
+    });
     if (!RM) requestAnimationFrame(draw);
   }
-  requestAnimationFrame(draw);
+  document.fonts?.ready.then(() => requestAnimationFrame(draw)) ?? requestAnimationFrame(draw);
 })();
 </script>
 </body>
