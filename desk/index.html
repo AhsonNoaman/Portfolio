@@ -81,6 +81,12 @@ a{color:inherit}
 body.room .dark{opacity:.18}
 body.room .warm{opacity:.5}
 
+/* the net: every object on the desk is a node; signals run between them */
+#net{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen;transition:opacity .9s}
+body.room #net{opacity:.6}
+.tape{transition:background .5s,box-shadow .5s}
+.obj.ping .tape{background:#123a31;box-shadow:0 0 14px rgba(111,211,180,.55),inset 0 0 0 1px rgba(111,211,180,.5);transition-duration:.08s}
+
 /* ── chrome: title strip, switch, readout ───────────────── */
 .title{--x:56;--y:40;--w:380;--r:-1.5deg}
 .hud{position:fixed;left:18px;bottom:14px;font:500 11px/1.5 var(--mono);letter-spacing:.08em;color:rgba(239,230,210,.55);text-transform:uppercase;pointer-events:none}
@@ -369,9 +375,10 @@ body.open .scrim{opacity:1;pointer-events:auto}
 
 <div class="warm" aria-hidden="true"></div>
 <div class="dark" aria-hidden="true"></div>
+<canvas id="net" aria-hidden="true"></canvas>
 
 <a class="formal" href="../">the formal version ↗</a>
-<div class="hud" aria-hidden="true">lamp <em id="hx">0800</em> · <em id="hy">0380</em> &nbsp;/&nbsp; move the light · pick things up · drag them around</div>
+<div class="hud" aria-hidden="true">lamp <em id="hx">0800</em> · <em id="hy">0380</em> &nbsp;/&nbsp; net <em id="hn">00</em> nodes &nbsp;/&nbsp; move the light · pick things up · drag them around</div>
 <button class="switch" id="sw" aria-pressed="false"><span>room lights</span><i></i></button>
 
 <div class="scrim" id="scrim"></div>
@@ -431,6 +438,7 @@ body.open .scrim{opacity:1;pointer-events:auto}
   <h2 id="h-about">Hello. <em>I'm Ahson.</em></h2>
   <p class="lede">I work on product for data platforms at Gemini, and before that on strategy and operations at Uber. I am finishing a BBA at Wilfrid Laurier in 2027.</p>
   <p>The work I want sits between two jobs. <strong>Product</strong>: deciding what gets built and for whom. <strong>AI strategy and deployment</strong>: sitting with the people who run an operation, finding the one decision software could actually improve, and then proving whether it did.</p>
+  <p>I build with AI every day, and it is how everything on the laptop got made: Claude Code and Cursor doing most of the typing, me deciding what to build and how it gets judged. The lines running across this desk are the same idea. Every object is a node, and the laptop talks to all of them.</p>
   <p>Everything on this desk is mine: the projects, the route, the bad poker hand. Move the lamp around.</p>
   <p style="margin-top:22px"><span class="stamp">Open to product and AI strategy roles · summer 2027</span></p>
 </section>
@@ -544,6 +552,73 @@ addEventListener('keydown', e => {
     else if (!e.shiftKey && document.activeElement === z) { a.focus(); e.preventDefault(); }
   }
 });
+
+/* ── the net: objects are nodes, the gaps hold hidden ones, pulses walk the edges ── */
+(() => {
+  const cv = $('#net'), c = cv.getContext('2d'), lap = objs.indexOf($('#laptop'));
+  let W, H, D, hid = [], edges = [], adj = [], pulses = [], last = 0, acc = 0;
+  const mid = r => [r.left + r.width / 2, r.top + r.height / 2];
+  function build() {
+    D = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * D; cv.height = H * D;
+    const sb = stage.getBoundingClientRect(), R = objs.map(o => o.getBoundingClientRect());
+    let seed = 11; const rnd = () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
+    hid = []; const step = Math.max(sb.width / 9, 84);
+    for (let y = sb.top + step * .5; y < sb.bottom; y += step) for (let x = sb.left + step * .5; x < sb.right; x += step) {
+      const px = x + (rnd() - .5) * step * .7, py = y + (rnd() - .5) * step * .7;
+      if (R.some(r => px > r.left - 16 && px < r.right + 16 && py > r.top - 16 && py < r.bottom + 16)) continue;
+      hid.push({ fx: (px - sb.left) / sb.width, fy: (py - sb.top) / sb.height, a: 0 });
+    }
+    const n = objs.length, P = [...R.map(mid), ...hid.map(h => [sb.left + h.fx * sb.width, sb.top + h.fy * sb.height])];
+    const near = (i, from, k) => P.map((q, j) => [Math.hypot(q[0] - P[i][0], q[1] - P[i][1]), j]).filter(d => d[1] >= from && d[1] !== i).sort((a, b) => a[0] - b[0]).slice(0, k).map(d => d[1]);
+    const set = new Set(); const link = (a, b) => set.add(a < b ? a + ':' + b : b + ':' + a);
+    for (let i = 0; i < n; i++) near(i, n, i === lap ? 5 : 2).forEach(j => link(i, j));
+    for (let i = n; i < P.length; i++) near(i, n, 3).forEach(j => link(i, j));
+    edges = [...set].map(k => k.split(':').map(Number)); adj = P.map(() => []);
+    edges.forEach(([a, b]) => { adj[a].push(b); adj[b].push(a); }); pulses = [];
+    $('#hn').textContent = String(P.length).padStart(2, '0');
+  }
+  const fire = (from, hot) => { if (adj[from]?.length && pulses.length < 60) pulses.push({ a: from, b: adj[from][Math.random() * adj[from].length | 0], t: 0, hops: 4 + (Math.random() * 5 | 0), hot }); };
+  objs.forEach((o, i) => { const go = () => { for (let k = 0; k < 3; k++) fire(i, true); }; o.addEventListener('pointerenter', go); o.addEventListener('focus', go); o.addEventListener('pointerup', () => setTimeout(build, 400)); });
+  addEventListener('resize', build); document.fonts?.ready.then(build); build();
+  function draw(now) {
+    const dt = Math.min(50, now - last); last = now;
+    const sb = stage.getBoundingClientRect(), R = objs.map(o => o.getBoundingClientRect()), n = objs.length;
+    const P = [...R.map(mid), ...hid.map(h => [sb.left + h.fx * sb.width, sb.top + h.fy * sb.height])];
+    c.setTransform(D, 0, 0, D, 0, 0); c.clearRect(0, 0, W, H); c.save();
+    c.beginPath(); c.rect(0, 0, W, H); R.forEach(r => c.rect(r.left + 8, r.top + 8, Math.max(0, r.width - 16), Math.max(0, r.height - 16))); c.clip('evenodd');   // lines run under the objects
+    const reach = Math.max(W, H) * .34, lit = (x, y) => Math.max(0, 1 - Math.hypot(x - lx, y - ly) / reach);
+    c.lineWidth = 1;
+    for (const [a, b] of edges) {
+      const k = lit((P[a][0] + P[b][0]) / 2, (P[a][1] + P[b][1]) / 2);
+      c.strokeStyle = `rgba(111,211,180,${(.07 + .3 * k).toFixed(3)})`; c.beginPath(); c.moveTo(P[a][0], P[a][1]); c.lineTo(P[b][0], P[b][1]); c.stroke();
+    }
+    hid.forEach((h, i) => {
+      const [x, y] = P[n + i], k = lit(x, y); h.a *= .93;
+      c.fillStyle = `rgba(111,211,180,${Math.min(1, .16 + .5 * k + h.a).toFixed(3)})`; c.beginPath(); c.arc(x, y, 1.8 + h.a * 2.2, 0, 6.283); c.fill();
+      c.strokeStyle = `rgba(111,211,180,${(.08 + .25 * k + h.a * .5).toFixed(3)})`; c.beginPath(); c.arc(x, y, 5, 0, 6.283); c.stroke();
+    });
+    if (!RM) {
+      acc += dt; if (acc > 420) { acc = 0; fire(lap, false); }                    // the laptop keeps talking to the desk
+      pulses = pulses.filter(p => {
+        const A = P[p.a], B = P[p.b]; if (!A || !B) return false;
+        p.t += dt * .34 / Math.max(40, Math.hypot(B[0] - A[0], B[1] - A[1]));
+        for (let s = 0; s < 5; s++) {
+          const t = Math.max(0, p.t - s * .045), x = A[0] + (B[0] - A[0]) * t, y = A[1] + (B[1] - A[1]) * t;
+          c.fillStyle = p.hot ? `rgba(255,214,150,${.95 - s * .19})` : `rgba(160,240,215,${.9 - s * .18})`;
+          c.beginPath(); c.arc(x, y, 2.3 - s * .32, 0, 6.283); c.fill();
+        }
+        if (p.t < 1) return true;
+        if (p.b >= n) hid[p.b - n].a = 1;
+        else if (p.b !== lap) { const o = objs[p.b]; o.classList.add('ping'); setTimeout(() => o.classList.remove('ping'), 380); return false; }
+        if (--p.hops <= 0) return false;
+        const nx = adj[p.b].filter(j => j !== p.a); if (!nx.length) return false;
+        p.a = p.b; p.b = nx[Math.random() * nx.length | 0]; p.t = 0; return true;
+      });
+    }
+    c.restore(); requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
 
 /* ── email, assembled at runtime ── */
 (() => { const a = ['ahson', 'noaman'].join('') + '@' + ['gmail', 'com'].join('.'); const m = $('#mail'); m.href = 'mailto:' + a; m.textContent = a; })();
