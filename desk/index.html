@@ -4,7 +4,22 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Ahson Noaman · the desk</title>
-<meta name="description" content="Ahson Noaman's desk, from above. Product and AI strategy. Move the lamp, pick things up." />
+<meta name="description" content="Product manager. What I shipped at Gemini and Uber, four things I built on my own time, and everything else on the desk. Move the lamp, pick things up." />
+<link rel="canonical" href="https://ahsonnoaman.com/desk/" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2324170f'/><g transform='rotate(-6 32 32)'><rect x='13' y='13' width='38' height='38' rx='2' fill='%23f1d56b'/><path d='M19 27h22M19 35h16' stroke='%231c1915' stroke-width='3' stroke-linecap='round'/><path d='M19 43h19' stroke='%23c4372b' stroke-width='3' stroke-linecap='round'/></g></svg>" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Ahson Noaman" />
+<meta property="og:title" content="Ahson Noaman's desk" />
+<meta property="og:description" content="Product manager. What I shipped at Gemini and Uber, four things I built on my own time, and everything else on the desk. Move the lamp, pick things up." />
+<meta property="og:url" content="https://ahsonnoaman.com/desk/" />
+<meta property="og:image" content="https://ahsonnoaman.com/desk/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="A desk seen from above in lamplight: a MacBook Air showing a roadmap board, a trading notebook, a boarding pass from Toronto to Waterloo to New York, a phone, poker cards, horror ticket stubs, a trail map and a weight plate." />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Ahson Noaman's desk" />
+<meta name="twitter:description" content="Product manager. What I shipped at Gemini and Uber, four things I built on my own time, and everything else on the desk. Move the lamp, pick things up." />
+<meta name="twitter:image" content="https://ahsonnoaman.com/desk/og.png" />
 <meta name="theme-color" content="#0b0806" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -21,6 +36,7 @@
   --hand:"Nanum Pen Script","Bradley Hand",cursive;
   --lx:50vw; --ly:38vh; --lr:44vmax;
   --ex:50vw; --ey:30vh; --px:80vw; --py:40vh;
+  --ew:21vmax; --eh:15vmax; --pw:9vmax; --ph:11vmax;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
@@ -68,13 +84,13 @@ a{color:inherit}
 .dark{position:fixed;inset:0;pointer-events:none;background:#050302;opacity:.95;transition:opacity .9s;
   -webkit-mask-image:
     radial-gradient(circle var(--lr) at var(--lx) var(--ly),transparent 0,transparent 16%,rgba(0,0,0,.55) 42%,#000 78%),
-    radial-gradient(ellipse 21vmax 15vmax at var(--ex) var(--ey),rgba(0,0,0,.30) 0,rgba(0,0,0,.82) 55%,#000 100%),
-    radial-gradient(ellipse 9vmax 11vmax at var(--px) var(--py),rgba(0,0,0,.45) 0,#000 100%);
+    radial-gradient(ellipse var(--ew) var(--eh) at var(--ex) var(--ey),rgba(0,0,0,.30) 0,rgba(0,0,0,.82) 55%,#000 100%),
+    radial-gradient(ellipse var(--pw) var(--ph) at var(--px) var(--py),rgba(0,0,0,.45) 0,#000 100%);
   -webkit-mask-composite:source-in;
   mask-image:
     radial-gradient(circle var(--lr) at var(--lx) var(--ly),transparent 0,transparent 16%,rgba(0,0,0,.55) 42%,#000 78%),
-    radial-gradient(ellipse 21vmax 15vmax at var(--ex) var(--ey),rgba(0,0,0,.30) 0,rgba(0,0,0,.82) 55%,#000 100%),
-    radial-gradient(ellipse 9vmax 11vmax at var(--px) var(--py),rgba(0,0,0,.45) 0,#000 100%);
+    radial-gradient(ellipse var(--ew) var(--eh) at var(--ex) var(--ey),rgba(0,0,0,.30) 0,rgba(0,0,0,.82) 55%,#000 100%),
+    radial-gradient(ellipse var(--pw) var(--ph) at var(--px) var(--py),rgba(0,0,0,.45) 0,#000 100%);
   mask-composite:intersect}
 .warm{position:fixed;inset:0;pointer-events:none;mix-blend-mode:soft-light;
   background:radial-gradient(circle calc(var(--lr)*.62) at var(--lx) var(--ly),rgba(255,214,150,.75) 0,rgba(255,190,110,.25) 45%,transparent 75%)}
@@ -107,7 +123,8 @@ body.open .scrim{opacity:1;pointer-events:auto}
 .sheet[hidden]{display:block;visibility:hidden}
 .sheet.on{visibility:visible}
 .file{display:flex;justify-content:space-between;align-items:center;font:500 11px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);margin-bottom:34px}
-.file button{font:inherit;letter-spacing:inherit;text-transform:inherit;border-bottom:1px solid currentColor;padding-bottom:2px}
+.file{gap:16px;line-height:1.5}
+.file button{font:inherit;letter-spacing:inherit;text-transform:inherit;border-bottom:1px solid currentColor;padding-bottom:2px;white-space:nowrap;flex:none}
 .file button:hover{color:var(--red)}
 .sheet h2{font:400 clamp(44px,7vw,68px)/.95 var(--serif);letter-spacing:-.02em;margin-bottom:14px}
 .sheet h2 em{color:var(--red)}
@@ -145,12 +162,14 @@ body.open .scrim{opacity:1;pointer-events:auto}
 @media (max-aspect-ratio:1/1){
   body{overflow:auto}
   .wrap{position:relative;inset:auto;display:block}
-  .stage{width:100vw;aspect-ratio:600/2100}
-  .obj{left:calc(var(--mx)/600*100%);top:calc(var(--my)/2100*100%);width:calc(var(--mw)/600*100%)}
+  .stage{width:100vw;aspect-ratio:600/2640}
+  .obj{left:calc(var(--mx)/600*100%);top:calc(var(--my)/2640*100%);width:calc(var(--mw)/600*100%)}
   .tape{font-size:2.3cqw;padding:1.3cqw 2cqw 1.1cqw;top:calc(100% + 2cqw)}
   #laptop .prompt{font-size:2.2cqw} #laptop .prompt i{width:1.3cqw;height:2.5cqw}
   :root{--lr:95vmax}
   .hud{display:none}
+  .formal{position:absolute}
+  .switch{background:rgba(20,14,10,.82);padding:9px 12px;border-radius:24px;box-shadow:0 0 0 1px rgba(239,230,210,.12)}
 }
 @media (prefers-reduced-motion:reduce){.obj,.sheet,.scrim,.dark{transition:none}#laptop .prompt i{animation:none}}
 </style>
@@ -162,7 +181,7 @@ body.open .scrim{opacity:1;pointer-events:auto}
 <main class="wrap"><div class="stage" id="stage">
 
   <!-- title on masking tape -->
-  <div class="obj static title" style="--x:56;--y:40;--w:380;--r:-1.5deg;--mx:24;--my:30;--mw:400">
+  <div class="obj static title" style="--x:56;--y:40;--w:380;--r:-1.5deg;--mx:24;--my:76;--mw:400">
     <svg viewBox="0 0 380 92" aria-hidden="true">
       <path d="M3 8 L10 3 L18 8 L26 3 L34 8 L377 6 L372 14 L378 22 L372 30 L378 38 L372 46 L378 54 L372 62 L378 70 L372 78 L376 88 L30 90 L22 85 L14 90 L6 85 L2 88 L6 78 L1 70 L6 62 L1 54 L6 46 L1 38 L6 30 L1 22 L6 14Z" fill="#e9dfc6" opacity=".93"/>
       <text x="24" y="50" font-family="Nanum Pen Script,cursive" font-size="41" fill="#1c1915">Ahson Noaman's desk</text>
@@ -171,15 +190,15 @@ body.open .scrim{opacity:1;pointer-events:auto}
   </div>
 
   <!-- coffee ring + pen: set dressing -->
-  <div class="obj static" style="--x:1010;--y:500;--w:120;--mx:440;--my:260;--mw:110;filter:none" aria-hidden="true">
+  <div class="obj static" style="--x:1010;--y:500;--w:120;--mx:214;--my:300;--mw:110;filter:none" aria-hidden="true">
     <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="none" stroke="#120a05" stroke-width="5" opacity=".42" stroke-dasharray="210 14 60 8"/><circle cx="60" cy="60" r="46" fill="none" stroke="#120a05" stroke-width="1.5" opacity=".3"/></svg>
   </div>
-  <div class="obj static" style="--x:604;--y:500;--w:230;--r:-14deg;--mx:300;--my:2010;--mw:240" aria-hidden="true">
+  <div class="obj static" style="--x:604;--y:500;--w:230;--r:-14deg;--mx:40;--my:2440;--mw:240" aria-hidden="true">
     <svg viewBox="0 0 230 16"><rect x="0" y="2" width="180" height="12" rx="6" fill="#17191c"/><rect x="150" y="2" width="34" height="12" fill="#b9935a"/><path d="M184 2 L216 6 L226 8 L216 10 L184 14Z" fill="#2a2c30"/><rect x="18" y="0" width="70" height="3" rx="1.5" fill="#b9935a"/></svg>
   </div>
 
   <!-- sticky note: the thesis -->
-  <button class="obj" data-open="about" style="--x:70;--y:158;--w:205;--r:-4deg;--mx:356;--my:150;--mw:215">
+  <button class="obj" data-open="about" style="--x:70;--y:158;--w:205;--r:-4deg;--mx:356;--my:212;--mw:215">
     <svg viewBox="0 0 205 205" aria-hidden="true">
       <path d="M0 0H205V172L176 205H0Z" fill="#f1d56b"/><path d="M205 172L176 205L180 176Z" fill="#c9ad45"/>
       <rect x="0" y="0" width="205" height="26" fill="#000" opacity=".05"/>
@@ -192,7 +211,7 @@ body.open .scrim{opacity:1;pointer-events:auto}
   </button>
 
   <!-- tear-off calendar: Saturday -->
-  <button class="obj" data-open="off" data-hit="run" style="--x:92;--y:420;--w:118;--r:4deg;--mx:60;--my:176;--mw:130">
+  <button class="obj" data-open="off" data-hit="run" style="--x:92;--y:420;--w:118;--r:4deg;--mx:60;--my:222;--mw:130">
     <svg viewBox="0 0 118 138" aria-hidden="true">
       <rect x="3" y="6" width="112" height="130" rx="3" fill="#d8ccb1"/><rect x="0" y="2" width="112" height="130" rx="3" fill="#efe6d2"/>
       <rect x="0" y="2" width="112" height="30" rx="3" fill="#c4372b"/>
@@ -206,7 +225,7 @@ body.open .scrim{opacity:1;pointer-events:auto}
   </button>
 
   <!-- notebook: trading + DormDAO -->
-  <button class="obj" data-open="ledger" style="--x:322;--y:104;--w:262;--r:-5deg;--mx:30;--my:1076;--mw:275">
+  <button class="obj" data-open="ledger" style="--x:322;--y:104;--w:262;--r:-5deg;--mx:30;--my:1360;--mw:275">
     <svg viewBox="0 0 262 332" aria-hidden="true">
       <rect x="0" y="0" width="262" height="332" rx="9" fill="#15171a"/><rect x="9" y="6" width="246" height="320" rx="4" fill="#efe6d2"/>
       <defs><pattern id="dots" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r=".9" fill="#b7ab92"/></pattern></defs>
@@ -235,7 +254,7 @@ body.open .scrim{opacity:1;pointer-events:auto}
   </button>
 
   <!-- laptop: the work -->
-  <button class="obj" id="laptop" data-open="work" style="--x:620;--y:52;--w:460;--mx:60;--my:400;--mw:480">
+  <button class="obj" id="laptop" data-open="work" style="--x:620;--y:52;--w:460;--mx:60;--my:522;--mw:480">
     <svg viewBox="0 0 460 430" aria-hidden="true">
       <defs><linearGradient id="alu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dddbd6"/><stop offset="1" stop-color="#b9b7b2"/></linearGradient></defs>
       <rect x="10" y="0" width="440" height="270" rx="14" fill="#c9c7c2"/><rect x="13" y="3" width="434" height="264" rx="11" fill="#050607"/>
@@ -252,12 +271,12 @@ body.open .scrim{opacity:1;pointer-events:auto}
       <rect x="150" y="386" width="160" height="38" rx="7" fill="#d3d1cc" stroke="#a5a39e"/>
     </svg>
     <canvas id="scr" width="832" height="492" aria-hidden="true"></canvas><i class="notch" aria-hidden="true"></i>
-    <span class="prompt" aria-hidden="true">~/work $ 20+ ideas → launch blockers, P1, P2<i></i></span>
+    <span class="prompt" aria-hidden="true">~/work $ 20+ ideas → P0 · P1 · P2 → shipped<i></i></span>
     <span class="tape"><b>01</b>the work</span><span class="sr">The work: what I shipped</span>
   </button>
 
   <!-- boarding pass: the route -->
-  <button class="obj" data-open="route" style="--x:1124;--y:72;--w:410;--r:5deg;--mx:150;--my:880;--mw:420">
+  <button class="obj" data-open="route" style="--x:1124;--y:72;--w:410;--r:5deg;--mx:150;--my:1100;--mw:420">
     <svg viewBox="0 0 410 164" aria-hidden="true">
       <path d="M8 0H294a8 8 0 0 0 16 0H402a8 8 0 0 1 8 8V156a8 8 0 0 1-8 8H310a8 8 0 0 0-16 0H8a8 8 0 0 1-8-8V8a8 8 0 0 1 8-8Z" fill="#efe6d2"/>
       <rect x="0" y="0" width="410" height="30" fill="#c4372b" clip-path="inset(0 round 8px 8px 0 0)"/>
@@ -279,7 +298,7 @@ body.open .scrim{opacity:1;pointer-events:auto}
   </button>
 
   <!-- phone: contact -->
-  <button class="obj" id="phone" data-open="contact" style="--x:1150;--y:300;--w:128;--r:-5deg;--mx:410;--my:1090;--mw:140">
+  <button class="obj" id="phone" data-open="contact" style="--x:1150;--y:300;--w:128;--r:-5deg;--mx:410;--my:1378;--mw:140">
     <svg viewBox="0 0 128 262" aria-hidden="true">
       <rect x="0" y="0" width="128" height="262" rx="22" fill="#0c0d0f" stroke="#3a3c40" stroke-width="2"/>
       <rect x="7" y="7" width="114" height="248" rx="16" fill="#101820"/>
@@ -292,7 +311,7 @@ body.open .scrim{opacity:1;pointer-events:auto}
   </button>
 
   <!-- name tag: about -->
-  <button class="obj" data-open="about" style="--x:1326;--y:328;--w:226;--r:7deg;--mx:320;--my:1390;--mw:240">
+  <button class="obj" data-open="about" style="--x:1326;--y:328;--w:226;--r:7deg;--mx:320;--my:1744;--mw:240">
     <svg viewBox="0 0 226 150" aria-hidden="true">
       <rect x="0" y="0" width="226" height="150" rx="12" fill="#efe6d2"/><path d="M12 0H214a12 12 0 0 1 12 12V56H0V12A12 12 0 0 1 12 0Z" fill="#c4372b"/>
       <rect x="0" y="134" width="226" height="16" fill="#c4372b" clip-path="inset(0 round 0 0 12px 12px)"/>
@@ -304,7 +323,7 @@ body.open .scrim{opacity:1;pointer-events:auto}
   </button>
 
   <!-- 7-2 offsuit and a few chips -->
-  <button class="obj" data-open="off" data-hit="poker" style="--x:104;--y:622;--w:256;--r:-3deg;--mx:36;--my:1470;--mw:250">
+  <button class="obj" data-open="off" data-hit="poker" style="--x:104;--y:622;--w:256;--r:-3deg;--mx:36;--my:1806;--mw:250">
     <svg viewBox="0 0 256 210" aria-hidden="true">
       <g transform="rotate(-11 70 110)"><rect x="18" y="20" width="106" height="150" rx="9" fill="#efe6d2" stroke="#cfc3a6"/><text x="29" y="52" font-family="Instrument Serif,serif" font-size="32" fill="#1c1915">7</text><text x="28" y="74" font-size="20" fill="#1c1915">♣</text><text x="71" y="118" text-anchor="middle" font-size="58" fill="#1c1915">♣</text></g>
       <g transform="rotate(9 150 110)"><rect x="96" y="14" width="106" height="150" rx="9" fill="#efe6d2" stroke="#cfc3a6"/><text x="107" y="46" font-family="Instrument Serif,serif" font-size="32" fill="#c4372b">2</text><text x="106" y="68" font-size="20" fill="#c4372b">♦</text><text x="149" y="112" text-anchor="middle" font-size="58" fill="#c4372b">♦</text></g>
@@ -315,7 +334,7 @@ body.open .scrim{opacity:1;pointer-events:auto}
   </button>
 
   <!-- ticket stubs: horror -->
-  <button class="obj" data-open="off" data-hit="horror" style="--x:440;--y:580;--w:290;--r:-3deg;--mx:300;--my:1600;--mw:280">
+  <button class="obj" data-open="off" data-hit="horror" style="--x:440;--y:580;--w:290;--r:-3deg;--mx:322;--my:2000;--mw:268">
     <svg viewBox="0 0 300 262" aria-hidden="true">
       <defs><path id="stub" d="M0 0H232V30a9 9 0 0 0 0 18V78H0V48a9 9 0 0 0 0-18Z"/></defs>
       <g transform="translate(40 4) rotate(5)"><use href="#stub" fill="#d9cdb0"/><text x="18" y="24" font-family="JetBrains Mono,monospace" font-size="8" letter-spacing="2" fill="#5b5347">ADMIT ONE · HORROR</text><text x="18" y="60" font-family="Instrument Serif,serif" font-size="32" fill="#1c1915">INCANTATION</text></g>
@@ -326,7 +345,7 @@ body.open .scrim{opacity:1;pointer-events:auto}
   </button>
 
   <!-- trail map + compass -->
-  <button class="obj" data-open="off" data-hit="hike" style="--x:800;--y:590;--w:330;--r:2deg;--mx:30;--my:1730;--mw:300">
+  <button class="obj" data-open="off" data-hit="hike" style="--x:800;--y:590;--w:330;--r:2deg;--mx:30;--my:2104;--mw:282">
     <svg viewBox="0 0 330 262" aria-hidden="true">
       <path d="M6 14L112 4L218 16L324 6V244L218 256L112 244L6 254Z" fill="#e6dcc2"/>
       <path d="M112 4V244M218 16V256" stroke="#b9ad90" stroke-width="1.5"/><path d="M112 4L218 16V256L112 244Z" fill="#000" opacity=".045"/>
@@ -350,7 +369,7 @@ body.open .scrim{opacity:1;pointer-events:auto}
   </button>
 
   <!-- the plate -->
-  <button class="obj" data-open="off" data-hit="lift" style="--x:1262;--y:574;--w:300;--mx:326;--my:1800;--mw:250">
+  <button class="obj" data-open="off" data-hit="lift" style="--x:1262;--y:574;--w:300;--mx:340;--my:2330;--mw:240">
     <svg viewBox="0 0 300 300" aria-hidden="true">
       <defs><radialGradient id="iron" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#3a3b3e"/><stop offset=".6" stop-color="#1e1f21"/><stop offset="1" stop-color="#121314"/></radialGradient>
         <path id="arcT" d="M150 150m-112 0a112 112 0 1 1 224 0"/><path id="arcB" d="M150 150m-124 0a124 124 0 0 0 248 0"/></defs>
@@ -489,8 +508,10 @@ function frame() {
   // screens are emissive: keep their glow glued to them, even when dragged
   let r = scr.getBoundingClientRect();
   root.style.setProperty('--ex', r.left + r.width / 2 + 'px'); root.style.setProperty('--ey', r.top + r.height / 2 + 'px');
+  root.style.setProperty('--ew', r.width * .81 + 'px'); root.style.setProperty('--eh', r.height * .98 + 'px');   // glow sized to the screen, at any width
   r = phone.getBoundingClientRect();
   root.style.setProperty('--px', r.left + r.width / 2 + 'px'); root.style.setProperty('--py', r.top + r.height / 2 + 'px');
+  root.style.setProperty('--pw', r.width * 1.13 + 'px'); root.style.setProperty('--ph', r.height * .65 + 'px');
   // every object throws its shadow away from the lamp
   for (const o of objs) {
     const b = o.getBoundingClientRect(), dx = b.left + b.width / 2 - lx, dy = b.top + b.height / 2 - ly;
@@ -560,26 +581,53 @@ addEventListener('keydown', e => {
 /* ── email, assembled at runtime ── */
 (() => { const a = ['ahson', 'noaman'].join('') + '@' + ['gmail', 'com'].join('.'); const m = $('#mail'); m.href = 'mailto:' + a; m.textContent = a; })();
 
-/* ── the laptop screen: a backlog being sorted into a roadmap ── */
+/* ── the laptop screen: 20+ ideas sorted into a roadmap, v1 shipped, feedback lands ── */
 (() => {
-  const c = scr.getContext('2d'), W = scr.width, H = scr.height, cols = ['BACKLOG', 'V1 · LAUNCH', 'V2', 'V3'], cw = 186, x0 = 28, gap = 12;
+  const c = scr.getContext('2d'), W = scr.width, H = scr.height, cw = 188, x0 = 24, gap = 12, top = 62, pitch = 27;
   const tint = ['#e2513f', '#f1d56b', '#6fd3b4'], tag = ['P0', 'P1', 'P2'], slot = [0, 0, 0];
   const cards = [0, 1, 0, 2, 1, 0, 0, 2, 1, 0, 1, 2].map((p, i) => ({ p, w: .45 + (i * 37 % 50) / 100, s: slot[p]++ }));
-  const T = 700, total = cards.length * T + 4200;
+  const SORT = 1700, STEP = 480, SHIP = 8000, FLIP = 9700, FEED = 10300, total = 14000;
+  const clamp = v => Math.min(1, Math.max(0, v)), ease = e => e * e * (3 - 2 * e);
   const rr = (x, y, w, h, r) => { c.beginPath(); c.roundRect(x, y, w, h, r); };
+  const colX = i => x0 + i * (cw + gap);
+  function card(x, y, k, done, alpha, pill, label) {
+    c.globalAlpha = alpha;
+    c.fillStyle = done ? '#173a30' : '#1b2a25'; rr(x, y, cw - 16, 22, 5); c.fill();
+    if (done) {                                                   // shipped: a check where the priority was
+      c.fillStyle = '#6fd3b4'; c.beginPath(); c.arc(x + 21, y + 11, 7.5, 0, 7); c.fill();
+      c.strokeStyle = '#06090a'; c.lineWidth = 2.2; c.beginPath(); c.moveTo(x + 17.3, y + 11.2); c.lineTo(x + 20.2, y + 14); c.lineTo(x + 25, y + 8.2); c.stroke();
+    } else {
+      c.fillStyle = pill; rr(x + 6, y + 5, 30, 12, 3); c.fill();
+      c.fillStyle = '#06090a'; c.font = '700 9px "JetBrains Mono", monospace'; c.fillText(label, x + 13, y + 14.5);
+    }
+    c.fillStyle = done ? 'rgba(111,211,180,.75)' : 'rgba(239,230,210,.62)'; rr(x + 44, y + 8, (cw - 72) * k.w, 6, 3); c.fill();
+    c.globalAlpha = 1;
+  }
   function draw(t) {
-    const u = RM ? total - 1000 : t % total;
+    const u = RM ? 12500 : t % total, fade = clamp(u / 300) * (1 - clamp((u - 13300) / 600));
     c.fillStyle = '#06090a'; c.fillRect(0, 0, W, H);
-    cols.forEach((n, i) => { const x = x0 + i * (cw + gap); c.font = '500 15px "JetBrains Mono", monospace'; c.fillStyle = 'rgba(111,211,180,.8)'; c.fillText(n, x + 2, 40); c.fillStyle = 'rgba(111,211,180,.07)'; rr(x, 54, cw, 346, 8); c.fill(); });
-    cards.forEach((k, i) => {
-      const e = Math.min(1, Math.max(0, (u - 600 - i * T) / 620)), m = e * e * (3 - 2 * e);
-      const ax = x0 + 8, ay = 64 + i * 27, bx = x0 + (k.p + 1) * (cw + gap) + 8, by = 64 + k.s * 27;
-      const x = ax + (bx - ax) * m, y = ay + (by - ay) * m - Math.sin(m * Math.PI) * 16;
-      c.fillStyle = '#17231f'; rr(x, y, cw - 16, 22, 5); c.fill();
-      c.fillStyle = tint[k.p]; rr(x + 6, y + 5, 30, 12, 3); c.fill();
-      c.fillStyle = '#06090a'; c.font = '700 9px "JetBrains Mono", monospace'; c.fillText(tag[k.p], x + 14, y + 14.5);
-      c.fillStyle = 'rgba(239,230,210,.5)'; rr(x + 44, y + 8, (cw - 72) * k.w, 6, 3); c.fill();
+    c.globalAlpha = fade;
+    const shipped = u > FLIP, flip = clamp((u - FLIP) / 400);
+    ['BACKLOG', shipped ? 'V1 · SHIPPED' : 'V1 · LAUNCH', 'V2', 'V3'].forEach((n, i) => {
+      const x = colX(i);
+      c.font = '700 20px "JetBrains Mono", monospace';
+      c.fillStyle = i === 1 && shipped ? `rgba(111,211,180,${.6 + .4 * flip})` : 'rgba(111,211,180,.72)'; c.fillText(n, x + 4, 44);
+      c.fillStyle = 'rgba(111,211,180,.08)'; rr(x, top - 8, cw, 344, 8); c.fill();
+      if (i === 1 && shipped) { c.strokeStyle = `rgba(111,211,180,${.55 * flip})`; c.lineWidth = 2; rr(x + 1, top - 7, cw - 2, 342, 8); c.stroke(); }
     });
+    cards.forEach((k, i) => {
+      const inn = ease(clamp((u - 150 - i * 80) / 300));
+      const m = ease(clamp((u - SORT - i * STEP) / 560));
+      const ax = colX(0) + 8, ay = top + i * pitch - (1 - inn) * 14, bx = colX(k.p + 1) + 8, by = top + k.s * pitch;
+      const x = ax + (bx - ax) * m, y = ay + (by - ay) * m - Math.sin(m * Math.PI) * 18;
+      const done = k.p === 0 && u > SHIP + k.s * 320;
+      c.globalAlpha = fade; card(x, y, k, done, fade * inn, tint[k.p], tag[k.p]);
+    });
+    for (let j = 0; j < 3; j++) {                                // after launch, feedback lands in the backlog
+      const a = ease(clamp((u - FEED - j * 350) / 350));
+      if (a) card(colX(0) + 8, top + j * pitch - (1 - a) * 14, { w: .5 + j * .14 }, false, fade * a, '#b9935a', 'NEW');
+    }
+    c.globalAlpha = 1;
     if (!RM) requestAnimationFrame(draw);
   }
   document.fonts?.ready.then(() => requestAnimationFrame(draw)) ?? requestAnimationFrame(draw);
