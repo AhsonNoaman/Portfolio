@@ -114,6 +114,7 @@ nav{position:fixed;top:20px;left:50%;transform:translateX(-50%);z-index:50;paddi
 nav a{color:var(--fg-d);text-decoration:none;padding:5px 13px;border-radius:999px;transition:color .3s,background .3s;font-weight:500;letter-spacing:.02em;white-space:nowrap;}
 nav a:hover,nav a.on{color:var(--fg);background:rgba(128,128,128,.09);}
 .nav-sep{width:1px;height:14px;background:var(--gbord);margin:0 6px;}
+.nav-short{display:none;}
 .theme-btn{width:30px;height:30px;border-radius:50%;border:1px solid var(--gbord);background:transparent;color:var(--fg-d);display:flex;align-items:center;justify-content:center;transition:color .3s,border-color .3s;font-size:13px;flex-shrink:0;}
 .theme-btn:hover{color:var(--fg);border-color:var(--gbh);}
 
@@ -304,7 +305,8 @@ footer .num{font-size:11px;}
   .dsr-tags{margin-left:0;width:100%;}
   .dsr-name{font-size:26px;}
   nav{font-size:11.5px;padding:7px 8px 7px 12px;overflow-x:auto;}
-  nav a{padding:5px 9px;}
+  nav a{padding:5px 7px;} .nav-sep{display:none;}
+  .nav-long{display:none;} .nav-short{display:inline;}
 }
 @media(prefers-reduced-motion:reduce){
   *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important;}
@@ -329,6 +331,7 @@ footer .num{font-size:11px;}
   <a href="#experience">Experience</a>
   <a href="#also">Also built</a>
   <a href="#contact">Contact</a>
+  <a href="/desk/" title="The same person, from above"><span class="nav-long">The desk ↗</span><span class="nav-short">Desk</span></a>
   <div class="nav-sep"></div>
   <button class="theme-btn" id="theme-toggle" aria-label="Switch to light theme">☽</button>
 </nav>
