@@ -1,0 +1,46 @@
+name: Switch homepage
+
+# Actions tab → "Switch homepage" → Run workflow → pick desk or formal.
+# It changes the "/" redirect in vercel.json and Vercel redeploys in about a minute.
+
+on:
+  workflow_dispatch:
+    inputs:
+      home:
+        description: Which site opens at the root of the domain
+        type: choice
+        options: [desk, formal]
+        default: desk
+
+permissions:
+  contents: write
+
+jobs:
+  switch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Point / at the chosen site
+        env:
+          HOME_SITE: ${{ inputs.home }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          home = os.environ["HOME_SITE"]
+          with open("vercel.json") as f:
+              cfg = json.load(f)
+          rest = [r for r in cfg.get("redirects", []) if r.get("source") != "/"]
+          cfg["redirects"] = [{"source": "/", "destination": f"/{home}/", "permanent": False}] + rest
+          with open("vercel.json", "w") as f:
+              json.dump(cfg, f, indent=2)
+              f.write("\n")
+          PY
+          if git diff --quiet; then
+            echo "The homepage is already /$HOME_SITE/. Nothing to change."
+            exit 0
+          fi
+          git config user.name "Ahson Noaman"
+          git config user.email "ahsonnoaman0@gmail.com"
+          git commit -am "Homepage: /$HOME_SITE/"
+          git push
