@@ -260,7 +260,7 @@ html.haunted .reach{display:block}
 .acts button.hot{background:var(--red);color:#fff;box-shadow:0 3px 0 var(--red-deep)}
 .acts:focus{outline:0}
 .felt button:focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
-@media (max-width:560px){.moved{bottom:74px;gap:14px;padding:10px 14px}.seat .who{font-size:20px}.acts button{padding:0 15px}}
+@media (max-width:560px){.felt header{margin-bottom:8px}.moved{bottom:74px;gap:14px;padding:10px 14px}.seat .who{font-size:20px}.acts button{padding:0 15px}}
 @media (prefers-reduced-motion:reduce){#us-word,.reach .f{animation:none!important}.felt,.game,.pc>b,.moved,.intro .lampset,.pullhint,.hurry{transition:none!important}}
 
 /* ── the laptop, up close: each project runs on its screen ─ */
@@ -569,7 +569,7 @@ html.haunted .reach{display:block}
 <section class="sheet" id="f-work" hidden role="dialog" aria-modal="true" aria-labelledby="h-work">
   <div class="file"><span>File 01 · the laptop</span><button data-close>put it back ✕</button></div>
   <h2 id="h-work">What I <em>shipped.</em></h2>
-  <p class="lede">I do the whole job: find the problem, size it, write the requirements, get Engineering, Legal and Compliance to yes, and stay until it launches. Five things from this year, then five I built on my own time.</p>
+  <p class="lede">I do the whole job: find the problem, size it, write the requirements, get Engineering, Legal and Compliance to yes, and stay until it launches. Five things from this year, then six I built on my own time.</p>
 
   <article class="case"><div><div class="k">Gemini · product manager intern</div><h3>Rebuilt the recovery service</h3></div><div class="big">8<small>person team,<br>I ran the standup</small></div>
     <div class="body"><dl class="dl"><dt>Problem</dt><dd>When an account goes negative, or a card account turns out to be fraudulent, the exchange has to recover what it is owed. The service that does that was due a rebuild.</dd><dt>Owned</dt><dd>The PRD, the success metrics and the v1, v2, v3 roadmap that Engineering, Risk and Legal adopted as their 6 to 9 month plan. Sized the problem in SQL and sorted 20+ feature ideas into launch blockers, P1 and P2.</dd><dt>Shipped</dt><dd>Launched in November 2026. The collections strategy that follows it is what I am writing now.</dd></dl></div></article>
@@ -1187,7 +1187,7 @@ const called = ([c, a, b]) => [`${WORD[a]} high`, `a pair of ${many(a)}`, `two p
         label: 'probe: attacks fired at an agent through three channels. With no defences 100% get through. Four layers cut that to 26%. A new search it had never seen gets through 100% of the time, all by the user turn. Arrow keys change the stage, Enter fires.',
         draw(c, w, h, t, dt) {
           since += dt; if (auto && !RM && since > 5200 && stage < 2) { stage++; since = 0; }
-          const u = unit(w), slim = w < 520, cx = w / 2, cy = h * (slim ? .66 : .54), S = slim ? Math.min(w * .42, h * .3) : Math.min(w * .5, h * .46); rise = mix(rise, stage ? 1 : 0, RM ? 1 : cap(dt / 260)); hurt = Math.max(0, hurt - dt / 280);
+          const u = unit(w), slim = w < 520, cx = w / 2, cy = h * (slim ? .63 : .54), S = slim ? Math.min(w * .42, h * .3) : Math.min(w * .5, h * .46); rise = mix(rise, stage ? 1 : 0, RM ? 1 : cap(dt / 260)); hurt = Math.max(0, hurt - dt / 280);
           next -= dt; if (!RM && next < 0) { next = 95; const ch = stage === 2 ? 2 : Math.floor(Math.random() * 3); fire(AT[ch] + (Math.random() - .5) * 1.25, ch); }
           c.save(); c.translate(cx, cy); c.globalCompositeOperation = 'lighter';
           for (let i = 0; i < 4; i++) {                            // four layers, one ring each
@@ -1215,7 +1215,7 @@ const called = ([c, a, b]) => [`${WORD[a]} high`, `a pair of ${many(a)}`, `two p
             else text(c, n, cx + (i ? 1 : -1) * S * .98, cy - S * .5, u, col, MONO, i ? 'left' : 'right');
           });
         },
-        down(x, y, w, h) { const i = inTab(hit, x, y); if (i >= 0) { go(i); return true; } auto = false; const a = Math.atan2(y - h * (w < 520 ? .66 : .54), x - w / 2), ch = chan(a); for (let k = 0; k < 7; k++) fire(a + (Math.random() - .5) * .3, ch); return true; },
+        down(x, y, w, h) { const i = inTab(hit, x, y); if (i >= 0) { go(i); return true; } auto = false; const a = Math.atan2(y - h * (w < 520 ? .63 : .54), x - w / 2), ch = chan(a); for (let k = 0; k < 7; k++) fire(a + (Math.random() - .5) * .3, ch); return true; },
         move(x, y) { return inTab(hit, x, y) >= 0 ? 'pointer' : 'crosshair'; },
         key(k) { if (k.x) { go((stage + k.x + 3) % 3); return true; } if (k.enter) { const ch = stage === 2 ? 2 : Math.floor(Math.random() * 3); for (let i = 0; i < 7; i++) fire(AT[ch] + (Math.random() - .5) * .5, ch); return true; } }
       };
