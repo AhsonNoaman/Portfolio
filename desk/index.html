@@ -191,7 +191,7 @@ html.unlit,html.unlit body{overflow:hidden}
 .cord:active{cursor:grabbing}
 .cord:focus-visible{box-shadow:0 0 0 1.5px var(--brass)}
 .pullhint{position:absolute;left:0;right:0;top:min(74vh,620px);text-align:center;font:400 30px/1 var(--hand);color:#b9935a;opacity:0;transition:opacity 1.2s;pointer-events:none}
-.hurry{position:absolute;left:0;right:0;bottom:22px;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px;font:500 12px/1 var(--mono);letter-spacing:.06em;color:rgba(239,230,210,.66);opacity:0;transition:opacity 1.2s}
+.hurry{position:absolute;left:0;right:0;bottom:22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 22px;font:500 12px/1 var(--mono);letter-spacing:.06em;color:rgba(239,230,210,.66);opacity:0;transition:opacity 1.2s}
 .hurry a,.hurry button{font:inherit;letter-spacing:inherit;color:inherit;text-decoration:none;padding:12px 2px}
 .hurry a:hover,.hurry button:hover,.hurry a:focus-visible,.hurry button:focus-visible{color:var(--paper);outline:0;text-decoration:underline;text-underline-offset:5px}
 .intro.hint .pullhint,.intro.hint .hurry,.hurry:focus-within{opacity:1}
@@ -207,7 +207,7 @@ html.haunted .reach{display:block}
 .reach .f{transform-box:view-box;animation:drum .62s ease-in-out infinite alternate}
 .reach .f:nth-of-type(4){animation-delay:-.13s}.reach .f:nth-of-type(5){animation-delay:-.27s}.reach .f:nth-of-type(6){animation-delay:-.4s}
 @keyframes drum{to{transform:rotate(5deg) scaleY(.95)}}
-.moved{position:fixed;left:50%;bottom:26px;transform:translate(-50%,16px);z-index:19;display:flex;align-items:center;gap:18px;white-space:nowrap;
+.moved{position:fixed;left:50%;bottom:48px;transform:translate(-50%,16px);z-index:19;display:flex;align-items:center;gap:18px;white-space:nowrap;
   background:#15120f;color:#f4efe4;padding:12px 18px;border-radius:3px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 10px 30px rgba(0,0,0,.6);
   opacity:0;visibility:hidden;transition:opacity .5s,transform .5s,visibility .5s}
 .moved.on{opacity:1;visibility:visible;transform:translate(-50%,0)}
@@ -829,12 +829,12 @@ const hush = on => behind.forEach(b => b.inert = on);            // nothing behi
 function spread(x, y, ms) {
   black.style.setProperty('--bx', x + 'px'); black.style.setProperty('--by', y + 'px');
   return new Promise(done => {
-    const t0 = performance.now();
+    let t0 = 0;                                                   // counted from the first frame, not from the call
     (function step(now) {
-      const p = Math.min(1, Math.max(0, (now - t0) / ms)), e = 1 - (1 - p) ** 3;
+      const p = t0 ? Math.min(1, Math.max(0, (now - t0) / ms)) : 0, e = 1 - (1 - p) ** 3;
       black.style.setProperty('--br', -40 + e * 190 + 'vmax');
-      p < 1 ? requestAnimationFrame(step) : done();
-    })(t0);
+      t0 ||= now; p < 1 ? requestAnimationFrame(step) : done();
+    })(0);
   });
 }
 const shut = () => { black.style.setProperty('--br', '-40vmax'); black.style.opacity = 1; };
@@ -1423,10 +1423,10 @@ const called = ([c, a, b]) => [`${WORD[a]} high`, `a pair of ${many(a)}`, `two p
 
   /* one canvas, one thing on it, and the pointer and keys that go with it */
   function Screen(cv) {
-    const c = cv.getContext('2d'), made = {}; let v = null, name = null, t0 = 0, last = 0, raf = 0, down = false, w = 0, h = 0;
+    const c = cv.getContext('2d'), made = {}; let v = null, name = null, t0 = 0, last = 0, raf = 0, down = false, fresh = false, w = 0, h = 0;
     const fit = () => { const d = Math.min(2, devicePixelRatio || 1); w = cv.clientWidth; h = cv.clientHeight; if (cv.width !== Math.round(w * d) || cv.height !== Math.round(h * d)) { cv.width = Math.round(w * d); cv.height = Math.round(h * d); } c.setTransform(d, 0, 0, d, 0, 0); };
     function tick(now) {
-      raf = requestAnimationFrame(tick); fit(); if (!w || !h) return; const dt = Math.min(50, now - last || 16); last = now;
+      raf = requestAnimationFrame(tick); fit(); if (!w || !h) return; const dt = last ? cap(now - last, 0, 50) : 16; last = now; if (fresh) { t0 = now; fresh = false; }
       c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; c.fillStyle = BG; c.fillRect(0, 0, w, h);
       if (v) { c.save(); v.draw(c, w, h, now - t0, dt); c.restore(); } else c.drawImage(scr, 0, 0, w, h);
       const k = RM ? 1 : cap((now - t0) / 380);                    // the screen refreshes from the top
@@ -1440,8 +1440,8 @@ const called = ([c, a, b]) => [`${WORD[a]} high`, `a pair of ${many(a)}`, `two p
     cv.addEventListener('keydown', e => { const k = { x: { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key] || 0, enter: e.key === 'Enter' || e.key === ' ' }; if (v?.key?.(k)) { e.preventDefault(); e.stopPropagation(); } });
     cv.setAttribute('role', 'img');
     return {
-      show(n, data) { if (n === name) return; name = n; down = false; v = n ? made[n] ||= make[n](data[SRC[n]]) : null; t0 = performance.now(); cv.style.cursor = ''; cv.tabIndex = v ? 0 : -1; cv.setAttribute('aria-label', v ? v.label : 'The roadmap board from the desk'); },
-      run() { if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } }, stop() { cancelAnimationFrame(raf); raf = 0; }
+      show(n, data) { if (n === name) return; name = n; down = false; v = n ? made[n] ||= make[n](data[SRC[n]]) : null; fresh = true; cv.style.cursor = ''; cv.tabIndex = v ? 0 : -1; cv.setAttribute('aria-label', v ? v.label : 'The roadmap board from the desk'); },
+      run() { if (!raf) { last = 0; raf = requestAnimationFrame(tick); } }, stop() { cancelAnimationFrame(raf); raf = 0; }
     };
   }
 
