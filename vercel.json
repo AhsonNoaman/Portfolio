@@ -2,13 +2,23 @@
   "redirects": [
     {
       "source": "/(.*)",
-      "has": [{ "type": "host", "value": "ahsonnoaman.vercel.app" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "ahsonnoaman.vercel.app"
+        }
+      ],
       "destination": "https://ahsonnoaman.com/$1",
       "permanent": false
     },
     {
-      "source": "/",
-      "destination": "/desk/",
+      "source": "/desk",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/desk/(.*)",
+      "destination": "/$1",
       "permanent": false
     }
   ]

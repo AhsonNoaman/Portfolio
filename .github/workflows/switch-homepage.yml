@@ -1,7 +1,8 @@
 name: Switch homepage
 
 # Actions tab → "Switch homepage" → Run workflow → pick desk or formal.
-# It changes the "/" redirect in vercel.json and Vercel redeploys in about a minute.
+# The desk is the page at "/". Picking formal adds a "/" redirect to vercel.json and
+# picking desk removes it. Vercel redeploys in about a minute.
 
 on:
   workflow_dispatch:
@@ -31,16 +32,18 @@ jobs:
           with open("vercel.json") as f:
               cfg = json.load(f)
           rest = [r for r in cfg.get("redirects", []) if r.get("source") != "/"]
-          cfg["redirects"] = [{"source": "/", "destination": f"/{home}/", "permanent": False}] + rest
+          # the desk is the root page itself; only the formal version needs a redirect
+          formal = [{"source": "/", "destination": "/formal/", "permanent": False}] if home == "formal" else []
+          cfg["redirects"] = formal + rest
           with open("vercel.json", "w") as f:
               json.dump(cfg, f, indent=2)
               f.write("\n")
           PY
           if git diff --quiet; then
-            echo "The homepage is already /$HOME_SITE/. Nothing to change."
+            echo "The homepage is already $HOME_SITE. Nothing to change."
             exit 0
           fi
           git config user.name "Ahson Noaman"
           git config user.email "ahsonnoaman0@gmail.com"
-          git commit -am "Homepage: /$HOME_SITE/"
+          git commit -am "Homepage: $HOME_SITE"
           git push
