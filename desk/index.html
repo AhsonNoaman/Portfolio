@@ -582,8 +582,8 @@ html.haunted .reach{display:block}
   <article class="case"><div><div class="k">Uber · growth</div><h3>An acquisition experiment for Courier</h3></div><div class="big">A/B<small>designed, sized<br>and cleared</small></div>
     <div class="body"><dl class="dl"><dt>Owned</dt><dd>Two customer segments, the redemption forecast, the sample sizes and the treatment split, then legal and French-language approval.</dd><dt>Found</dt><dd>The national model steering marketing spend was counting commuters as riders. Rebuilt it in SQL on where riders actually live.</dd></dl></div></article>
 
-  <h3 class="sub">On my own time: <em>five bets, five verdicts.</em></h3>
-  <p style="margin-bottom:22px">Each starts with a person and a decision, and was judged by a test written before the result was known. Three of the five came back against my own premise.</p>
+  <h3 class="sub">On my own time: <em>six bets, six verdicts.</em></h3>
+  <p style="margin-bottom:22px">Each starts with a person and a decision, and was judged by a test written before the result was known. Four of the six came back against my own premise.</p>
 
   <article class="case" data-run="triage"><div><div class="k">01 · support operations</div><h3>triage</h3></div><div class="big">0.22<small>calibration error<br>target was 0.02</small></div>
     <div class="body"><dl class="dl"><dt>Operator</dt><dd>A support lead deciding how much of the complaint queue can close without a person.</dd><dt>Decision</dt><dd>Close with an explanation, or escalate to someone who can grant relief.</dd><dt>The call</dt><dd>Not ready to ship. On 396,952 real CFPB complaints its confidence was miscalibrated, and no setting kept wrong closures under 10%. The deliverable became the curve that shows a support lead exactly that.</dd></dl>
@@ -604,6 +604,10 @@ html.haunted .reach{display:block}
   <article class="case" data-run="roadmap"><div><div class="k">05 · product strategy</div><h3>roadmap-predictor</h3></div><div class="big">2×<small>hit rate of picking<br>the most requested</small></div>
     <div class="body"><dl class="dl"><dt>Operator</dt><dd>A PM or strategy team guessing what a competitor will ship next from how loud its forum is.</dd><dt>Decision</dt><dd>Which open requests will actually ship in the next six months, and which are just noise.</dd><dt>The call</dt><dd>Recent demand plus closeness to what the team just shipped beats raw volume. On 2023 to 2026 data it never trained on, 21% of its top picks for Obsidian, Bitwarden and Home Assistant shipped within six months, against 10% for the most requested and 5% at random. Twenty open predictions are locked in a tamper-evident ledger, due June 19, 2027.</dd></dl>
     <div class="links"><a href="https://github.com/AhsonNoaman/roadmap-predictor" target="_blank" rel="noopener">Repository ↗</a><a href="https://github.com/AhsonNoaman/roadmap-predictor/blob/main/predictions/ledger.jsonl" target="_blank" rel="noopener">The open predictions ↗</a></div></div></article>
+
+  <article class="case" data-run="preseason"><div><div class="k">06 · recruiting</div><h3>preseason</h3></div><div class="big">84%<small>opened inside the range,<br>target was 80%</small></div>
+    <div class="body"><dl class="dl"><dt>Operator</dt><dd>A student deciding which week to start checking for each internship they want.</dd><dt>Decision</dt><dd>Start watching now, or put it on the calendar and get back to work.</dd><dt>The call</dt><dd>Show a range, not a date. Tested on two past seasons and 360 real openings, the single best guess was no closer than reusing last year's date, 14 days off either way. So the product became the range, and any company too scattered to call is left out.</dd></dl>
+    <div class="links"><a href="/preseason/" target="_blank" rel="noopener">See what opens next ↗</a></div></div></article>
 </section>
 
 <section class="sheet" id="f-ledger" hidden role="dialog" aria-modal="true" aria-labelledby="h-ledger">
@@ -1381,9 +1385,41 @@ const called = ([c, a, b]) => [`${WORD[a]} high`, `a pair of ${many(a)}`, `two p
         move(x, y) { over = near(x, y) || null; return over || inTab(hit, x, y) >= 0 ? 'pointer' : 'default'; }, out() { over = null; },
         key(k) { if (k.x) { auto = false; go(1 - mode); return true; } }
       };
+    },
+
+    /* preseason: every real opening the forecast was tested on, by how early or late it was. A lit ball landed in its range */
+    preseason(D) {
+      const NAME = ['likely range', 'full range'], WK = 12, set = D.map((r, i) => ({ r, b: cap(Math.round(r[3] / 7), -WK, WK), on: 0, k: i })).sort((p, q) => p.b - q.b || q.r[4] - p.r[4] || q.r[5] - p.r[5]);
+      let mode = 0, key = '', rad = 3, base = 0, hit = [], over = null, auto = true, since = 0;
+      const go = i => { mode = i; since = 0; }, share = m => Math.round(D.filter(r => r[4 + m]).length / D.length * 100);
+      function lay(w, h) {
+        key = w + 'x' + h; const u = unit(w), top = w < 520 ? u * 11 : u * 8.2, bw = (w - u * 3) / (WK * 2 + 1), n = {}, most = Math.max(...set.map(s => n[s.b] = (n[s.b] || 0) + 1)); base = h - u * 6.8;
+        let cols = 2; while (cols < 6 && Math.ceil(most / cols) * bw / (cols + .35) > base - top) cols++;
+        const d = Math.min(bw / (cols + .35), (base - top) / Math.ceil(most / cols)), seen = {}; rad = d * .4;
+        for (const s of set) { const k = seen[s.b] = (seen[s.b] ?? -1) + 1; s.x = w / 2 + s.b * bw + (k % cols - (cols - 1) / 2) * d; s.y = base - d * (Math.floor(k / cols) + .6); s.wait = Math.abs(s.b) * 55 + k * 5; }
+      }
+      const near = (x, y) => { let b = null, d = Math.max(14, rad * 2.6); for (const s of set) { const q = Math.hypot(s.x - x, s.y - y); if (q < d) { d = q; b = s; } } return b; };
+      const when = v => v ? `${Math.abs(v)} day${Math.abs(v) === 1 ? '' : 's'} ${v < 0 ? 'early' : 'late'}` : 'on the day';
+      return {
+        label: `preseason: ${D.length} real internship openings from two seasons, stacked by how many weeks early or late they came. ${share(0)}% landed inside the likely range and ${share(1)}% inside the full range. Arrow keys switch between them.`,
+        draw(c, w, h, t, dt) {
+          since += dt; if (auto && !RM && since > 3400 && mode === 0) go(1); if (key !== w + 'x' + h) lay(w, h); const u = unit(w), ball = s => { c.moveTo(s.x + rad, s.y); c.arc(s.x, s.y, rad, 0, 6.2832); };
+          for (const s of set) s.on = RM ? s.r[4 + mode] : since > s.wait ? mix(s.on, s.r[4 + mode], cap(dt / 90)) : s.on;
+          c.fillStyle = `rgba(${T},.3)`; c.beginPath(); for (const s of set) ball(s); c.fill();
+          for (const s of set) if (s.on > .02) { c.fillStyle = `rgba(221,240,60,${s.on})`; c.beginPath(); ball(s); c.fill(); }
+          c.strokeStyle = `rgba(${P},.4)`; c.lineWidth = 1; c.beginPath(); c.moveTo(u * 1.5, base); c.lineTo(w - u * 1.5, base); c.stroke();
+          const y = base + u * 1.5; text(c, w < 520 ? 'weeks early' : '12+ weeks early', u * 1.5, y, u, `rgba(${P},.6)`); text(c, w < 520 ? 'the guess' : 'opened on the guess', w / 2, y, u, `rgba(${P},.6)`, MONO, 'center'); text(c, w < 520 ? 'weeks late' : '12+ weeks late', w - u * 1.5, y, u, `rgba(${P},.6)`, MONO, 'right');
+          readout(c, w, share(mode) + '%', w < 520 ? 'opened inside it' : `opened inside the ${NAME[mode]}`, Y); hit = tabs(c, w, NAME, mode);
+          if (!(over && w < 520)) prompt(c, w, h, 'preseason', w < 520 ? 'each ball is a real opening. tap one.' : 'each ball is a real opening. the lit ones landed in range.');
+          if (over) { c.strokeStyle = `rgb(${P})`; c.lineWidth = 1.4; c.beginPath(); c.arc(over.x, over.y, rad + 3, 0, 7); c.stroke(); const r = over.r, y = h - u * 3.1, a = `${r[0]}, ${r[1]}`, z = `summer ${r[2]}, ${when(r[3])}`; if (w < 520) { text(c, a, u * 1.5, y - u * .2, u, `rgb(${P})`); text(c, z, u * 1.5, y + u * 1.6, u, `rgb(${r[4 + mode] ? Y : T})`); } else text(c, '  ' + z, u * 1.5 + text(c, a, u * 1.5, y, u, `rgb(${P})`), y, u, r[4 + mode] ? `rgb(${Y})` : `rgba(${P},.62)`); }
+        },
+        down(x, y) { const i = inTab(hit, x, y); auto = false; if (i >= 0) { go(i); return true; } over = near(x, y); return true; },
+        move(x, y) { over = near(x, y) || null; return over || inTab(hit, x, y) >= 0 ? 'pointer' : 'default'; }, out() { over = null; },
+        key(k) { if (k.x) { auto = false; go(1 - mode); return true; } }
+      };
     }
   };
-  const SRC = { triage: 'triage', probe: 'probe', flightops: 'flight', sybil: 'sybil', roadmap: 'road' };
+  const SRC = { triage: 'triage', probe: 'probe', flightops: 'flight', sybil: 'sybil', roadmap: 'road', preseason: 'season' };
 
   /* one canvas, one thing on it, and the pointer and keys that go with it */
   function Screen(cv) {
