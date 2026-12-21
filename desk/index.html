@@ -1030,7 +1030,7 @@ const shut = () => { black.style.setProperty('--br', '-40vmax'); black.style.opa
   const tall = () => matchMedia('(max-aspect-ratio:1/1)').matches;
   /* where each thing goes, in stage units: [desk x, y, turn, portrait x, y] */
   const tag = $('.obj[data-open="about"][style*="--x:1326"]'), cal = $('.obj[data-hit="run"]');
-  const haunts = [{ o: tag, name: 'name tag', to: [736, 333, 187, 50, 2436] }, { o: cal, name: 'calendar', to: [1140, 652, -9, 60, 222] }];
+  const haunts = [{ o: tag, name: 'name tag', to: [736, 333, -17, 50, 2436] }, { o: cal, name: 'calendar', to: [1140, 652, -9, 60, 222] }];
   haunts.forEach(h => { h.r = h.o.style.getPropertyValue('--r'); });
   let turn = 0, busy = false, seen = false, timer;
   const px = (h, k) => {                                          // k: 0 home, 1 away, .5 on the way
@@ -1042,6 +1042,8 @@ const shut = () => { black.style.setProperty('--br', '-40vmax'); black.style.opa
     h.o.style.setProperty('--r', parseFloat(h.r) + (h.to[2] - parseFloat(h.r)) * k + 'deg');
   };
   addEventListener('resize', () => haunts.forEach(h => { if (h.at) put(h, h.at); }));
+  /* open any file and, behind it, whatever moved is back where it belongs */
+  addEventListener('file', e => { if (e.detail) setTimeout(() => { if (!busy) haunts.forEach(h => { if (h.at) { h.o.style.transition = 'none'; put(h, 0); requestAnimationFrame(() => { h.o.style.transition = ''; }); } }); }, 620); });
   const centre = o => { const r = o.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
   const hide = () => { note.classList.remove('on'); clearTimeout(timer); };
   const linger = () => { clearTimeout(timer); timer = setTimeout(() => note.matches(':hover,:focus-within') ? linger() : hide(), 12000); };
