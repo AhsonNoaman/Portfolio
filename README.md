@@ -7,6 +7,7 @@ Two versions of the same portfolio, served by Vercel from this repo.
 | `/desk/` | The desk: a top-down desk you move a lamp over. Each object opens a file. |
 | `/formal/` | The formal version: a conventional one-page portfolio. |
 | `/sybil-desk/` | The sybil-desk cluster explorer, copied from `AhsonNoaman/sybil-desk` (`docs/index.html`). |
+| `/preseason/` | Date ranges for internships that haven't opened yet, from past openings. The dates are a snapshot, not a live feed. |
 
 Each version links to the other, so a visitor can always switch.
 

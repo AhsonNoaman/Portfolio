@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preseason</title>
+<meta name="claude:search" content="Preseason shows when competitive internships are likely to open next, as date ranges per company and role. Drag a ball along a wave of upcoming openings, search for a company, filter by role, star a shortlist and add a reminder to a calendar. Blue tennis-court look with a yellow ball. An internship opening forecast, timeline or tracker.">
+<meta name="description" content="When competitive internships are likely to open next, as date ranges, from six years of past openings.">
+<meta property="og:title" content="Preseason: know when internships open before they do">
+<meta property="og:description" content="Date ranges for the internships that haven't opened yet, tested on two past seasons.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1c56cf">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231c56cf'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23ddf03c'/%3E%3Cpath d='M9.5 10c4 2.5 4 9.5 0 12M22.5 10c-4 2.5-4 9.5 0 12' fill='none' stroke='%23fff' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap">
+<link rel="stylesheet" href="/preseason/style.css">
+</head>
+<body>
+<header class="court">
+  <nav class="band">
+    <a class="mark" href="#top" aria-label="Preseason, top of page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M4 4.5c5 3.5 5 11.5 0 15M20 4.5c-5 3.5-5 11.5 0 15"/></svg>Preseason</a>
+    <span><a href="#openings">Openings</a><a href="#test">How accurate</a><a href="#method">Method</a></span>
+  </nav>
+  <div class="band lead" id="top">
+    <h1>Know when internships open before they do.</h1>
+    <p id="sub">Date ranges for competitive internships that haven't opened yet, worked out from six years of past openings.</p>
+    <div class="find">
+      <label for="q" class="sr">Search companies</label>
+      <input id="q" type="search" placeholder="Search a company" autocomplete="off" spellcheck="false" list="names">
+      <datalist id="names"></datalist>
+      <div class="chips scroll" id="roles" role="group" aria-label="Role"></div>
+    </div>
+  </div>
+  <div class="wave" id="wave">
+    <svg id="sea" role="img" aria-label="Expected internship openings per week over the next year"></svg>
+    <div class="say" id="say" aria-live="polite"></div>
+    <input id="scrub" type="range" min="0" max="60" value="0" aria-label="Pick a week">
+  </div>
+</header>
+
+<main>
+  <section class="band" id="openings">
+    <div class="axis" id="axis" aria-hidden="true"></div>
+    <div id="list"></div>
+  </section>
+
+  <section class="band proof" id="test">
+    <h2>Half of past openings landed within <span id="t-med">14</span> days of the guess</h2>
+    <p>Before showing you anything about next season, the same method had to predict the last two, using only what was known before each one began. It made <b id="t-n"></b> predictions for summers 2026 and 2027.</p>
+    <div class="proofgrid">
+      <figure>
+        <svg id="hist" role="img" aria-label="How many days early or late past openings were"></svg>
+        <figcaption>Each bar is one week. Left of the ball, the role opened earlier than the guess. Right of it, later.</figcaption>
+      </figure>
+      <dl id="facts"></dl>
+    </div>
+  </section>
+
+  <section class="band method" id="method">
+    <h2>Where the dates come from</h2>
+    <div class="cols">
+      <div><h3>Seven seasons of history</h3><p>Students have kept public lists of internships on GitHub since 2020, and every change to them is saved. Reading that history back gives the first day each company's role showed up, season by season: <b id="m-open"></b> openings in all.</p></div>
+      <div><h3>A guess and a range</h3><p>The best guess is the middle of a company's own past dates, with recent years counting more. The range comes from how wrong that guess was, in earlier seasons, for companies whose dates move around about as much.</p></div>
+      <div><h3>What's left out</h3><p>A company needs two past seasons, one of them recent. If its dates are so scattered that even the likely range would run past 45 days, it isn't shown. No prediction beats a bad one.</p></div>
+      <div><h3>What to keep in mind</h3><p>These are the days roles reached a list, which can trail the real opening by a few days. Openings from before August 2023 are the day someone added them. Later ones use the posting date the list recorded. About one role in six didn't come back the next year.</p></div>
+    </div>
+    <h3>Thanks to the lists</h3>
+    <p class="credits">The dates were read from <a href="https://github.com/SimplifyJobs/Summer2027-Internships">Pitt CSC and Simplify</a>, <a href="https://github.com/vanshb03/Summer2027-Internships">Vansh Bataviya and Ouckah</a>, <a href="https://github.com/northwesternfintech/2027QuantInternships">Northwestern Fintech</a> and <a href="https://github.com/speedyapply/2027-SWE-College-Jobs">SpeedyApply</a>. Preseason isn't connected to them or to any company shown. When a role does open, those lists are where to find it.</p>
+  </section>
+</main>
+<footer class="court"><div class="band"><p>Built by <a href="https://ahsonnoaman.com">Ahson Noaman</a></p><p id="stamp"></p></div></footer>
+<script src="/preseason/app.js"></script>
+</body>
+</html>
