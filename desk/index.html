@@ -101,10 +101,11 @@ body.room .warm{opacity:.5}
 .title{--x:56;--y:40;--w:380;--r:-1.5deg}
 .hud{position:fixed;left:18px;bottom:14px;font:500 11px/1.5 var(--mono);letter-spacing:.08em;color:rgba(239,230,210,.55);text-transform:uppercase;pointer-events:none}
 .hud em{font-style:normal;color:var(--teal)}
-.switch{position:fixed;right:18px;bottom:14px;display:flex;align-items:center;gap:10px;font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:rgba(239,230,210,.7)}
+.switches{position:fixed;right:18px;bottom:14px;display:flex;gap:22px}
+.switch{display:flex;align-items:center;gap:10px;font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:rgba(239,230,210,.7)}
 .switch i{width:38px;height:20px;border-radius:20px;background:#0e0b08;box-shadow:inset 0 0 0 1px rgba(239,230,210,.25);position:relative}
 .switch i::after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:var(--brass);transition:transform .25s}
-body.room .switch i::after{transform:translateX(18px);background:var(--yellow)}
+.switch[aria-pressed="true"] i::after{transform:translateX(18px);background:var(--yellow)}
 .switch:focus-visible{outline:1px dashed var(--paper);outline-offset:6px}
 .formal{position:fixed;right:18px;top:14px;font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:rgba(239,230,210,.6);text-decoration:none;border-bottom:1px solid rgba(239,230,210,.25);padding-bottom:3px}
 .formal:hover{color:var(--paper)}
@@ -169,7 +170,7 @@ body.open .scrim{opacity:1;pointer-events:auto}
   :root{--lr:95vmax}
   .hud{display:none}
   .formal{position:absolute}
-  .switch{background:rgba(20,14,10,.82);padding:9px 12px;border-radius:24px;box-shadow:0 0 0 1px rgba(239,230,210,.12)}
+  .switches{gap:16px;background:rgba(20,14,10,.82);padding:9px 12px;border-radius:24px;box-shadow:0 0 0 1px rgba(239,230,210,.12)}
 }
 @media (prefers-reduced-motion:reduce){.obj,.sheet,.scrim,.dark{transition:none}#laptop .prompt i{animation:none}}
 
@@ -194,8 +195,10 @@ html.unlit,html.unlit body{overflow:hidden}
 .hurry{position:absolute;left:0;right:0;bottom:22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 22px;font:500 12px/1 var(--mono);letter-spacing:.06em;color:rgba(239,230,210,.66);opacity:0;transition:opacity 1.2s}
 .hurry a,.hurry button{font:inherit;letter-spacing:inherit;color:inherit;text-decoration:none;padding:12px 2px}
 .hurry a:hover,.hurry button:hover,.hurry a:focus-visible,.hurry button:focus-visible{color:var(--paper);outline:0;text-decoration:underline;text-underline-offset:5px}
-.intro.hint .pullhint,.intro.hint .hurry,.hurry:focus-within{opacity:1}
-.intro.lit .pullhint,.intro.lit .hurry{opacity:0;transition-duration:.15s;pointer-events:none}
+.hear{position:absolute;top:14px;right:18px;padding:12px 2px;font:500 12px/1 var(--mono);letter-spacing:.06em;color:rgba(239,230,210,.66);opacity:0;transition:opacity 1.2s}
+.hear:hover,.hear:focus-visible{color:var(--paper);outline:0;text-decoration:underline;text-underline-offset:5px}
+.intro.hint .pullhint,.intro.hint .hurry,.intro.hint .hear,.hurry:focus-within,.hear:focus-visible{opacity:1}
+.intro.lit .pullhint,.intro.lit .hurry,.intro.lit .hear{opacity:0;transition-duration:.15s;pointer-events:none}
 
 /* ── the late show: the lamp dies, something reaches in ─── */
 #us-word{transform-box:fill-box;transform-origin:50% 50%;animation:other 8s steps(1) 6s infinite}
@@ -261,7 +264,7 @@ html.haunted .reach{display:block}
 .acts:focus{outline:0}
 .felt button:focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
 @media (max-width:560px){.felt header{margin-bottom:8px}.moved{bottom:74px;gap:14px;padding:10px 14px}.seat .who{font-size:20px}.acts button{padding:0 15px}}
-@media (prefers-reduced-motion:reduce){#us-word,.reach .f{animation:none!important}.felt,.game,.pc>b,.moved,.intro .lampset,.pullhint,.hurry{transition:none!important}}
+@media (prefers-reduced-motion:reduce){#us-word,.reach .f{animation:none!important}.felt,.game,.pc>b,.moved,.intro .lampset,.pullhint,.hurry,.hear{transition:none!important}}
 
 /* ── the laptop, up close: each project runs on its screen ─ */
 .lap{position:fixed;z-index:21;display:none;transform-origin:0 0;filter:drop-shadow(0 30px 60px rgba(0,0,0,.7))}
@@ -513,7 +516,7 @@ html.haunted .reach{display:block}
 
 <a class="formal" href="/formal/">the formal version ↗</a>
 <div class="hud" aria-hidden="true">lamp <em id="hx">0800</em> · <em id="hy">0380</em> &nbsp;/&nbsp; move the light · pick things up · drag them around</div>
-<button class="switch" id="sw" aria-pressed="false"><span>room lights</span><i></i></button>
+<div class="switches"><button class="switch" id="snd" aria-pressed="true"><span>sound</span><i></i></button><button class="switch" id="sw" aria-pressed="false"><span>room lights</span><i></i></button></div>
 
 <div class="scrim" id="scrim"></div>
 
@@ -541,6 +544,7 @@ html.haunted .reach{display:block}
   <button class="cord" id="cord" aria-label="Pull the lamp cord to light the desk"></button>
   <p class="pullhint" aria-hidden="true">go on, pull it</p>
   <nav class="hurry" aria-label="Skip the lamp"><span>in a hurry?</span><button data-skip="work">the work</button><button data-skip="resume">resume</button><a href="/formal/">formal version</a></nav>
+  <button class="hear" id="hear" aria-pressed="true">sound on</button>
 </div>
 
 <div class="reach" id="reach" aria-hidden="true"><svg viewBox="0 0 300 1700"><g fill="#120d0b">
@@ -677,6 +681,114 @@ const root = document.documentElement, stage = $('#stage');
 const objs = $$('.obj:not(.static)');
 const act = {};                                                  // objects that do something before they open a file
 
+/* ══ SOUND ═══════════════════════════════════════════════════
+   Every sound is worked out here from scratch, so there is nothing to download and nobody else's recording.
+   Nothing plays until the visitor touches something. The switch by the room lights turns it off, and it stays off. */
+const snd = (() => {
+  const TAU = Math.PI * 2; let SR = 44100, seed = 7;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, vary = (v, k) => v * (1 + (rnd() - .5) * 2 * k);
+  const blank = s => new Float32Array(Math.ceil(s * SR));
+  /* something struck: a handful of tones that die away, [pitch, seconds to fade, how loud] */
+  function ring(o, at, tones, g = 1) {
+    let i0 = Math.round(at * SR);
+    for (const [f, d, a] of tones) { const n = Math.min(o.length - i0, Math.round(d * 7 * SR)), w = TAU * f / SR, q = Math.exp(-1 / (d * SR)); let e = a * g; for (let i = 0; i < n; i++) { o[i0 + i] += Math.sin(w * i) * e * Math.min(1, i / 18); e *= q; } }
+  }
+  /* something rubbed: noise through a filter that moves. grain is how rough the surface is, rate how fast the roughness passes */
+  function rub(o, at, len, { from, to = from, q = 1, g = 1, grain = 0, rate = 90, rise = .2, low = false }) {
+    const i0 = Math.round(at * SR), n = Math.min(o.length - i0, Math.round(len * SR)); let a = 0, b = 0, m = 1, aim = 1, left = 0;
+    for (let i = 0; i < n; i++) {
+      const p = i / n, t = Math.tan(Math.PI * from * (to / from) ** p / SR), k = 1 / q, h = 1 / (1 + t * (t + k)), x = rnd() * 2 - 1, v3 = x - b, v1 = h * a + t * h * v3, v2 = b + t * v1; a = 2 * v1 - a; b = 2 * v2 - b;
+      if (left-- <= 0) { left = SR / rate * (.4 + rnd() * 1.2); aim = 1 - grain * rnd(); } m += (aim - m) * .02;
+      const e = p < rise ? Math.sin(p / rise * Math.PI / 2) : Math.cos((p - rise) / (1 - rise) * Math.PI / 2) ** 1.6;
+      o[i0 + i] += (low ? v2 : v1 * k) * e * m * g;
+    }
+  }
+  const snap = (o, at, f, g) => rub(o, at, .006, { from: f, q: .8, g: g * 2.2, rise: .08 });
+  const wood = (o, at, g = 1, f = 1) => { ring(o, at, [[118 * f, .045, .9], [187 * f, .036, .6], [318 * f, .024, .55], [560 * f, .012, .36]], g); rub(o, at, .02, { from: 900, q: .7, g: g * .5, rise: .05, low: true }); };
+  const clay = (o, at, g = 1) => { const k = vary(1, .07); ring(o, at, [[1280 * k, .012, .3], [2350 * k, .021, .6], [3890 * k, .016, .5], [5630 * k, .01, .3]], g); snap(o, at, 4200, g * .25); };
+  const bead = (o, at, g = 1) => { const k = vary(1, .16); ring(o, at, [[3300 * k, .007, .4], [5200 * k, .006, .4], [7900 * k, .004, .25]], g); };
+  const hum = (o, at, len, g, f = 120, env = p => Math.sin(p * Math.PI)) => { const i0 = Math.round(at * SR), n = Math.min(o.length - i0, Math.round(len * SR)); for (let i = 0; i < n; i++) { const w = TAU * f * i / SR; o[i0 + i] += (Math.sin(w) + .5 * Math.sin(2 * w) + .34 * Math.sin(3 * w) + .2 * Math.sin(5 * w)) * env(i / n) * g; } };
+  const crackle = (o, at, len, n, g) => { for (let i = 0; i < n; i++) snap(o, at + len * rnd(), 2600 + rnd() * 4200, g * (.3 + rnd() * .7)); };
+  const finger = (o, at, g) => { const k = vary(1, .1); ring(o, at, [[236 * k, .016, .8], [410 * k, .013, .5], [860 * k, .007, .3]], g); snap(o, at, 3100, g * .18); };
+
+  const MADE = {
+    /* the lamp */
+    chain: [.34, o => { for (let i = 0; i < 9; i++) bead(o, .3 * rnd() ** 1.6, .4 + rnd() * .6); }],
+    pull: [.6, o => { snap(o, 0, 2500, .5); ring(o, 0, [[1150, .012, .3], [2600, .008, .3]]); snap(o, .062, 1700, 1); ring(o, .062, [[205, .03, .9], [940, .014, .5], [2150, .01, .4], [4300, .006, .2]]); for (let i = 0; i < 10; i++) bead(o, .1 + .4 * rnd() ** 1.5, .16 * (1 - i / 14)); }],
+    spark: [.2, o => { crackle(o, 0, .05, 5, .7); ring(o, 0, [[6150, .012, .25], [3380, .02, .2]]); hum(o, 0, .12, .16); }],
+    glow: [2.6, 22050, o => { crackle(o, 0, .03, 3, .35); ring(o, .004, [[2140, .16, .2], [3385, .11, .14], [5270, .06, .09]]); hum(o, 0, 1.5, .05, 120, p => Math.min(1, p * 14) * (1 - p) ** 2); const n = o.length; for (let i = 0; i < n; i++) { const s = i / SR, e = (1 - Math.exp(-s * 7)) * Math.exp(-s * 1.7) * Math.min(1, (n - i) / 4000); o[i] += (Math.sin(TAU * 98 * s) * .3 + Math.sin(TAU * 146.8 * s) * .26 + Math.sin(TAU * 196 * s) * .2 + Math.sin(TAU * 246.9 * s) * .1 + Math.sin(TAU * 293.7 * s) * .08) * e; } }],
+    flip: [.16, o => { snap(o, 0, 2100, .9); ring(o, 0, [[172, .02, .8], [905, .01, .5], [1930, .007, .4], [3120, .004, .2]]); }],
+    /* paper and wood */
+    lift: [.24, o => rub(o, 0, .22, { from: 1300, to: 3800, q: .9, grain: .8, rate: 130, rise: .35 })],
+    set: [.26, o => { rub(o, 0, .15, { from: 4200, to: 1300, q: .8, grain: .7, rate: 120, rise: .25, g: .8 }); wood(o, .1, .5); }],
+    slide: [.6, o => { rub(o, 0, .5, { from: 950, to: 2500, q: .7, grain: .75, rate: 70, rise: .3 }); rub(o, .05, .4, { from: 4200, to: 5400, q: 1.2, grain: .95, rate: 160, rise: .4, g: .3 }); wood(o, .44, .3, .9); }],
+    back: [.46, o => { rub(o, 0, .32, { from: 3400, to: 1200, q: .7, grain: .75, rate: 80, rise: .2 }); wood(o, .27, .55); }],
+    page: [.42, o => { rub(o, 0, .36, { from: 1200, to: 4600, q: .8, grain: .9, rate: 95, rise: .55 }); snap(o, .3, 2600, .3); }],
+    thud: [.4, o => wood(o, 0, 1)],
+    /* the rest of the desk */
+    key: [.16, o => { snap(o, 0, 2300, .8); ring(o, 0, [[385, .012, .7], [1720, .006, .35]]); snap(o, .072, 3300, .3); }],
+    buzz: [.3, o => { for (const at of [0, .13]) hum(o, at, .075, .4, 158, p => Math.min(1, p * 8, (1 - p) * 5)); }],
+    iron: [1.5, o => { ring(o, 0, [[96, .06, .9], [412, .26, .32], [733, .22, .3], [1127, .17, .24], [1648, .12, .18], [2312, .08, .13], [3405, .045, .09]]); snap(o, 0, 1500, .7); ring(o, .085, [[412, .12, .08], [1127, .08, .08]]); }],
+    /* the table */
+    card: [.17, o => { rub(o, 0, .12, { from: 2700, to: 5600, q: .8, grain: .5, rate: 160, rise: .3 }); snap(o, .1, 1800, .35); }],
+    turn: [.12, o => { rub(o, 0, .05, { from: 5200, to: 3200, q: .8, rise: .4, g: .6 }); snap(o, .04, 2300, 1); ring(o, .04, [[1420, .006, .4], [240, .012, .4]]); }],
+    chip: [.36, o => { [0, .055, .1, .19].forEach((at, i) => clay(o, at + rnd() * .012, [.9, .7, .45, .2][i])); }],
+    stack: [.85, o => { rub(o, 0, .5, { from: 900, to: 1500, q: .7, grain: .6, g: .3, rise: .4 }); for (let i = 0; i < 24; i++) clay(o, .04 + .66 * rnd(), .25 + rnd() * .5); wood(o, .46, .4); }],
+    rake: [1.05, o => { for (let i = 0; i < 26; i++) clay(o, .9 * (i / 26) ** .8 + rnd() * .03, (.3 + rnd() * .5) * (1 - i / 34)); rub(o, 0, .7, { from: 1100, to: 800, q: .7, grain: .6, g: .22 }); }],
+    /* the late show */
+    sputter: [.26, o => { crackle(o, 0, .16, 9, .8); hum(o, 0, .18, .2, 120, p => (1 - p) * (Math.sin(p * 40) > -.2 ? 1 : .1)); }],
+    dies: [1, 22050, o => { crackle(o, 0, .06, 6, 1); let w = 0; for (let i = 0; i < o.length; i++) { const p = i / o.length; w += TAU * (120 * (1 - p) ** 1.4 + 34) / SR; o[i] += (Math.sin(w) + .4 * Math.sin(2 * w) + .25 * Math.sin(3 * w)) * .5 * (1 - p) ** 2; } }],
+    dark: [5.6, 22050, o => { rub(o, 0, 5.6, { from: 210, to: 330, q: 1.4, g: .5, grain: .5, rate: 3, rise: .6 }); const n = o.length; for (let i = 0; i < n; i++) { const s = i / SR, e = Math.min(1, s / 1.4) * Math.min(1, (n - i) / SR / .9); o[i] += (Math.sin(TAU * 41.2 * s) * .32 + Math.sin(TAU * 43 * s) * .27 + Math.sin(TAU * 110 * s) * .2 + Math.sin(TAU * 116.6 * s) * .2 + Math.sin(TAU * 164.8 * s) * .08 * (1 + Math.sin(TAU * .7 * s))) * e; } }],
+    crawl: [1.3, o => { let at = .1, g = .25; for (let k = 0; k < 4; k++) { for (let i = 0; i < 4; i++) finger(o, at + i * .042 + rnd() * .012, g * (1 - i * .12)); at += .29 - k * .02; g += .22; } }],
+    drag: [.7, o => { rub(o, 0, .62, { from: 380, to: 620, q: 2.2, grain: 1, rate: 46, rise: .25 }); rub(o, 0, .62, { from: 2300, to: 2900, q: 1.5, grain: 1, rate: 60, rise: .3, g: .35 }); }],
+    seen: [1.5, 22050, o => { const n = o.length; for (const [f, a] of [[622, .2], [659, .2], [1318, .15], [1397, .15], [1976, .07], [2093, .06]]) for (let i = 0; i < n; i++) { const s = i / SR; o[i] += Math.sin(TAU * f * s + 3.4 * Math.sin(TAU * 6.3 * s) * Math.min(1, s * 3)) * a * Math.min(1, s / .012) * Math.exp(-s * 3.4) * Math.min(1, (n - i) / 3000); } rub(o, 0, .3, { from: 1900, to: 700, q: .8, g: .3, rise: .06 }); }],
+    scurry: [.5, o => { let at = 0; for (let i = 0; i < 11; i++) { finger(o, at, .9 - i * .07); at += .028 + rnd() * .018; } }]
+  };
+  /* how loud each one is on the desk, 1 being the loudest thing on the page, and how much of the room comes back with it */
+  const LEVEL = { chain: [.13, .2], pull: [.5, .2], spark: [.2, .2], glow: [.34, .4], flip: [.4, .15], lift: [.16, .15], set: [.26, .2], slide: [.2, .15], back: [.26, .2], page: [.18, .15], thud: [.42, .2], key: [.24, .1], buzz: [.15, .05], iron: [.42, .35], card: [.24, .12], turn: [.3, .12], chip: [.28, .2], stack: [.34, .25], rake: [.3, .25], sputter: [.28, .3], dies: [.42, .5], dark: [.38, .3], crawl: [.34, .8], drag: [.4, .7], seen: [.3, .9], scurry: [.3, .8] };
+
+  const raw = {}, bufs = {}, lately = {}; let ctx = null, out, air, on = true;
+  try { on = localStorage.getItem('sound') !== 'off'; } catch {}
+  function sample(n) { if (raw[n]) return raw[n]; const [len, ...m] = MADE[n], f = m.pop(); SR = m[0] || 44100; const o = blank(len); f(o); o.rate = SR; let top = 0; for (const v of o) top = Math.max(top, Math.abs(v)); const tail = 200; for (let i = 0; i < o.length; i++) o[i] = o[i] / top * Math.min(1, (o.length - i) / tail); return raw[n] = o; }
+  const buffer = n => { if (!bufs[n]) { const s = sample(n); bufs[n] = ctx.createBuffer(1, s.length, s.rate); bufs[n].copyToChannel(s, 0); } return bufs[n]; };
+  function start() {
+    const A = window.AudioContext || window.webkitAudioContext; if (!A || !on) return;
+    if (!ctx) {
+      ctx = new A(); out = ctx.createGain(); out.gain.value = .8; const lid = ctx.createDynamicsCompressor(); lid.threshold.value = -10; lid.ratio.value = 6; lid.attack.value = .002; out.connect(lid).connect(ctx.destination);
+      air = ctx.createConvolver(); const n = Math.round(.9 * ctx.sampleRate), ir = ctx.createBuffer(2, n, ctx.sampleRate);   // a small wooden room at night
+      for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); let y = 0; for (let i = 0; i < n; i++) { const p = i / n; y += (rnd() * 2 - 1 - y) * (.6 - .45 * p); d[i] = y * Math.exp(-p * 7); } }
+      air.buffer = ir; air.connect(out);
+    }
+    if (ctx.state !== 'running') ctx.resume().catch(() => {});
+  }
+  ['pointerdown', 'pointerup', 'keydown', 'click'].forEach(e => addEventListener(e, start, { capture: true, passive: true }));
+  document.addEventListener('visibilitychange', () => { if (ctx) document.hidden ? ctx.suspend() : on && ctx.resume(); });
+  /* made ahead of time in quiet moments: the lamp's first, the rest once the desk is lit. The long dark one is made in the dark */
+  addEventListener('load', () => { const q = Object.keys(MADE).filter(n => n !== 'dark'), idle = window.requestIdleCallback || (f => setTimeout(f, 60)); (function next() { if (!q.length) return; if (!on || (q.length < 21 && root.classList.contains('unlit'))) return setTimeout(next, 600); idle(() => { sample(q.shift()); setTimeout(next, 30); }); })(); });
+
+  /* play one. from: the thing it comes from, so it is heard from that side of the desk */
+  function play(name, from, { wait = 0, soft = 1 } = {}) {
+    if (!on || !ctx) return; const asked = performance.now(); if (asked - (lately[name] ?? -99) < 24 && !wait) return; lately[name] = asked;
+    const go = () => {
+      if (!on || performance.now() - asked > 260) return;
+      const [lv, wet] = LEVEL[name], src = ctx.createBufferSource(), g = ctx.createGain(), w = ctx.createGain(); src.buffer = buffer(name);
+      src.playbackRate.value = name === 'dark' || name === 'glow' || name === 'seen' ? 1 : .95 + Math.random() * .1; g.gain.value = lv * soft; w.gain.value = wet; let last = src.connect(g);
+      if (from && ctx.createStereoPanner) { const r = from.getBoundingClientRect(), p = ctx.createStereoPanner(); p.pan.value = Math.max(-.6, Math.min(.6, ((r.left + r.width / 2) / innerWidth - .5) * 1.2)); last = last.connect(p); }
+      last.connect(out); last.connect(w).connect(air); src.start(ctx.currentTime + wait);
+    };
+    ctx.state === 'running' ? go() : ctx.resume().then(go, () => {});
+  }
+  play.set = v => { on = v; try { localStorage.setItem('sound', on ? 'on' : 'off'); } catch {} if (on) start(); if (ctx) out.gain.setTargetAtTime(on ? .8 : 0, ctx.currentTime, .015); if (!on) setTimeout(() => { if (!on && ctx) ctx.suspend(); }, 200); };
+  Object.defineProperty(play, 'on', { get: () => on });
+  play.kit = { sample, names: Object.keys(MADE), LEVEL };
+  return play;
+})();
+/* what each thing on the desk is made of: [picked up, put down, opened] */
+const FEEL = { laptop: ['thud', 'thud', 'key'], phone: ['lift', 'thud', 'buzz'], cards: ['card', 'chip', 'card'], ledger: ['lift', 'thud', 'page'], lift: ['iron', 'iron', 'iron'] };
+const feel = (o, k) => snd((FEEL[o.id] || FEEL[o.dataset.open] || FEEL[o.dataset.hit] || ['lift', 'set', 'lift'])[k], o, { soft: k === 0 ? .7 : 1 });
+const hears = $$('#snd,#hear'), said = () => hears.forEach(b => { b.setAttribute('aria-pressed', snd.on); if (b.id === 'hear') b.textContent = snd.on ? 'sound on' : 'sound off'; });
+hears.forEach(b => b.addEventListener('click', () => { snd.set(!snd.on); said(); snd('flip', b); })); said();
+
 /* ── the lamp: a pool of light that eases toward the pointer ── */
 let tx = innerWidth * .5, ty = innerHeight * .36, lx = tx, ly = ty, touch = false;
 addEventListener('pointermove', e => { if (e.pointerType === 'touch') { touch = true; return; } tx = e.clientX; ty = e.clientY; });
@@ -714,7 +826,7 @@ function frame() {
 }
 requestAnimationFrame(frame);
 
-$('#sw').addEventListener('click', e => { const on = document.body.classList.toggle('room'); e.currentTarget.setAttribute('aria-pressed', on); });
+$('#sw').addEventListener('click', e => { const on = document.body.classList.toggle('room'); e.currentTarget.setAttribute('aria-pressed', on); snd('flip', e.currentTarget); });
 
 /* ── pick things up: drag past 6px, otherwise it's a click ── */
 objs.forEach(o => {
@@ -728,10 +840,10 @@ objs.forEach(o => {
   o.addEventListener('pointermove', e => {
     if (!down) return; const dx = e.clientX - sx, dy = e.clientY - sy;
     if (!moved && Math.hypot(dx, dy) < 6) return;
-    moved = true; o.classList.add('drag');
+    if (!moved) feel(o, 0); moved = true; o.classList.add('drag');
     o.style.setProperty('--dx', ox + dx + 'px'); o.style.setProperty('--dy', oy + dy + 'px');
   });
-  const up = () => { down = false; o.classList.remove('drag'); };
+  const up = () => { if (down && moved) feel(o, 1); down = false; o.classList.remove('drag'); };
   o.addEventListener('pointerup', up); o.addEventListener('pointercancel', up);
   o.addEventListener('click', e => { if (moved) { moved = false; e.preventDefault(); return; } if (act[o.id]?.(e)) return; openFile(o.dataset.open, o, o.dataset.hit); });
 });
@@ -740,7 +852,8 @@ objs.forEach(o => {
 let current = null, opener = null;
 function openFile(id, from, hit) {
   const s = $('#f-' + id); if (!s) return;
-  if (current) current.classList.remove('on');
+  if (current) current.classList.remove('on'); else if (from?.dataset.open === id) feel(from, 2);   // the thing itself, then its file
+  snd('slide', s, { wait: .07 });
   current = s; opener = from; s.hidden = false; s.scrollTop = 0;
   $$('.hobby', s).forEach(h => h.classList.toggle('hit', !!hit && h.dataset.k === hit));
   requestAnimationFrame(() => { s.classList.add('on'); document.body.classList.add('open'); $('[data-close]', s).focus({ preventScroll: true }); });
@@ -748,7 +861,7 @@ function openFile(id, from, hit) {
   if (hit) setTimeout(() => $('.hobby.hit', s)?.scrollIntoView({ block: 'center', behavior: RM ? 'auto' : 'smooth' }), 420);
 }
 function closeFile() {
-  if (!current) return; const s = current; current = null;
+  if (!current) return; const s = current; current = null; snd('back', opener);
   s.classList.remove('on'); document.body.classList.remove('open'); dispatchEvent(new CustomEvent('file', { detail: null }));
   setTimeout(() => { if (current !== s) s.hidden = true; }, 520); opener?.focus({ preventScroll: true });
 }
@@ -880,7 +993,7 @@ const shut = () => { black.style.setProperty('--br', '-40vmax'); black.style.opa
     draw(); raf = requestAnimationFrame(loop);
   }
   const rest = () => { if (RM) size(); };
-  cord.addEventListener('pointerdown', e => { held = { x: e.clientX, y: e.clientY - 12 }; cord.setPointerCapture(e.pointerId); });
+  cord.addEventListener('pointerdown', e => { snd('chain', cord, { soft: .8 }); held = { x: e.clientX, y: e.clientY - 12 }; cord.setPointerCapture(e.pointerId); });
   cord.addEventListener('pointermove', e => { if (held) held = { x: e.clientX, y: e.clientY - 12 }; });
   ['pointerup', 'pointercancel'].forEach(n => cord.addEventListener(n, () => { held = null; rest(); }));
   cord.addEventListener('click', () => { if (!gone) { if (RM) light(); else tug = 16; } });       // a tap or Enter pulls it for you
@@ -888,7 +1001,7 @@ const shut = () => { black.style.setProperty('--br', '-40vmax'); black.style.opa
     if (held || RM || e.pointerType === 'touch') return;
     for (const p of pts.slice(4)) { const d = Math.hypot(e.clientX - p.x, e.clientY - p.y); if (d < 60) p.px -= Math.max(-6, Math.min(6, e.movementX)) * .05; }
   });
-  intro.addEventListener('pointerdown', e => { if (e.target === cord || e.target.closest('.hurry')) return; intro.classList.add('hint'); if (!RM) pts[N - 1].px -= e.clientX > ax ? 9 : -9; });
+  intro.addEventListener('pointerdown', e => { if (e.target === cord || e.target.closest('.hurry,.hear')) return; intro.classList.add('hint'); snd('chain', cord, { soft: .4 }); if (!RM) pts[N - 1].px -= e.clientX > ax ? 9 : -9; });
   const key = e => { if ((e.key === 'Enter' || e.key === ' ') && document.activeElement === document.body) { e.preventDefault(); cord.click(); } };
   addEventListener('keydown', key);
   addEventListener('resize', size);
@@ -898,13 +1011,13 @@ const shut = () => { black.style.setProperty('--br', '-40vmax'); black.style.opa
     root.classList.remove('unlit'); hush(false); intro.remove(); black.style.opacity = ''; shut();
   }
   async function light() {
-    if (gone) return; gone = true; held = null;
+    if (gone) return; gone = true; held = null; snd('pull', cord);
     lx = ax; ly = Math.min(H * .4, ay + 200);
-    if (RM) { black.style.transition = 'opacity .5s'; black.style.opacity = 0; intro.style.opacity = 0; await sleep(520); black.style.transition = ''; return end(); }
+    if (RM) { black.style.transition = 'opacity .5s'; black.style.opacity = 0; intro.style.opacity = 0; snd('glow', bulb, { wait: .08 }); await sleep(520); black.style.transition = ''; return end(); }
     const on = (v, d) => { intro.classList.toggle('lit', v > 0); black.style.opacity = 1 - d; };
-    on(1, .28); await sleep(90); on(0, 0); await sleep(210);      // it catches, drops, catches, holds
-    on(1, .5); await sleep(120); on(0, 0); await sleep(330);
-    on(1, .12); intro.classList.add('up');
+    on(1, .28); snd('spark', bulb, { wait: .07 }); await sleep(90); on(0, 0); await sleep(210);      // it catches, drops, catches, holds
+    on(1, .5); snd('spark', bulb); await sleep(120); on(0, 0); await sleep(330);
+    on(1, .12); snd('glow', bulb); intro.classList.add('up');
     await spread(ax, ay + 70, 1250); end();
   }
   $$('[data-skip]', intro).forEach(b => b.addEventListener('click', () => { gone = true; end(); openFile(b.dataset.skip, $(`[data-open="${b.dataset.skip}"]`)); }));
@@ -941,7 +1054,7 @@ const shut = () => { black.style.setProperty('--br', '-40vmax'); black.style.opa
     shut(); black.style.opacity = 0; root.classList.add('haunted');
     h.o.style.transition = 'none';
     if (RM) {
-      reach.style.display = 'none'; black.style.transition = 'opacity .5s'; await sleep(30); black.style.opacity = 1; await sleep(1100);
+      reach.style.display = 'none'; black.style.transition = 'opacity .5s'; await sleep(30); black.style.opacity = 1; snd('dies', tickets); snd('drag', h.o, { wait: .7 }); await sleep(1100);
       put(h, to); black.style.opacity = 0; await sleep(520); black.style.transition = '';
     } else {
       const hw = Math.min(330, Math.max(190, innerWidth * .23)); reach.style.setProperty('--hw', hw + 'px');
@@ -950,18 +1063,18 @@ const shut = () => { black.style.setProperty('--br', '-40vmax'); black.style.opa
       const [x0, y0] = centre(h.o), off = [innerWidth * .5, innerHeight + hw * 1.2];
       reach.style.transform = at(off, 0);
       const go = (from, a, dest, b, ms, ease) => { reach.style.transform = at(dest, b); return reach.animate([{ transform: at(from, a) }, { transform: at(dest, b) }], { duration: ms, easing: ease }).finished.catch(() => {}); };
-      await flick(.75, 90); await flick(.1, 260); await flick(.85, 90); await flick(.3, 330); await flick(1, 850);   // the lamp struggles, then dies
-      await go(off, 0, [x0, y0], -7, 1250, 'cubic-bezier(.3,0,.2,1)');
+      snd('sputter', tickets); await flick(.75, 90); await flick(.1, 260); snd('sputter', tickets); await flick(.85, 90); await flick(.3, 330); snd('dies', tickets); snd('dark'); await flick(1, 850);   // the lamp struggles, then dies
+      snd('crawl', h.o); await go(off, 0, [x0, y0], -7, 1250, 'cubic-bezier(.3,0,.2,1)');
       await sleep(260);
       const was = h.at || 0; put(h, was + (to - was) * .5);
-      const half = centre(h.o), mx = tx, my = ty; tx = lx = half[0]; ty = ly = half[1]; await go([x0, y0], -7, half, 5, 620, 'cubic-bezier(.6,0,.4,1)');
-      await flick(.16, 130);                                      // the lamp catches for a moment, and it is right there
+      const half = centre(h.o), mx = tx, my = ty; tx = lx = half[0]; ty = ly = half[1]; snd('drag', h.o); await go([x0, y0], -7, half, 5, 620, 'cubic-bezier(.6,0,.4,1)');
+      snd('spark', h.o); snd('seen', h.o); await flick(.16, 130);                                      // the lamp catches for a moment, and it is right there
       await flick(1, 620);
-      put(h, to);
+      put(h, to); snd('scurry', h.o); snd('thud', h.o, { wait: .3, soft: .6 });
       go(half, 5, [half[0] + 60, innerHeight + hw * 1.4], 12, 420, 'cubic-bezier(.6,0,1,.6)');
       await sleep(1000);
-      await flick(.5, 110); await flick(1, 380);
-      const [cx, cy] = centre(tickets); tx = mx; ty = my; lx = cx; ly = cy; black.style.opacity = 1; await spread(cx, cy, 900);
+      snd('spark', tickets); await flick(.5, 110); await flick(1, 380);
+      const [cx, cy] = centre(tickets); tx = mx; ty = my; lx = cx; ly = cy; black.style.opacity = 1; snd('glow', tickets, { soft: .7 }); await spread(cx, cy, 900);
     }
     root.classList.remove('haunted'); reach.style.display = ''; black.style.opacity = ''; shut(); hush(false);
     requestAnimationFrame(() => { h.o.style.transition = ''; });
@@ -1015,8 +1128,8 @@ const called = ([c, a, b]) => [`${WORD[a]} high`, `a pair of ${many(a)}`, `two p
     d.setAttribute('role', 'img'); d.setAttribute('aria-label', down ? 'a face-down card' : name); d.dataset.name = name;
     d.innerHTML = `<b><span><em>${r}<u>${s}</u></em><strong>${s}</strong></span><span class="bk"></span></b>`; return d;
   };
-  const flip = d => { d.classList.remove('down'); d.setAttribute('aria-label', d.dataset.name); };
-  const fly = d => { if (RM) return; const r = d.getBoundingClientRect(), f = felt.getBoundingClientRect(); d.animate([{ transform: `translate(${f.right - 60 - r.left}px,${f.top - 60 - r.top}px) rotate(80deg)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 340, easing: 'cubic-bezier(.2,.8,.3,1)' }); };
+  const flip = d => { snd('turn', d); d.classList.remove('down'); d.setAttribute('aria-label', d.dataset.name); };
+  const fly = d => { if (RM) return; snd('card', d); const r = d.getBoundingClientRect(), f = felt.getBoundingClientRect(); d.animate([{ transform: `translate(${f.right - 60 - r.left}px,${f.top - 60 - r.top}px) rotate(80deg)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 340, easing: 'cubic-bezier(.2,.8,.3,1)' }); };
   const money = () => { el('ms').textContent = me$ + ' chips'; el('ys').textContent = you$ + ' chips'; el('pot').textContent = 'pot ' + pot; };
   const has = () => { el('has').textContent = called(best([...you, ...board]).v); };
   function buttons(list) {
@@ -1040,7 +1153,7 @@ const called = ([c, a, b]) => [`${WORD[a]} high`, `a pair of ${many(a)}`, `two p
     $$('.pc', el('yh')).forEach(flip); has(); await nap(420); if (live(id)) bet(id);
   }
   function bet(id) {
-    const b = BET[street]; me$ -= b; pot += b; money();
+    const b = BET[street]; me$ -= b; pot += b; money(); snd('chip', el('ms'));
     el('say').textContent = street ? SAY[street] : hands === 1 ? SAY[0] : hands === 2 ? 'raise. guess what i have.' : 'raise. you know what i have.';
     const list = [['Fold', () => fold(id), 'q'], [`Call ${b}`, () => call(id)]];
     if (street < 3) list.splice(1, 0, ['All in', () => shove(id), 'hot']);
@@ -1054,12 +1167,12 @@ const called = ([c, a, b]) => [`${WORD[a]} high`, `a pair of ${many(a)}`, `two p
     has();
   }
   async function call(id) {
-    you$ -= BET[street]; pot += BET[street]; money(); acts.tabIndex = -1; acts.focus({ preventScroll: true }); buttons([]); el('say').textContent = '';
+    you$ -= BET[street]; pot += BET[street]; money(); snd('chip', el('ys')); acts.tabIndex = -1; acts.focus({ preventScroll: true }); buttons([]); el('say').textContent = '';
     street++; if (street === 4) return showdown(id);
     await nap(200); if (!live(id)) return; await turnUp(id, street === 1 ? 3 : 1); await nap(260); if (live(id)) bet(id);
   }
   async function shove(id) {
-    pot += you$ + me$; you$ = me$ = 0; money(); acts.tabIndex = -1; acts.focus({ preventScroll: true }); buttons([]); el('say').textContent = 'call. always call.';
+    pot += you$ + me$; you$ = me$ = 0; money(); snd('stack', el('pot')); acts.tabIndex = -1; acts.focus({ preventScroll: true }); buttons([]); el('say').textContent = 'call. always call.';
     await nap(700); if (!live(id)) return; $$('.pc', el('mh')).forEach(flip); await nap(800);
     while (live(id) && board.length < 5) { await turnUp(id, board.length ? 1 : 3); await nap(650); }
     if (live(id)) showdown(id);
@@ -1070,7 +1183,7 @@ const called = ([c, a, b]) => [`${WORD[a]} high`, `a pair of ${many(a)}`, `two p
     buttons([['Read the file', () => { close(true); openFile('off', cards, 'poker'); }, 'q'], ['Deal again', deal]]);
   }
   async function fold(id) {
-    buttons([]); acts.tabIndex = -1; acts.focus({ preventScroll: true }); me$ += pot; pot = 0; money(); el('say').textContent = 'ha.'; await nap(450); if (!live(id)) return;
+    buttons([]); acts.tabIndex = -1; acts.focus({ preventScroll: true }); me$ += pot; pot = 0; money(); snd('card', el('yh')); snd('rake', el('ms'), { wait: .2 }); el('say').textContent = 'ha.'; await nap(450); if (!live(id)) return;
     $$('.pc', el('mh')).forEach(flip); await nap(450); if (live(id)) verdict('You folded to seven-deuce.', 'The worst starting hand in hold\'em. I would have played it to the end.');
   }
   async function showdown(id) {
@@ -1078,17 +1191,17 @@ const called = ([c, a, b]) => [`${WORD[a]} high`, `a pair of ${many(a)}`, `two p
     const a = best([...you, ...board]), b = best([...MINE, ...board]), w = versus(a.v, b.v), hot = w >= 0 ? a.h : b.h;
     $$('.pc', game).forEach(d => d.classList.toggle('win', hot.includes(d.card) || (w === 0 && b.h.includes(d.card))));
     if (w > 0) you$ += pot; else if (w < 0) me$ += pot; else { you$ += pot / 2; me$ += pot / 2; }
-    pot = 0; money(); const same = called(a.v) === called(b.v);
+    pot = 0; money(); snd('rake', el(w > 0 ? 'ys' : w < 0 ? 'ms' : 'pot')); const same = called(a.v) === called(b.v);
     if (w > 0) { el('say').textContent = 'worth it.'; verdict('You win.', (same ? `We both had ${called(a.v)}, and yours was better.` : `Your ${called(a.v).replace(/^an? /, '')} ${beat(a.v)} my ${called(b.v).replace(/^an? /, '')}.`) + ' I will probably still play it.'); }
     else if (w < 0) { el('say').textContent = 'told you.'; verdict('You lost to seven-deuce.', same ? `We both had ${called(b.v)}, and mine was better.` : `My ${called(b.v).replace(/^an? /, '')} ${beat(b.v)} your ${called(a.v).replace(/^an? /, '')}.`); }
     else { el('say').textContent = 'friends?'; verdict('Split pot, with seven-deuce.', `We both had ${called(a.v)}.`); }
   }
   function close(quiet) {
-    if (game.inert) return; run++; game.classList.remove('on'); game.inert = true; hush(false); if (!quiet) cards.focus({ preventScroll: true });
+    if (game.inert) return; run++; game.classList.remove('on'); game.inert = true; if (!quiet) snd('back', cards); hush(false); if (!quiet) cards.focus({ preventScroll: true });
   }
   act.cards = () => {
     const r = cards.getBoundingClientRect(); felt.style.setProperty('--ox', (r.left + r.width / 2) / innerWidth * 100 + '%'); felt.style.setProperty('--oy', (r.top + r.height / 2) / innerHeight * 100 + '%');
-    game.inert = false; game.classList.add('on'); hush(true); hands = 0; $('#moved').classList.remove('on'); el('close').focus({ preventScroll: true }); acts.tabIndex = -1; acts.focus({ preventScroll: true }); deal(); return true;
+    game.inert = false; game.classList.add('on'); feel(cards, 2); snd('thud', felt, { wait: .16 }); hush(true); hands = 0; $('#moved').classList.remove('on'); el('close').focus({ preventScroll: true }); acts.tabIndex = -1; acts.focus({ preventScroll: true }); deal(); return true;
   };
   el('close').addEventListener('click', () => close());
   game.addEventListener('click', e => { if (e.target === game) close(); });
@@ -1433,7 +1546,7 @@ const called = ([c, a, b]) => [`${WORD[a]} high`, `a pair of ${many(a)}`, `two p
       if (k < 1) { const y = ease(k) * h; c.fillStyle = BG; c.fillRect(0, y, w, h - y); c.fillStyle = `rgba(${T},${.7 * (1 - k)})`; c.fillRect(0, y - 1, w, 2); }
     }
     const at = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * w / r.width, (e.clientY - r.top) * h / r.height]; };
-    cv.addEventListener('pointerdown', e => { if (!v) return; down = true; cv.setPointerCapture(e.pointerId); v.down?.(...at(e), w, h); });
+    cv.addEventListener('pointerdown', e => { if (!v) return; snd('key', cv); down = true; cv.setPointerCapture(e.pointerId); v.down?.(...at(e), w, h); });
     cv.addEventListener('pointermove', e => { if (v) cv.style.cursor = v.move?.(...at(e), w, h, down) || ''; });
     ['pointerup', 'pointercancel'].forEach(n => cv.addEventListener(n, () => { down = false; v?.up?.(); }));
     cv.addEventListener('pointerleave', () => { if (!down) v?.out?.(); });
