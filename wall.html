@@ -1,0 +1,13 @@
+<!doctype html><meta charset=utf8><title>wall</title><style>body{margin:0;background:#888;font:12px monospace}#h{display:flex;gap:8px;flex-wrap:wrap}iframe{border:0;background:#000;flex:none}</style>
+<pre id=o style="margin:2px">running</pre><div id=h aria-hidden=true></div><script>
+// ?s=w,h,scrollY,selector,fx,fy,sheetY,wait,then|...
+const nap=ms=>new Promise(r=>setTimeout(r,ms)),o=document.getElementById('o'),q=new URLSearchParams(location.search),V=q.get('v')||'/';
+(async()=>{let t=await (await fetch(V)).text();t=t.replaceAll('(pointer:coarse)','(min-width:1px)').replace("own = new URL(document.referrer).origin === location.origin","own = "+(q.get('dark')?'false':'true')).replace('html,body{height:100%}','html,body{height:100%}::-webkit-scrollbar{display:none}').replace("n === 'reload' || ","");
+ await Promise.all(q.get('s').split('|').map(async spec=>{const [W,H,Y,sel,fx,fy,sy,wait,then]=spec.split(',');const f=document.createElement('iframe');f.width=W;f.height=H;h.append(f);const w=f.contentWindow;w.document.open();w.document.write(t);w.document.close();w.addEventListener('error',e=>o.textContent+=' ERROR '+e.message);await nap(1800);const d=w.document;
+ const pe=(el,ty,x,y)=>el.dispatchEvent(new w.PointerEvent(ty,{bubbles:true,cancelable:true,pointerId:7,pointerType:'touch',isPrimary:true,clientX:x,clientY:y}));
+ const tap=async(el,gx=.5,gy=.5)=>{const r=el.getBoundingClientRect(),x=r.left+r.width*gx,y=r.top+r.height*gy;pe(el,'pointerdown',x,y);await nap(40);pe(el,'pointerup',x,y);el.dispatchEvent(new w.MouseEvent('click',{bubbles:true,cancelable:true,clientX:x,clientY:y,detail:1}))};
+ if(+Y){w.scrollTo(0,+Y);await nap(700)}
+ if(sel){await tap(d.querySelector(sel),+fx||.5,+fy||.5);await nap(+wait||1300);const s=d.querySelector('.sheet.on');if(s&&sy){const el=isNaN(sy)&&d.querySelector(sy);s.scrollTop=el?el.offsetTop-60:+sy;await nap(1800)}}
+ if(then){const b=[...d.querySelectorAll('button')].find(b=>b.textContent.startsWith(then));if(b){await tap(b);await nap(4000)}else o.textContent+=' no '+then}
+ o.textContent+=' | '+(sel||Y)+' wide '+d.documentElement.scrollWidth+'/'+W}));o.textContent+=' done'})();
+</script>
