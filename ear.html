@@ -1,0 +1,4 @@
+<!doctype html><title>ear</title><body><script>
+(async()=>{let t=await (await fetch('/')).text();
+t=t.replace('<head>',`<head><script>window.HEARD=[];const S=AudioBufferSourceNode.prototype.start;AudioBufferSourceNode.prototype.start=function(...a){HEARD.push(Math.round(performance.now())+':'+(this.buffer.duration.toFixed(2))+'s '+this.context.state);const p=document.getElementById('ear')||document.body.appendChild(Object.assign(document.createElement('div'),{id:'ear',style:'position:fixed;left:0;top:0;z-index:99;color:#0f0;font:11px monospace;white-space:pre;pointer-events:none'}));p.textContent=HEARD.join('\\n');return S.apply(this,a)}<\/script>`).replace("own = new URL(document.referrer).origin === location.origin","own = false");
+document.open();document.write(t);document.close()})()</script>
