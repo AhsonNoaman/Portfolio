@@ -1,0 +1,9 @@
+<!doctype html><title>sizes</title><style>body{margin:0;background:#777;display:flex;flex-wrap:wrap;gap:8px;font:12px monospace}iframe{border:0;background:#fff}</style><body><pre id=o>running</pre><script>
+const nap=ms=>new Promise(r=>setTimeout(r,ms)),say=s=>o.textContent+='\n'+s;
+(async()=>{for(const p of ['/preseason/','/sybil-desk/','/formal/','/'])for(const [w,h] of [[320,568],[360,640],[390,664],[844,390],[1440,813]]){
+ const f=document.createElement('iframe');f.width=w;f.height=h;const errs=[];f.src=p;document.body.append(f);await new Promise(r=>f.onload=r);const W=f.contentWindow,d=W.document;W.addEventListener('error',e=>errs.push(e.message));W.addEventListener('unhandledrejection',e=>errs.push('promise '+e.reason));await nap(700);
+ for(let y=0;y<d.documentElement.scrollHeight;y+=h*3){W.scrollTo(0,y);await nap(20)}await nap(200);
+ const cw=d.documentElement.clientWidth,wide=[...d.body.querySelectorAll('*')].filter(e=>{const r=e.getBoundingClientRect();return r.width&&r.right>cw+2&&W.getComputedStyle(e).position!=='fixed'&&!e.closest('svg')}).slice(0,3).map(e=>e.tagName+'.'+e.className);
+ const ids=[...d.querySelectorAll('[id]')].map(e=>e.id),dup=ids.filter((x,i)=>ids.indexOf(x)!==i),dead=[...d.querySelectorAll('a[href^="#"]')].filter(a=>a.hash.length>1&&!d.getElementById(a.hash.slice(1))).map(a=>a.hash),blank=[...d.images].filter(i=>!i.complete||!i.naturalWidth).length;
+ W.scrollTo(200,0);const side=W.scrollX;
+ say(p+' '+w+'x'+h+' sideways scroll '+side+' | page '+d.documentElement.scrollWidth+'/'+cw+(side&&wide.length?' wide: '+wide:'')+(dup.length?' dup ids '+dup.slice(0,3):'')+(dead.length?' dead '+dead:'')+(blank?' broken images '+blank:'')+(errs.length?' ERR '+errs:''));f.remove()}say('finished')})()</script>
