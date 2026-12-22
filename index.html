@@ -275,7 +275,9 @@ html.haunted .reach{display:block}
 .acts button.hot{background:var(--red);color:#fff;box-shadow:0 3px 0 var(--red-deep)}
 .acts:focus{outline:0}
 .felt button:focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
-@media (max-width:560px){.felt header{margin-bottom:8px}.moved{bottom:74px;gap:14px;padding:10px 14px}.seat .who{font-size:20px}.acts button{padding:0 15px}}
+@media (max-width:560px){.felt header{margin-bottom:8px}.moved{bottom:74px;gap:14px;padding:10px 14px}.seat .who{font-size:20px}.acts button{padding:0 15px}
+  .felt header{font-size:21px} .felt header button{white-space:nowrap;padding:13px 0 4px}
+  .moved{bottom:auto;top:14px}}                                                                           /* on a phone the thing that moved is at the foot of the desk, so the note goes to the top */
 @media (prefers-reduced-motion:reduce){#us-word,.reach .f{animation:none!important}.felt,.game,.pc>b,.moved,.intro .lampset,.pullhint,.hurry,.hear{transition:none!important}}
 
 /* ── the laptop, up close: each project runs on its screen ─ */
