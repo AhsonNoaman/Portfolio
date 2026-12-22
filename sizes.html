@@ -1,6 +1,6 @@
-<!doctype html><title>sizes</title><style>body{margin:0;background:#777;display:flex;flex-wrap:wrap;gap:8px;font:12px monospace}iframe{border:0;background:#fff}</style><body><pre id=o>running</pre><script>
+<!doctype html><title>sizes</title><style>body{margin:0;background:#777;display:flex;flex-wrap:wrap;gap:8px;font:12px monospace}iframe{flex:none;border:0;background:#fff}</style><body><pre id=o>running</pre><script>
 const nap=ms=>new Promise(r=>setTimeout(r,ms)),say=s=>o.textContent+='\n'+s;
-(async()=>{for(const p of ['/preseason/','/sybil-desk/','/formal/','/'])for(const [w,h] of [[320,568],[360,640],[390,664],[844,390],[1440,813]]){
+(async()=>{for(const p of ['/','/preseason/','/sybil-desk/','/formal/'])for(const [w,h] of [[844,390],[1024,768],[1280,720],[1440,813],[1920,1000]]){
  const f=document.createElement('iframe');f.width=w;f.height=h;const errs=[];f.src=p;document.body.append(f);await new Promise(r=>f.onload=r);const W=f.contentWindow,d=W.document;W.addEventListener('error',e=>errs.push(e.message));W.addEventListener('unhandledrejection',e=>errs.push('promise '+e.reason));await nap(700);
  for(let y=0;y<d.documentElement.scrollHeight;y+=h*3){W.scrollTo(0,y);await nap(20)}await nap(200);
  const cw=d.documentElement.clientWidth,wide=[...d.body.querySelectorAll('*')].filter(e=>{const r=e.getBoundingClientRect();return r.width&&r.right>cw+2&&W.getComputedStyle(e).position!=='fixed'&&!e.closest('svg')}).slice(0,3).map(e=>e.tagName+'.'+e.className);
