@@ -1,0 +1,26 @@
+<!doctype html><meta charset=utf8><title>phone check</title><style>body{margin:0;background:#888;font:13px monospace;display:flex;gap:16px}iframe{border:0;background:#000;flex:none}pre{white-space:pre-wrap;margin:8px}</style>
+<div id=h></div><pre id=o>running</pre><script>
+const q=new URLSearchParams(location.search),W=+q.get('w')||390,H=+q.get('h')||664,V=q.get('v')||'/',HOW=q.get('how')||'none',Y=+q.get('y')||0,OPEN=q.get('open'),o=document.getElementById('o');
+const log=s=>{o.textContent+='\n'+s},nap=ms=>new Promise(r=>setTimeout(r,ms));
+(async()=>{
+ let t=await (await fetch(V)).text();
+ t=t.replaceAll('(pointer:coarse)','(min-width:1px)').replace("own = new URL(document.referrer).origin === location.origin","own = false").replace("if (n === 'reload' || !(own || n === 'back_forward'))","if ("+(q.get('dark')!=='0')+")");
+ const f=document.createElement('iframe');f.width=W;f.height=H;h.append(f);const w=f.contentWindow;w.document.open();w.document.write(t);w.document.close();
+ w.addEventListener('error',e=>log('ERROR '+e.message));await nap(2600);
+ const d=w.document,pe=(el,ty,x,y)=>el.dispatchEvent(new w.PointerEvent(ty,{bubbles:true,cancelable:true,composed:true,pointerId:7,pointerType:'touch',isPrimary:true,clientX:x,clientY:y}));
+ const at=(x,y)=>d.elementFromPoint(x,y);
+ const fps=async(ms,each)=>{let n=0,worst=0,l=performance.now(),s=l;while(performance.now()-s<ms){await new Promise(r=>w.requestAnimationFrame(r));const m=performance.now();worst=Math.max(worst,m-l);l=m;n++;each&&each(n)}return Math.round(n/(ms/1000))+' fps, longest frame '+Math.round(worst)+' ms'};
+ const tap=async(x,y)=>{const el=at(x,y);pe(el,'pointerdown',x,y);await nap(60);pe(el,'pointerup',x,y);el.dispatchEvent(new w.MouseEvent('click',{bubbles:true,cancelable:true,clientX:x,clientY:y,detail:1}))};
+ if(q.get('dark')!=='0'){
+  if(HOW!=='none'){log('dark: '+await fps(1500));const x=W*.3,y=H*.55,t0=performance.now();
+  if(HOW==='tap')tap(x,y);if(HOW==='knob'){const r=d.getElementById('cord').getBoundingClientRect();tap(r.left+48,r.top+48)}
+  if(HOW==='swipe'){const el=at(x,y);pe(el,'pointerdown',x,y);for(let i=1;i<16;i++){pe(el,'pointermove',x,y+i*7);await nap(16)}pe(el,'pointerup',x,y+105)}
+  log('lighting: '+await fps(2600));log(HOW+': '+(d.getElementById('intro')?'STILL DARK':'lamp is on'));}
+ }
+ if(q.get('audit')){let bad=0,all=0;for(let s=0;s<=2640*W/600-H;s+=H/2){w.scrollTo(0,s);await nap(30);for(let x=10;x<W;x+=20)for(let y=10;y<H;y+=20){all++;let e=at(x,y),b=false;while(e){if(w.getComputedStyle(e).touchAction==='none')b=true;e=e.parentElement}bad+=b}}log('screen where a finger cannot scroll: '+Math.round(bad/all*100)+'%');w.scrollTo(0,0);await nap(300);
+  log('resting: '+await fps(1500));log('scrolling: '+await fps(3000,()=>w.scrollBy(0,6)));}
+ if(Y){w.scrollTo(0,Y);await nap(900)}
+ if(OPEN){const el=d.querySelector(OPEN);const r=el.getBoundingClientRect();await tap(r.left+r.width*(+q.get('fx')||.5),r.top+r.height*(+q.get('fy')||.5));await nap(+q.get('wait')||1200);const s=d.querySelector('.sheet.on');if(s&&q.get('sy')){s.scrollTop=+q.get('sy');await nap(1200)}}
+ log('done');
+})();
+</script>

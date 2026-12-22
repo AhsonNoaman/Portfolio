@@ -40,6 +40,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{background:var(--desk-2);color:var(--paper);font-family:var(--sans);overflow:hidden;-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 a{color:inherit}
@@ -158,7 +159,7 @@ body.open .scrim{opacity:1;pointer-events:auto}
 .hand{font:400 27px/1.05 var(--hand);color:var(--red-deep)}
 
 /* ── portrait: the desk becomes a tall scroll ───────────── */
-@media (max-aspect-ratio:1/1){
+@media (max-aspect-ratio:1/1),(max-height:500px) and (pointer:coarse){
   body{overflow:auto}
   .wrap{position:relative;inset:auto;display:block}
   .stage{width:100vw;aspect-ratio:600/2640}
@@ -167,8 +168,21 @@ body.open .scrim{opacity:1;pointer-events:auto}
   #laptop .prompt{font-size:2.2cqw} #laptop .prompt i{width:1.3cqw;height:2.5cqw}
   :root{--lr:95vmax}
   .hud{display:none}
-  .switches{gap:16px;background:rgba(20,14,10,.82);padding:9px 12px;border-radius:24px;box-shadow:0 0 0 1px rgba(239,230,210,.12)}
+  .switches{gap:18px;background:rgba(20,14,10,.82);padding:0 14px;border-radius:24px;box-shadow:0 0 0 1px rgba(239,230,210,.12)}
+  .switch{padding:12px 0}
+  .obj{touch-action:manipulation;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}   /* a finger that lands on something can still scroll past it */
+  .wrap{-webkit-tap-highlight-color:transparent}
+  .desk{will-change:transform}                                                                          /* the wood is painted once, not on every scroll */
+  #laptop{filter:none} #laptop>svg{filter:drop-shadow(var(--sx,4px) var(--sy,8px) var(--sb,12px) rgba(0,0,0,.62))}   /* the screen moves, its shadow does not */
+  .sheet{padding-top:0}
+  .file{position:sticky;top:0;z-index:3;margin:0 calc(-1*clamp(22px,5vw,56px)) 16px;padding:6px clamp(22px,5vw,56px);background:linear-gradient(var(--paper),var(--paper)) 14px 0 no-repeat;box-shadow:inset 0 -1px 0 rgba(28,25,21,.12)}
+  .file button{padding:14px 0;border:0;text-decoration:underline;text-underline-offset:5px}
+  .links{gap:2px 22px;margin-top:6px} .links a,.links button{padding:15px 0 5px}
 }
+@media (max-height:500px) and (pointer:coarse) and (min-aspect-ratio:1/1){                                /* a phone on its side */
+  .stage{width:min(100vw,560px);margin:0 auto} .pane{aspect-ratio:auto;height:82vh}
+}
+@media (hover:none){.obj:hover:not(.drag){--s:1;z-index:auto}}
 @media (prefers-reduced-motion:reduce){.obj,.sheet,.scrim,.dark{transition:none}#laptop .prompt i{animation:none}}
 
 /* ── the entrance: pitch black, one lamp cord ───────────── */
@@ -176,7 +190,7 @@ body.open .scrim{opacity:1;pointer-events:auto}
   -webkit-mask-image:radial-gradient(circle at var(--bx,50vw) var(--by,20vh),transparent calc(var(--br,-40vmax) - 0vmax),#000 calc(var(--br,-40vmax) + 40vmax));
   mask-image:radial-gradient(circle at var(--bx,50vw) var(--by,20vh),transparent calc(var(--br,-40vmax) - 0vmax),#000 calc(var(--br,-40vmax) + 40vmax))}
 html.unlit .black,html.haunted .black{display:block}
-.intro{position:fixed;inset:0;z-index:31;display:none;overflow:hidden;touch-action:none}
+.intro{position:fixed;inset:0;z-index:31;display:none;overflow:hidden;touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 html.unlit .intro{display:block}
 html.unlit,html.unlit body{overflow:hidden}
 .lampset{position:absolute;inset:0;pointer-events:none}
@@ -675,6 +689,7 @@ const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [..
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const root = document.documentElement, stage = $('#stage');
 const objs = $$('.obj:not(.static)');
+const tallq = matchMedia('(max-aspect-ratio:1/1),(max-height:500px) and (pointer:coarse)'), tall = () => tallq.matches;   // the desk as a tall scroll: phones, mostly
 const act = {};                                                  // objects that do something before they open a file
 
 /* ══ SOUND ═══════════════════════════════════════════════════
@@ -757,7 +772,7 @@ const snd = (() => {
     }
     if (ctx.state !== 'running') ctx.resume().catch(() => {});
   }
-  ['pointerdown', 'pointerup', 'keydown', 'click'].forEach(e => addEventListener(e, start, { capture: true, passive: true }));
+  ['pointerdown', 'pointerup', 'touchend', 'keydown', 'click'].forEach(e => addEventListener(e, start, { capture: true, passive: true }));
   document.addEventListener('visibilitychange', () => { if (ctx) document.hidden ? ctx.suspend() : on && ctx.resume(); });
   /* made ahead of time in quiet moments: the lamp's first, the rest once the desk is lit. The long dark one is made in the dark */
   addEventListener('load', () => { const q = Object.keys(MADE).filter(n => n !== 'dark'), idle = window.requestIdleCallback || (f => setTimeout(f, 60)); (function next() { if (!q.length) return; if (!on || (q.length < 21 && root.classList.contains('unlit'))) return setTimeout(next, 600); idle(() => { sample(q.shift()); setTimeout(next, 30); }); })(); });
@@ -787,15 +802,38 @@ hears.forEach(b => b.addEventListener('click', () => { snd.set(!snd.on); said();
 
 /* ── the lamp: a pool of light that eases toward the pointer ── */
 let tx = innerWidth * .5, ty = innerHeight * .36, lx = tx, ly = ty, touch = false;
+addEventListener('pointerdown', e => { touch = e.pointerType === 'touch'; }, { capture: true, passive: true });
+$('.wrap').addEventListener('click', e => { if (touch && tall() && !e.target.closest('button')) { tx = e.clientX; ty = e.clientY; } });   // tap the bare desk and the lamp comes over
 addEventListener('pointermove', e => { if (e.pointerType === 'touch') { touch = true; return; } tx = e.clientX; ty = e.clientY; });
-addEventListener('scroll', () => { if (touch || matchMedia('(max-aspect-ratio:1/1)').matches) { tx = innerWidth * .5; ty = innerHeight * .42; } }, { passive: true });
+addEventListener('scroll', () => { if (touch || tall()) { tx = innerWidth * .5; ty = innerHeight * .42; } }, { passive: true });
 objs.forEach(o => o.addEventListener('focus', () => {            // tabbing moves the lamp
   if (!o.matches(':focus-visible')) return;
   const r = o.getBoundingClientRect(); tx = r.left + r.width / 2; ty = r.top + r.height / 2;
 }));
 const needle = $('#needle'), scr = $('#scr'), phone = $('#phone'), hx = $('#hx'), hy = $('#hy');
+/* a phone has less to spare: nothing is worked out under the black, nothing off the screen, and nothing that has not moved */
+let seen = ''; const near = b => b.bottom > -90 && b.top < innerHeight + 90;
+const to = (el, k, v) => { if (el.style.getPropertyValue(k) !== v) el.style.setProperty(k, v); };
+['load', 'pageshow', 'file'].forEach(n => addEventListener(n, () => { seen = ''; }));
+function frugal() {
+  const c = root.classList; if (c.contains('unlit') && !c.contains('dawn')) return;
+  const ease = (a, b) => RM || Math.abs(b - a) < .6 ? b : a + (b - a) * .12; lx = ease(lx, tx); ly = ease(ly, ty);
+  const now = [lx.toFixed(1), ly.toFixed(1), Math.round(scrollY), innerWidth, innerHeight].join(); if (now === seen && !c.contains('haunted') && !$('.drag')) return; seen = now;
+  const s = scr.getBoundingClientRect(), p = phone.getBoundingClientRect(), n = needle.getBoundingClientRect(), all = objs.map(o => [o, o.getBoundingClientRect()]).filter(q => near(q[1]));
+  to(root, '--lx', lx.toFixed(1) + 'px'); to(root, '--ly', ly.toFixed(1) + 'px');
+  for (const [r, a, w, h] of [[s, 'e', .81, .98], [p, 'p', 1.13, .65]]) {
+    if (!near(r)) { to(root, `--${a}y`, '-9999px'); continue; }
+    to(root, `--${a}x`, Math.round(r.left + r.width / 2) + 'px'); to(root, `--${a}y`, Math.round(r.top + r.height / 2) + 'px'); to(root, `--${a}w`, Math.round(r.width * w) + 'px'); to(root, `--${a}h`, Math.round(r.height * h) + 'px');
+  }
+  for (const [o, b] of all) {
+    const dx = b.left + b.width / 2 - lx, dy = b.top + b.height / 2 - ly, d = Math.hypot(dx, dy) || 1, k = Math.min(26, 4 + d / 26);
+    to(o, '--sx', Math.round(dx / d * k) + 'px'); to(o, '--sy', Math.round(dy / d * k + 3) + 'px'); to(o, '--sb', Math.round(6 + k * .7) + 'px');
+  }
+  if (near(n)) needle.setAttribute('transform', `rotate(${(Math.atan2(ly - (n.top + n.height / 2), lx - (n.left + n.width / 2)) * 180 / Math.PI + 88).toFixed(1)})`);
+}
 function frame() {
-  if (root.classList.contains('close-up')) return requestAnimationFrame(frame);   // the desk holds still while the laptop is up close
+  if (root.classList.contains('close-up')) return requestAnimationFrame(frame);
+  if (tall()) { frugal(); return requestAnimationFrame(frame); }   // the desk holds still while the laptop is up close
   lx += (tx - lx) * (RM ? 1 : .12); ly += (ty - ly) * (RM ? 1 : .12);
   root.style.setProperty('--lx', lx + 'px'); root.style.setProperty('--ly', ly + 'px');
   // screens are emissive: keep their glow glued to them, even when dragged
@@ -899,7 +937,9 @@ addEventListener('keydown', e => {
     c.fillStyle = done ? 'rgba(111,211,180,.75)' : 'rgba(239,230,210,.62)'; rr(x + 44, y + 8, (cw - 72) * k.w, 6, 3); c.fill();
     c.globalAlpha = 1;
   }
+  let odd = 0;
   function draw(t) {
+    if (tall() && !RM && ((odd ^= 1) || (root.classList.contains('unlit') && !root.classList.contains('dawn')) || document.body.classList.contains('open') || !near(scr.getBoundingClientRect()))) return requestAnimationFrame(draw);
     const u = RM ? 12500 : t % total, fade = clamp(u / 300) * (1 - clamp((u - 13300) / 600));
     c.fillStyle = '#06090a'; c.fillRect(0, 0, W, H);
     c.globalAlpha = fade;
@@ -938,8 +978,12 @@ const hush = on => behind.forEach(b => b.inert = on);            // nothing behi
 function spread(x, y, ms) {
   black.style.setProperty('--bx', x + 'px'); black.style.setProperty('--by', y + 'px');
   return new Promise(done => {
-    let t0 = 0;                                                   // counted from the first frame, not from the call
+    let t0 = 0, n = 0;                                            // counted from the first frame, not from the call
     (function step(now) {
+      if (tall() && ++n === 7 && now - t0 > 260) {                // a phone that cannot keep up gets a clean fade instead of a stutter
+        black.style.transition = 'opacity .6s'; black.style.opacity = 0;
+        return setTimeout(() => { black.style.transition = 'none'; done(); requestAnimationFrame(() => { black.style.transition = ''; }); }, 620);
+      }
       const p = t0 ? Math.min(1, Math.max(0, (now - t0) / ms)) : 0, e = 1 - (1 - p) ** 3;
       black.style.setProperty('--br', -40 + e * 190 + 'vmax');
       t0 ||= now; p < 1 ? requestAnimationFrame(step) : done();
@@ -952,8 +996,9 @@ const shut = () => { black.style.setProperty('--br', '-40vmax'); black.style.opa
 (() => {
   if (!root.classList.contains('unlit')) return;
   const intro = $('#intro'), cord = $('#cord'), chainp = $('#chainp'), knob = $('#knob'), bulb = $('#bulb');
-  const N = 18; let W, H, L, seg, ax, ay = 34, pts, held = null, tug = 0, gone = false, raf;
+  const N = 18; let W, H, L, seg, ax, ay = 34, pts, held = null, tug = 0, gone = false, raf, grab = null;
   function size() {
+    if (pts && (held || tug || gone)) return;                     // a phone's address bar comes and goes; not in the middle of a pull
     W = innerWidth; H = innerHeight; L = Math.min(430, Math.max(190, H * .5)); seg = L / (N - 1); ax = W / 2;
     pts = Array.from({ length: N }, (_, i) => ({ x: ax + i * 1.6, y: ay + i * seg, px: ax + i * 1.6 - (RM ? 0 : i * .10), py: ay + i * seg }));
     if (RM) pts.forEach(p => { p.x = p.px = ax; });
@@ -989,26 +1034,37 @@ const shut = () => { black.style.setProperty('--br', '-40vmax'); black.style.opa
     draw(); raf = requestAnimationFrame(loop);
   }
   const rest = () => { if (RM) size(); };
-  cord.addEventListener('pointerdown', e => { snd('chain', cord, { soft: .8 }); held = { x: e.clientX, y: e.clientY - 12 }; cord.setPointerCapture(e.pointerId); });
-  cord.addEventListener('pointermove', e => { if (held) held = { x: e.clientX, y: e.clientY - 12 }; });
-  ['pointerup', 'pointercancel'].forEach(n => cord.addEventListener(n, () => { held = null; rest(); }));
-  cord.addEventListener('click', () => { if (!gone) { if (RM) light(); else tug = 16; } });       // a tap or Enter pulls it for you
+  cord.addEventListener('pointerdown', e => { if (e.pointerType === 'touch') return; snd('chain', cord, { soft: .8 }); held = { x: e.clientX, y: e.clientY - 12 }; cord.setPointerCapture(e.pointerId); });
+  cord.addEventListener('pointermove', e => { if (held && !grab) held = { x: e.clientX, y: e.clientY - 12 }; });
+  ['pointerup', 'pointercancel'].forEach(n => cord.addEventListener(n, () => { if (grab) return; held = null; rest(); }));
+  const pull = () => { if (gone || tug) return; held = null; if (RM) return light(); tug = 16; setTimeout(light, 700); };   // the lamp comes on even if the chain is slow to follow
+  cord.addEventListener('click', pull);                           // a tap or Enter pulls it for you
+  /* a finger does not have to find the cord: touch anywhere and pull, or just tap */
+  intro.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'touch' || gone || grab || e.target.closest('.hurry,.hear')) return;
+    const k = pts[N - 1]; grab = { id: e.pointerId, x: e.clientX, y: e.clientY, kx: k.x, ky: k.y }; held = { x: k.x, y: k.y }; snd('chain', cord, { soft: .8 });
+  });
+  const mine = e => grab && e.pointerId === grab.id;
+  addEventListener('pointermove', e => { if (mine(e) && !gone) held = { x: grab.kx + e.clientX - grab.x, y: grab.ky + e.clientY - grab.y }; });
+  addEventListener('pointerup', e => { if (mine(e)) { grab = null; pull(); } });
+  addEventListener('pointercancel', e => { if (mine(e)) { const far = held && held.y - grab.ky > 20; grab = held = null; if (far) pull(); else rest(); } });
+  intro.addEventListener('touchmove', e => e.preventDefault(), { passive: false });   // the page behind stays put
   intro.addEventListener('pointermove', e => {                    // the air moves when you do
     if (held || RM || e.pointerType === 'touch') return;
     for (const p of pts.slice(4)) { const d = Math.hypot(e.clientX - p.x, e.clientY - p.y); if (d < 60) p.px -= Math.max(-6, Math.min(6, e.movementX)) * .05; }
   });
-  intro.addEventListener('pointerdown', e => { if (e.target === cord || e.target.closest('.hurry,.hear')) return; intro.classList.add('hint'); snd('chain', cord, { soft: .4 }); if (!RM) pts[N - 1].px -= e.clientX > ax ? 9 : -9; });
+  intro.addEventListener('pointerdown', e => { if (e.pointerType === 'touch' || e.target === cord || e.target.closest('.hurry,.hear')) return; intro.classList.add('hint'); snd('chain', cord, { soft: .4 }); if (!RM) pts[N - 1].px -= e.clientX > ax ? 9 : -9; });
   const key = e => { if ((e.key === 'Enter' || e.key === ' ') && document.activeElement === document.body) { e.preventDefault(); cord.click(); } };
   addEventListener('keydown', key);
   addEventListener('resize', size);
   const nudge = setTimeout(() => intro.classList.add('hint'), 1800);
   function end() {
     cancelAnimationFrame(raf); clearTimeout(nudge); removeEventListener('keydown', key); removeEventListener('resize', size);
-    root.classList.remove('unlit'); hush(false); intro.remove(); black.style.opacity = ''; shut();
+    root.classList.remove('unlit', 'dawn'); hush(false); intro.remove(); black.style.opacity = ''; shut();
   }
   async function light() {
     if (gone) return; gone = true; held = null; snd('pull', cord);
-    lx = ax; ly = Math.min(H * .4, ay + 200);
+    lx = ax; ly = Math.min(H * .4, ay + 200); if (tall()) { tx = lx; ty = ly; } root.classList.add('dawn');
     if (RM) { black.style.transition = 'opacity .5s'; black.style.opacity = 0; intro.style.opacity = 0; snd('glow', bulb, { wait: .08 }); await sleep(520); black.style.transition = ''; return end(); }
     const on = (v, d) => { intro.classList.toggle('lit', v > 0); black.style.opacity = 1 - d; };
     on(1, .28); snd('spark', bulb, { wait: .07 }); await sleep(90); on(0, 0); await sleep(210);      // it catches, drops, catches, holds
@@ -1023,7 +1079,6 @@ const shut = () => { black.style.setProperty('--br', '-40vmax'); black.style.opa
 /* ── 2. the late show: tap Us ── */
 (() => {
   const tickets = $('#tickets'), stubs = $$('svg > g', tickets), us = $('#us'), reach = $('#reach'), note = $('#moved');
-  const tall = () => matchMedia('(max-aspect-ratio:1/1)').matches;
   /* where each thing goes, in stage units: [desk x, y, turn, portrait x, y] */
   const tag = $('.obj[data-open="about"][style*="--x:1326"]'), cal = $('.obj[data-hit="run"]');
   const haunts = [{ o: tag, name: 'name tag', to: [736, 333, -17, 50, 2436] }, { o: cal, name: 'calendar', to: [1140, 652, -9, 60, 222] }];
