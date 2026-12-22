@@ -34,7 +34,7 @@
   --sans:"Hanken Grotesk",system-ui,sans-serif;
   --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
   --hand:"Nanum Pen Script","Bradley Hand",cursive;
-  --lx:50vw; --ly:38vh; --lr:44vmax;
+  --lx:50vw; --ly:38vh; --lr:44vmax; --oy:0px;
   --ex:50vw; --ey:30vh; --px:80vw; --py:40vh;
   --ew:21vmax; --eh:15vmax; --pw:9vmax; --ph:11vmax;
 }
@@ -84,17 +84,17 @@ a{color:inherit}
 /* ── light ──────────────────────────────────────────────── */
 .dark{position:fixed;inset:0;pointer-events:none;background:#050302;opacity:.95;transition:opacity .9s;
   -webkit-mask-image:
-    radial-gradient(circle var(--lr) at var(--lx) var(--ly),transparent 0,transparent 16%,rgba(0,0,0,.55) 42%,#000 78%),
-    radial-gradient(ellipse var(--ew) var(--eh) at var(--ex) var(--ey),rgba(0,0,0,.30) 0,rgba(0,0,0,.82) 55%,#000 100%),
-    radial-gradient(ellipse var(--pw) var(--ph) at var(--px) var(--py),rgba(0,0,0,.45) 0,#000 100%);
+    radial-gradient(circle var(--lr) at var(--lx) calc(var(--ly) + var(--oy)),transparent 0,transparent 16%,rgba(0,0,0,.55) 42%,#000 78%),
+    radial-gradient(ellipse var(--ew) var(--eh) at var(--ex) calc(var(--ey) + var(--oy)),rgba(0,0,0,.30) 0,rgba(0,0,0,.82) 55%,#000 100%),
+    radial-gradient(ellipse var(--pw) var(--ph) at var(--px) calc(var(--py) + var(--oy)),rgba(0,0,0,.45) 0,#000 100%);
   -webkit-mask-composite:source-in;
   mask-image:
-    radial-gradient(circle var(--lr) at var(--lx) var(--ly),transparent 0,transparent 16%,rgba(0,0,0,.55) 42%,#000 78%),
-    radial-gradient(ellipse var(--ew) var(--eh) at var(--ex) var(--ey),rgba(0,0,0,.30) 0,rgba(0,0,0,.82) 55%,#000 100%),
-    radial-gradient(ellipse var(--pw) var(--ph) at var(--px) var(--py),rgba(0,0,0,.45) 0,#000 100%);
+    radial-gradient(circle var(--lr) at var(--lx) calc(var(--ly) + var(--oy)),transparent 0,transparent 16%,rgba(0,0,0,.55) 42%,#000 78%),
+    radial-gradient(ellipse var(--ew) var(--eh) at var(--ex) calc(var(--ey) + var(--oy)),rgba(0,0,0,.30) 0,rgba(0,0,0,.82) 55%,#000 100%),
+    radial-gradient(ellipse var(--pw) var(--ph) at var(--px) calc(var(--py) + var(--oy)),rgba(0,0,0,.45) 0,#000 100%);
   mask-composite:intersect}
 .warm{position:fixed;inset:0;pointer-events:none;mix-blend-mode:soft-light;
-  background:radial-gradient(circle calc(var(--lr)*.62) at var(--lx) var(--ly),rgba(255,214,150,.75) 0,rgba(255,190,110,.25) 45%,transparent 75%)}
+  background:radial-gradient(circle calc(var(--lr)*.62) at var(--lx) calc(var(--ly) + var(--oy)),rgba(255,214,150,.75) 0,rgba(255,190,110,.25) 45%,transparent 75%)}
 body.room .dark{opacity:.18}
 body.room .warm{opacity:.5}
 
@@ -166,7 +166,9 @@ body.open .scrim{opacity:1;pointer-events:auto}
   .obj{left:calc(var(--mx)/600*100%);top:calc(var(--my)/2640*100%);width:calc(var(--mw)/600*100%)}
   .tape{font-size:2.3cqw;padding:1.3cqw 2cqw 1.1cqw;top:calc(100% + 2cqw)}
   #laptop .prompt{font-size:2.2cqw} #laptop .prompt i{width:1.3cqw;height:2.5cqw}
-  :root{--lr:95vmax}
+  :root{--lr:min(62vmax,110vw);--oy:100px}                                                              /* the same small pool of light as on a laptop, with the room dark around it */
+  .dark,.warm,.black{inset:calc(-1*var(--oy)) 0}                                                        /* the dark runs on under the phone's own bars */
+  body{background:#070403}
   .hud{display:none}
   .switches{gap:18px;background:rgba(20,14,10,.82);padding:0 14px;border-radius:24px;box-shadow:0 0 0 1px rgba(239,230,210,.12)}
   .switch{padding:12px 0}
@@ -181,19 +183,18 @@ body.open .scrim{opacity:1;pointer-events:auto}
   .links{gap:2px 22px;margin-top:6px} .links a,.links button{padding:15px 0 5px}
 }
 @media (max-height:500px) and (pointer:coarse) and (min-aspect-ratio:1/1){                                /* a phone on its side */
-  .stage{width:min(100vw,560px);margin:0 auto} .pane{aspect-ratio:auto;height:82vh}
+  :root{--lr:44vmax} .stage{width:min(100vw,560px);margin:0 auto} .pane{aspect-ratio:auto;height:82vh}
 }
 @media (hover:none){.obj:hover:not(.drag){--s:1;z-index:auto}}
 @media (prefers-reduced-motion:reduce){.obj,.sheet,.scrim,.dark{transition:none}#laptop .prompt i{animation:none}}
 
 /* ── the entrance: pitch black, one lamp cord ───────────── */
-.black{position:fixed;inset:0;background:#020101;z-index:30;display:none;touch-action:none;
-  -webkit-mask-image:radial-gradient(circle at var(--bx,50vw) var(--by,20vh),transparent calc(var(--br,-40vmax) - 0vmax),#000 calc(var(--br,-40vmax) + 40vmax));
-  mask-image:radial-gradient(circle at var(--bx,50vw) var(--by,20vh),transparent calc(var(--br,-40vmax) - 0vmax),#000 calc(var(--br,-40vmax) + 40vmax))}
+.black{position:fixed;inset:0;background:#020101;z-index:30;display:none;touch-action:none;}
+.black.hole{-webkit-mask-image:radial-gradient(circle at var(--bx) calc(var(--by) + var(--oy)),rgba(0,0,0,var(--ba)) var(--b0),#000 var(--b1));mask-image:radial-gradient(circle at var(--bx) calc(var(--by) + var(--oy)),rgba(0,0,0,var(--ba)) var(--b0),#000 var(--b1))}         /* plain solid black until the lamp cuts a hole in it */
 html.unlit .black,html.haunted .black{display:block}
 .intro{position:fixed;inset:0;z-index:31;display:none;overflow:hidden;touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 html.unlit .intro{display:block}
-html.unlit,html.unlit body{overflow:hidden}
+html.unlit,html.unlit body{overflow:hidden;background:#020101}
 .lampset{position:absolute;inset:0;pointer-events:none}
 .intro.up .lampset{transform:translateY(-115vh);transition:transform .8s cubic-bezier(.6,0,.8,.4) .35s}
 .intro svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
@@ -806,9 +807,17 @@ hears.forEach(b => b.addEventListener('click', () => { snd.set(!snd.on); said();
 /* ── the lamp: a pool of light that eases toward the pointer ── */
 let tx = innerWidth * .5, ty = innerHeight * .36, lx = tx, ly = ty, touch = false;
 addEventListener('pointerdown', e => { touch = e.pointerType === 'touch'; }, { capture: true, passive: true });
-$('.wrap').addEventListener('click', e => { if (touch && tall() && !e.target.closest('button')) { tx = e.clientX; ty = e.clientY; } });   // tap the bare desk and the lamp comes over
+/* a finger carries the lamp, scrolling or not. Let go after a scroll and it settles where you read; let go without one and it stays put */
+let finger = false, from = 0; const settle = () => { tx = innerWidth * .5; ty = innerHeight * .42; };
+const carry = e => { if (!finger) return; const t = e.touches[0]; tx = t.clientX; ty = t.clientY - 24; };   // just above the fingertip, so the finger does not hide it
+addEventListener('touchstart', e => {
+  finger = tall() && e.touches.length === 1 && !e.target.closest('.switches,.sheet,.scrim') && !/unlit|haunted|close-up/.test(root.className);
+  touch = true; from = scrollY; carry(e);
+}, { passive: true });
+addEventListener('touchmove', carry, { passive: true });
+['touchend', 'touchcancel'].forEach(n => addEventListener(n, () => { if (finger && Math.abs(scrollY - from) > 4) settle(); finger = false; }, { passive: true }));
 addEventListener('pointermove', e => { if (e.pointerType === 'touch') { touch = true; return; } tx = e.clientX; ty = e.clientY; });
-addEventListener('scroll', () => { if (touch || tall()) { tx = innerWidth * .5; ty = innerHeight * .42; } }, { passive: true });
+addEventListener('scroll', () => { if (!finger && (touch || tall())) settle(); }, { passive: true });
 objs.forEach(o => o.addEventListener('focus', () => {            // tabbing moves the lamp
   if (!o.matches(':focus-visible')) return;
   const r = o.getBoundingClientRect(); tx = r.left + r.width / 2; ty = r.top + r.height / 2;
@@ -835,8 +844,8 @@ function frugal() {
   if (near(n)) needle.setAttribute('transform', `rotate(${(Math.atan2(ly - (n.top + n.height / 2), lx - (n.left + n.width / 2)) * 180 / Math.PI + 88).toFixed(1)})`);
 }
 function frame() {
-  if (root.classList.contains('close-up')) return requestAnimationFrame(frame);
-  if (tall()) { frugal(); return requestAnimationFrame(frame); }   // the desk holds still while the laptop is up close
+  if (root.classList.contains('close-up')) return requestAnimationFrame(frame);   // the desk holds still while the laptop is up close
+  if (tall()) { frugal(); return requestAnimationFrame(frame); }
   lx += (tx - lx) * (RM ? 1 : .12); ly += (ty - ly) * (RM ? 1 : .12);
   root.style.setProperty('--lx', lx + 'px'); root.style.setProperty('--ly', ly + 'px');
   // screens are emissive: keep their glow glued to them, even when dragged
@@ -977,7 +986,8 @@ root.dataset.ready = 1;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const black = $('#black'), behind = $$('.wrap,.switch');
 const hush = on => behind.forEach(b => b.inert = on);            // nothing behind a moment can be tabbed to
-/* the light spreads from a point: --br is the radius of the hole in the dark */
+/* the light spreads from a point: a hole in the dark, soft for 40vmax past its edge. Never a negative radius, which not every browser draws */
+const hole = r => { const q = black.style; q.setProperty('--ba', Math.max(0, -r / 40)); q.setProperty('--b0', Math.max(0, r) + 'vmax'); q.setProperty('--b1', Math.max(.1, r + 40) + 'vmax'); black.classList.add('hole'); };
 function spread(x, y, ms) {
   black.style.setProperty('--bx', x + 'px'); black.style.setProperty('--by', y + 'px');
   return new Promise(done => {
@@ -988,12 +998,12 @@ function spread(x, y, ms) {
         return setTimeout(() => { black.style.transition = 'none'; done(); requestAnimationFrame(() => { black.style.transition = ''; }); }, 620);
       }
       const p = t0 ? Math.min(1, Math.max(0, (now - t0) / ms)) : 0, e = 1 - (1 - p) ** 3;
-      black.style.setProperty('--br', -40 + e * 190 + 'vmax');
+      hole(-40 + e * 190);
       t0 ||= now; p < 1 ? requestAnimationFrame(step) : done();
     })(0);
   });
 }
-const shut = () => { black.style.setProperty('--br', '-40vmax'); black.style.opacity = 1; };
+const shut = () => { black.classList.remove('hole'); black.style.opacity = 1; };
 
 /* ── 1. the entrance: a ball chain you can grab, swing and pull ── */
 (() => {

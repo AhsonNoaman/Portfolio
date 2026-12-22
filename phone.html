@@ -21,6 +21,10 @@ const log=s=>{o.textContent+='\n'+s},nap=ms=>new Promise(r=>setTimeout(r,ms));
   log('resting: '+await fps(1500));log('scrolling: '+await fps(3000,()=>w.scrollBy(0,6)));}
  if(Y){w.scrollTo(0,Y);await nap(900)}
  if(OPEN){const el=d.querySelector(OPEN);const r=el.getBoundingClientRect();await tap(r.left+r.width*(+q.get('fx')||.5),r.top+r.height*(+q.get('fy')||.5));await nap(+q.get('wait')||1200);const s=d.querySelector('.sheet.on');if(s&&q.get('sy')){s.scrollTop=+q.get('sy');await nap(1200)}}
+ const te=(el,ty,x,y)=>el.dispatchEvent(new w.TouchEvent(ty,{bubbles:true,cancelable:true,touches:ty==='touchend'?[]:[new w.Touch({identifier:1,target:el,clientX:x,clientY:y})]}));
+ const lamp=()=>w.document.documentElement.style.getPropertyValue('--lx')+' '+w.document.documentElement.style.getPropertyValue('--ly');
+ if(q.get('finger')){const [x,y]=q.get('finger').split(',').map(Number),el=at(W/2,H/2);te(el,'touchstart',W/2,H/2);for(let i=1;i<=20;i++){te(el,'touchmove',W/2+(x-W/2)*i/20,H/2+(y-H/2)*i/20);if(q.get('scroll'))w.scrollBy(0,+q.get('scroll')/20);await nap(16)}await nap(700);log('finger at '+x+' '+y+', lamp at '+lamp());if(q.get('lift')){te(el,'touchend',x,y);await nap(900);log('let go, lamp at '+lamp())}}
+ if(q.get('moving'))log('scrolling with a finger down: '+await (async()=>{const el=at(W/2,H/2);te(el,'touchstart',W/2,H*.8);let n=0;const r=await fps(3000,()=>{n++;w.scrollBy(0,6);te(el,'touchmove',W/2,H*.8-(n%60)*6)});te(el,'touchend',0,0);return r})());
  log('done');
 })();
 </script>
