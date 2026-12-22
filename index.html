@@ -795,7 +795,7 @@ const snd = (() => {
   addEventListener('load', () => { const q = Object.keys(MADE).filter(n => n !== 'dark'), idle = window.requestIdleCallback || (f => setTimeout(f, 60)); (function next() { if (!q.length) return; if (!on || (q.length < 21 && root.classList.contains('unlit'))) return setTimeout(next, 600); idle(() => { sample(q.shift()); setTimeout(next, 30); }); })(); });
 
   /* play one. from: the thing it comes from, so it is heard from that side of the desk */
-  const LATE = { glow: 1500, dark: 2500 };                        // a long sound can come in late; a short one that has missed its moment is dropped
+  const LATE = { pull: 1200, glow: 8000, dark: 2500 };            // a phone can take a second to wake its speaker, or wait for the next touch. The lamp still gets its sound; any other short one that missed its moment is dropped
   function play(name, from, { wait = 0, soft = 1 } = {}) {
     if (!on) return; const asked = now(); if (asked - (lately[name] ?? -99) < 24 && !wait) return; lately[name] = asked;
     const go = () => {
