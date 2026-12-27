@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Ahson Noaman</title>
+<meta name="robots" content="noindex" />
+<meta name="referrer" content="no-referrer" />
+<script>
+/* any wrong address goes to the desk. One that names a file, like /resume or /work, opens it */
+(() => { const m = location.pathname.match(/^\/(work|route|resume|contact|about|ledger|off)\/?$/i); location.replace('/' + (m ? '#' + m[1].toLowerCase() : '')); })();
+</script>
+<noscript><meta http-equiv="refresh" content="0;url=/" /></noscript>
+<style>body{margin:0;background:#020101;color:#efe6d2;font:16px/1.5 system-ui,sans-serif;display:grid;place-items:center;min-height:100vh}a{color:inherit}</style>
+</head>
+<body><p><a href="/">Ahson Noaman's desk</a></p></body>
+</html>
