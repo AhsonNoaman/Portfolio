@@ -12,15 +12,18 @@
 <meta property="og:title" content="Ahson Noaman's desk" />
 <meta property="og:description" content="Product manager. What I shipped at Gemini and Uber, six things I built on my own time, and everything else on the desk. Move the lamp, pick things up." />
 <meta property="og:url" content="https://ahsonnoaman.com/" />
-<meta property="og:image" content="https://ahsonnoaman.com/og.png" />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="A desk seen from above in lamplight: a MacBook Air showing a roadmap board, a trading notebook, a boarding pass from Toronto to Waterloo to New York, a phone, poker cards, horror ticket stubs, a trail map and a weight plate." />
+<meta property="og:image" content="https://ahsonnoaman.com/link-preview.jpg" />
+<meta property="og:image:width" content="2400" />
+<meta property="og:image:height" content="1260" />
+<meta property="og:image:alt" content="A light bulb glowing in the dark. Its filament is one line of handwriting that spells ahson." />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Ahson Noaman's desk" />
 <meta name="twitter:description" content="Product manager. What I shipped at Gemini and Uber, six things I built on my own time, and everything else on the desk. Move the lamp, pick things up." />
-<meta name="twitter:image" content="https://ahsonnoaman.com/og.png" />
+<meta name="twitter:image" content="https://ahsonnoaman.com/link-preview.jpg" />
 <meta name="theme-color" content="#0b0806" />
+<!-- visitor counts, by Vercel: how many people come and which files they open. No cookies, nothing about who anyone is -->
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js" data-disable-auto-track="1"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&family=Nanum+Pen+Script&display=swap" rel="stylesheet" />
@@ -60,7 +63,7 @@ a{color:inherit}
 .stage{position:relative;width:min(100vw,160vh);aspect-ratio:16/10;container-type:inline-size}
 .obj{position:absolute;left:calc(var(--x)/1600*100%);top:calc(var(--y)/1000*100%);width:calc(var(--w)/1600*100%);
   transform:translate(var(--dx,0px),var(--dy,0px)) rotate(var(--r,0deg)) scale(var(--s,1));
-  transition:transform .35s cubic-bezier(.2,.9,.25,1.2);touch-action:none;-webkit-tap-highlight-color:transparent;
+  transition:transform .35s cubic-bezier(.2,.9,.25,1.2);touch-action:none;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;
   filter:drop-shadow(var(--sx,4px) var(--sy,8px) var(--sb,12px) rgba(0,0,0,.62));outline:0}
 .obj svg{display:block;width:100%;height:auto;overflow:visible;pointer-events:none}
 .obj:hover,.obj:focus-visible{--s:1.035;z-index:5}
@@ -115,13 +118,13 @@ body.room .warm{opacity:.5}
   background:var(--paper);overflow-y:auto;overscroll-behavior:contain;
   transform:translateX(104%) rotate(1.2deg);transform-origin:100% 100%;transition:transform .5s cubic-bezier(.2,.85,.2,1);
   box-shadow:-30px 0 80px rgba(0,0,0,.55);padding:44px clamp(22px,5vw,56px) 80px;
-  background-image:linear-gradient(rgba(28,25,21,.045) 1px,transparent 1px);background-size:100% 30px;background-position:0 14px}
-.sheet::before{content:"";position:absolute;left:0;top:0;bottom:0;width:14px;
-  background:radial-gradient(circle at 0 50%,var(--desk-2) 5px,transparent 5.5px) 0 0/14px 22px repeat-y}
+  background-image:radial-gradient(circle at 0 50%,var(--desk-2) 5px,transparent 5.5px),linear-gradient(rgba(28,25,21,.045) 1px,transparent 1px);
+  background-size:14px 22px,100% 30px;background-position:0 0,0 14px;background-repeat:repeat-y,repeat;background-attachment:local}   /* punched holes and lines, scrolling with the words */
 body.open .scrim{opacity:1;pointer-events:auto}
 .sheet.on{transform:none}
 .sheet[hidden]{display:block;visibility:hidden}
 .sheet.on{visibility:visible}
+html.instant :is(.sheet,.scrim){transition:none}
 .file{display:flex;justify-content:space-between;align-items:center;font:500 11px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);margin-bottom:34px}
 .file{gap:16px;line-height:1.5}
 .file button{font:inherit;letter-spacing:inherit;text-transform:inherit;border-bottom:1px solid currentColor;padding-bottom:2px;white-space:nowrap;flex:none}
@@ -139,6 +142,7 @@ body.open .scrim{opacity:1;pointer-events:auto}
 .case .k{font:500 11px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
 .case .big{font:400 54px/.9 var(--serif);color:var(--red);text-align:right;white-space:nowrap}
 .case .big small{display:block;font:500 10px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);margin-top:6px}
+.case .bigs{display:flex;justify-content:flex-end;gap:26px}.case:has(.bigs) .k{white-space:nowrap}
 .case .body{grid-column:1/-1}
 .dl{display:grid;grid-template-columns:7.5em 1fr;gap:5px 14px;margin-top:12px;font-size:14.5px;line-height:1.5;color:#3a342b}
 .dl dt{font:500 10.5px/2 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
@@ -156,7 +160,7 @@ body.open .scrim{opacity:1;pointer-events:auto}
 .hobby{border-top:1.5px solid var(--ink);padding:18px 0 20px;display:grid;grid-template-columns:2.2em 1fr;gap:0 10px}
 .hobby .n{font:400 26px/1 var(--hand);color:var(--red)}
 .hobby.hit{background:linear-gradient(90deg,rgba(241,213,107,.55),rgba(241,213,107,0) 85%)}
-.hand{font:400 27px/1.05 var(--hand);color:var(--red-deep)}
+.sheet .hand{font:400 27px/1.05 var(--hand);color:var(--red-deep)}
 
 /* ── portrait: the desk becomes a tall scroll ───────────── */
 @media (max-aspect-ratio:1/1),(max-height:500px) and (pointer:coarse){
@@ -179,6 +183,7 @@ body.open .scrim{opacity:1;pointer-events:auto}
   .sheet{padding-top:0}
   .file{position:sticky;top:0;z-index:3;margin:0 calc(-1*clamp(22px,5vw,56px)) 16px;padding:6px clamp(22px,5vw,56px);background:linear-gradient(var(--paper),var(--paper)) 14px 0 no-repeat;box-shadow:inset 0 -1px 0 rgba(28,25,21,.12)}
   .file button{padding:14px 0;border:0;text-decoration:underline;text-underline-offset:5px}
+  .case .bigs{grid-column:1/-1;justify-content:flex-start;gap:34px;margin-top:8px} .case .bigs .big{text-align:left}   /* two results get a line of their own under the title */
   .dl{grid-template-columns:1fr;gap:0} .dl dd+dt{margin-top:7px}                                          /* labels sit above the words, so the words get the width */
   .links{gap:2px 22px;margin-top:6px} .links a,.links button{padding:15px 0 5px}
 }
@@ -198,9 +203,17 @@ html.unlit,html.unlit body{overflow:hidden;background:#020101}
 .lampset{position:absolute;inset:0;pointer-events:none}
 .intro.up .lampset{transform:translateY(-115vh);transition:transform .8s cubic-bezier(.6,0,.8,.4) .35s}
 .intro svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.bulb{opacity:0}
-.bulb .halo{opacity:0}
-.intro.lit .bulb,.intro.lit .bulb .halo{opacity:1}
+.intro svg.lamp{inset:0 auto auto 0;width:calc(660px*var(--k,1));height:calc(760px*var(--k,1));left:calc(var(--gx,50vw) - 330px*var(--k,1));transform-origin:50% 0}
+.halo{position:absolute;inset:0;background:radial-gradient(circle calc(640px*var(--k,1)) at var(--gx,50vw) calc(428px*var(--k,1)),rgba(255,207,128,.5) 0,rgba(255,157,60,.2) 30%,rgba(255,138,32,0) 100%)}
+.halo,.lamp .hot,.lamp .ghost,#swag{opacity:0}
+.intro.lit :is(.halo,.hot,#swag){opacity:1}
+.intro.after:not(.lit) .ghost{animation:after 1.1s ease-out both}
+.intro.burn .lamp{animation:sway 2.8s ease-out both,burn .7s ease-out both}
+@keyframes after{0%{opacity:1}100%{opacity:.3}}
+@keyframes burn{0%{filter:brightness(.72)}100%{filter:brightness(1)}}
+@keyframes sway{0%{transform:rotate(0)}14%{transform:rotate(1.3deg)}38%{transform:rotate(-.85deg)}62%{transform:rotate(.45deg)}84%{transform:rotate(-.15deg)}100%{transform:none}}
+.still-there{position:fixed;z-index:19;pointer-events:none;overflow:visible;mix-blend-mode:screen;animation:fades 1.9s ease-out both}   /* and for a moment it is still in your eyes when you look at the desk */
+@keyframes fades{0%{opacity:.62}100%{opacity:0}}
 .cord{position:absolute;left:0;top:0;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;cursor:grab;touch-action:none;outline:0;pointer-events:auto;-webkit-tap-highlight-color:transparent}
 .cord:active{cursor:grabbing}
 .cord:focus-visible{box-shadow:0 0 0 1.5px var(--brass)}
@@ -237,7 +250,7 @@ html.haunted .reach{display:block}
 /* ── one hand of poker, against seven-deuce ─────────────── */
 .game{position:fixed;inset:0;z-index:22;display:grid;place-items:center;padding:10px;background:rgba(5,3,2,.66);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;overflow-y:auto;
   --cw:clamp(44px,min(15.2vw,11.5vh),94px)}
-.game.on{opacity:1;visibility:visible}
+.game.on{opacity:1;visibility:visible;transition:opacity .3s}
 .felt{position:relative;width:min(760px,100%);color:var(--paper);background:radial-gradient(90% 80% at 50% 42%,#27523f 0,#173629 58%,#0e231b 100%);
   border-radius:26px;padding:20px clamp(14px,4vw,34px) 24px;box-shadow:0 0 0 9px #3a2215,0 0 0 10px #5a3823,0 40px 90px rgba(0,0,0,.75);
   transform:scale(.4) rotate(-6deg);transform-origin:var(--ox,20%) var(--oy,80%);transition:transform .45s cubic-bezier(.2,.9,.25,1.08)}
@@ -281,8 +294,58 @@ html.haunted .reach{display:block}
 .felt button:focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
 @media (max-width:560px){.felt header{margin-bottom:8px}.moved{bottom:74px;gap:14px;padding:10px 14px}.seat .who{font-size:20px}.acts button{padding:0 15px}
   .felt header{font-size:21px} .felt header button{white-space:nowrap;padding:13px 0 4px}
-  .moved{bottom:auto;top:14px}}                                                                           /* on a phone the thing that moved is at the foot of the desk, so the note goes to the top */
-@media (prefers-reduced-motion:reduce){#us-word,.reach .f{animation:none!important}.felt,.game,.pc>b,.moved,.intro .lampset,.pullhint,.hurry,.hear{transition:none!important}}
+  .moved{bottom:auto;top:14px}   /* on a phone the thing that moved is at the foot of the desk, so the note goes to the top */
+  .trial{width:calc(100vw - 28px);white-space:normal}}
+@media (prefers-reduced-motion:reduce){#us-word,.reach .f{animation:none!important}.felt,.game,.pc>b,.moved,.intro .lampset,.pullhint,.hurry,.hear,.visit,.readout,.tag{transition:none!important}.lamp,.lamp *{animation:none!important}}
+
+/* ── your visit, played back, and the one change it leads to ─ */
+.obj.front{z-index:4}
+#moved.on~.trial{opacity:0;visibility:hidden}
+.flag{display:none;position:absolute;left:3.5%;top:76%;padding:.6cqw 1.1cqw .35cqw;background:var(--yellow);color:var(--red-deep);font:400 2.05cqw/1 var(--hand);transform:rotate(-7deg);box-shadow:0 .2cqw .5cqw rgba(0,0,0,.45);pointer-events:none}
+#laptop.flagged .flag{display:block}
+.visit{position:fixed;inset:0;z-index:22;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s;touch-action:none}
+.visit.on{opacity:1;visibility:visible;transition:opacity .4s}   /* seen at once, so the keyboard can land on it */
+.visit:focus{outline:0}
+html.replay .dark{opacity:0!important}
+html.replay :is(body>.hud,.switches){visibility:hidden}
+.visit canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#v-dark{-webkit-mask-image:radial-gradient(circle var(--vr,240px) at var(--lx) var(--ly),transparent 0,rgba(0,0,0,.3) 45%,#000 100%);mask-image:radial-gradient(circle var(--vr,240px) at var(--lx) var(--ly),transparent 0,rgba(0,0,0,.3) 45%,#000 100%)}
+.visit .hud em{color:var(--teal)}
+.tag{position:absolute;transform:translate(-50%,-50%);font:700 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;color:#f4efe4;background:#15120f;padding:7px 10px 6px;border-radius:2px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 2px 10px rgba(0,0,0,.7);opacity:0;transition:opacity .3s}
+.tag.on{opacity:1}
+.tag i{font-style:normal;color:var(--teal);margin-left:.7em}.tag.no i{color:#ff8272}
+.readout{position:absolute;right:clamp(14px,2.8vw,44px);bottom:clamp(14px,4vh,44px);width:min(392px,calc(100vw - 28px));max-height:calc(100vh - 32px);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;color:var(--ink);padding:20px 26px 24px;border-radius:4px;
+  background:radial-gradient(#cbbfa4 1px,transparent 1.2px) 0 0/15px 15px,var(--paper);box-shadow:0 24px 60px rgba(0,0,0,.85),0 0 90px rgba(255,190,110,.12);
+  opacity:0;visibility:hidden;transform:translateY(50px) rotate(3deg);transition:transform .5s cubic-bezier(.2,.9,.25,1.05),opacity .3s,visibility .3s}
+.visit.told .readout{opacity:1;visibility:visible;transform:rotate(-.8deg);transition:transform .5s cubic-bezier(.2,.9,.25,1.05),opacity .3s}
+.shutit{display:block;margin:0 0 14px auto;font:500 11px/1.5 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);border-bottom:1px solid currentColor;padding:2px 0}
+.shutit:hover{color:var(--red)}
+.readout h2{font:400 34px/1 var(--serif);letter-spacing:-.01em}.readout h2 em{color:var(--red);white-space:nowrap}
+.readout p{font-size:15px;line-height:1.45;color:#3a342b;margin-top:10px}
+.readout dl{display:grid;grid-template-columns:44px 1fr;gap:13px 13px;margin-top:16px;font-size:15px;line-height:1.42;color:#2b261f}
+.readout dt{font:700 11px/1 var(--mono);height:23px;padding-top:6px;text-align:center;border-radius:3px;background:#cfc3a6}
+.readout .p0{background:var(--red);color:#fff}.readout .p1{background:var(--yellow)}
+.ship{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:16px;margin-top:20px}
+.ship button{font:500 14px/1 var(--mono);color:#fff;background:var(--red);padding:15px 20px;border-radius:4px;box-shadow:0 3px 0 var(--red-deep);white-space:nowrap}
+.ship button:hover{background:#d2432f}.ship button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--red-deep)}
+.ship p{font-size:13px;line-height:1.4;color:var(--ink-2);margin:0}
+.trial{overflow:hidden}.trial p{font:400 16px/1.4 var(--sans)}
+.trial::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--teal);transform-origin:0 0;transform:scaleX(var(--left,0))}
+.obj.front .tape{left:var(--tx,50%)}
+@media (max-aspect-ratio:1/1),(max-height:500px) and (pointer:coarse){
+  .stage{transform-origin:0 0} html.replay .stage{will-change:transform;transition:transform .7s cubic-bezier(.4,0,.2,1)}   /* the whole desk, small enough to see at once */
+  .visit .hud{display:block;left:16px;top:14px;bottom:auto;right:16px;font-size:10.5px;letter-spacing:.05em}
+  .tag{transform:translateY(-50%);font-size:10px;letter-spacing:.08em;padding:6px 8px 5px}
+  .readout{left:10px;right:10px;bottom:10px;width:auto;max-width:460px;margin:0 auto;max-height:74vh;padding:12px 20px 18px}
+  .readout h2{font-size:30px}.shutit{padding:10px 0 4px;margin-bottom:4px;border:0;text-decoration:underline;text-underline-offset:5px}
+  .flag{font-size:5.2cqw;padding:1.6cqw 3cqw 1cqw;top:78%}
+}
+@media (min-aspect-ratio:1/1) and (max-height:500px) and (pointer:coarse){   /* held sideways: the labels are on the left, so the card goes on the right */
+  .readout{max-width:min(470px,calc(100vw - 292px));margin-right:0;max-height:calc(100vh - 50px);padding:4px 18px 14px}
+  .shutit{margin-bottom:0;padding:8px 0 2px}.readout h2{font-size:25px}.readout p,.readout dl{font-size:13.5px;line-height:1.38}.readout p{margin-top:6px}
+  .readout dl{gap:8px 12px;margin-top:10px}.readout dt{height:21px;padding-top:5px}.ship{margin-top:12px}.ship p{font-size:12px;margin:0}.ship button{padding:12px 16px}
+}
+@media (prefers-reduced-motion:reduce){html.replay .stage{transition:none!important}}
 
 /* ── the laptop, up close: each project runs on its screen ─ */
 .lap{position:fixed;z-index:21;display:none;transform-origin:0 0;filter:drop-shadow(0 30px 60px rgba(0,0,0,.7))}
@@ -297,14 +360,14 @@ html.haunted .reach{display:block}
 .pane canvas:focus-visible{box-shadow:inset 0 0 0 2px var(--teal)}
 </style>
 <script>
-/* start in the dark, unless they are coming back from another page of this site */
+/* start in the dark, unless they are coming back from another page of this site, or the address already names a file */
 (() => { const n = performance.getEntriesByType('navigation')[0]?.type; let own = false; try { own = new URL(document.referrer).origin === location.origin; } catch {}
-  if (n === 'reload' || !(own || n === 'back_forward')) document.documentElement.classList.add('unlit');
+  if (!/^#(work|ledger|route|about|off|resume|contact)$/.test(location.hash) && (n === 'reload' || !(own || n === 'back_forward'))) document.documentElement.classList.add('unlit');
   addEventListener('load', () => { if (!document.documentElement.dataset.ready) document.documentElement.classList.remove('unlit'); }); })();
 </script>
 </head>
 <body>
-<h1 class="sr">Ahson Noaman: product and AI strategy. This page is a desk seen from above; each object opens a file.</h1>
+<header class="sr"><h1>Ahson Noaman: product and AI strategy. This page is a desk seen from above; each object opens a file.</h1></header>
 <div class="desk" aria-hidden="true"></div>
 
 <main class="wrap"><div class="stage" id="stage">
@@ -319,7 +382,7 @@ html.haunted .reach{display:block}
   </div>
 
   <!-- coffee ring + pen: set dressing -->
-  <div class="obj static" style="--x:1010;--y:500;--w:120;--mx:214;--my:300;--mw:110;filter:none" aria-hidden="true">
+  <div class="obj static" style="--x:566;--y:470;--w:120;--mx:214;--my:300;--mw:110;filter:none" aria-hidden="true">
     <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="none" stroke="#120a05" stroke-width="5" opacity=".42" stroke-dasharray="210 14 60 8"/><circle cx="60" cy="60" r="46" fill="none" stroke="#120a05" stroke-width="1.5" opacity=".3"/></svg>
   </div>
   <div class="obj static" style="--x:604;--y:500;--w:230;--r:-14deg;--mx:40;--my:2440;--mw:240" aria-hidden="true">
@@ -354,7 +417,7 @@ html.haunted .reach{display:block}
   </button>
 
   <!-- notebook: trading + DormDAO -->
-  <button class="obj" data-open="ledger" style="--x:322;--y:104;--w:262;--r:-5deg;--mx:30;--my:1360;--mw:275">
+  <button class="obj" data-open="ledger" style="--x:328;--y:122;--w:262;--r:-5deg;--mx:30;--my:1360;--mw:275">
     <svg viewBox="0 0 262 332" aria-hidden="true">
       <rect x="0" y="0" width="262" height="332" rx="9" fill="#15171a"/><rect x="9" y="6" width="246" height="320" rx="4" fill="#efe6d2"/>
       <defs><pattern id="dots" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r=".9" fill="#b7ab92"/></pattern></defs>
@@ -395,6 +458,16 @@ html.haunted .reach{display:block}
     <span class="tape" style="--tr:2deg"><b>10</b>resume</span><span class="sr">Resume: one page</span>
   </button>
 
+  <!-- index card: how your visit is going -->
+  <button class="obj" id="tally" style="--x:926;--y:494;--w:196;--r:2.5deg;--mx:40;--my:2377;--mw:252">
+    <svg viewBox="0 0 196 104" aria-hidden="true">
+      <rect width="196" height="104" rx="2" fill="#efe6d2"/><path d="M0 27H196" stroke="#c4372b" stroke-width="1.2" opacity=".75"/><path d="M0 50H196M0 73H196M0 96H196" stroke="#6f8aa3" stroke-width=".8" opacity=".4"/>
+      <g font-family="Nanum Pen Script,cursive"><text x="13" y="21" font-size="21" fill="#5b5347">your visit so far</text><text id="count" x="13" y="47" font-size="24" fill="#1c1915">0 of 7 files opened</text><text x="13" y="86" font-size="24" fill="#8f2219">watch it back</text></g>
+      <path d="M133 71L146 78.5 133 86Z" fill="#8f2219"/>
+    </svg>
+    <span class="tape" style="--tr:-1deg"><b>11</b>your visit</span><span class="sr" id="countsr">Your visit so far. Watch it back.</span>
+  </button>
+
   <!-- laptop: the work -->
   <button class="obj" id="laptop" data-open="work" style="--x:620;--y:52;--w:460;--mx:60;--my:522;--mw:480">
     <svg viewBox="0 0 460 430" aria-hidden="true">
@@ -414,6 +487,7 @@ html.haunted .reach{display:block}
     </svg>
     <canvas id="scr" width="832" height="492" aria-hidden="true"></canvas><i class="notch" aria-hidden="true"></i>
     <span class="prompt" aria-hidden="true">~/work $ 20+ ideas → P0 · P1 · P2 → shipped<i></i></span>
+    <span class="flag" aria-hidden="true">start here</span>
     <span class="tape"><b>01</b>the work</span><span class="sr">The work: what I shipped</span>
   </button>
 
@@ -487,7 +561,7 @@ html.haunted .reach{display:block}
   </button>
 
   <!-- trail map + compass -->
-  <button class="obj" data-open="off" data-hit="hike" style="--x:800;--y:590;--w:330;--r:2deg;--mx:30;--my:2104;--mw:282">
+  <button class="obj" data-open="off" data-hit="hike" style="--x:792;--y:640;--w:330;--r:2deg;--mx:30;--my:2104;--mw:282">
     <svg viewBox="0 0 330 262" aria-hidden="true">
       <path d="M6 14L112 4L218 16L324 6V244L218 256L112 244L6 254Z" fill="#e6dcc2"/>
       <path d="M112 4V244M218 16V256" stroke="#b9ad90" stroke-width="1.5"/><path d="M112 4L218 16V256L112 244Z" fill="#000" opacity=".045"/>
@@ -542,18 +616,33 @@ html.haunted .reach{display:block}
 
 <div class="intro" id="intro">
   <div class="lampset" id="lampset">
+    <div class="halo"></div>
+    <!-- the bulb. Its filament is my name, written in one line. In the dark after each flash the name stays in your eyes -->
+    <svg class="lamp" id="bulb" viewBox="-330 0 660 760" aria-hidden="true">
+      <defs>
+        <path id="ahson" d="M0 84C14 84 27 66 41 56C27 47 13 58 14 74C15 90 32 92 42 77C46 70 47 61 47 54C45 66 43 84 53 88C67 89 84 44 87 22C88 6 77 5 75 21C73 44 72 68 71 90C73 72 83 56 93 58C103 60 96 79 100 87C103 92 110 88 115 81C122 72 128 61 131 51C133 64 147 69 143 82C139 93 125 91 121 84C131 95 148 89 157 76C160 64 168 53 179 54C164 52 155 66 160 79C165 92 185 91 189 75C191 62 184 52 175 56C182 65 195 62 205 55C209 64 207 78 206 90C208 72 219 54 229 58C239 62 231 80 236 87C240 92 248 87 256 78"/>
+        <radialGradient id="glass" gradientUnits="userSpaceOnUse" cx="0" cy="440" r="230"><stop offset="0" stop-color="#ffb654" stop-opacity=".34"/><stop offset=".7" stop-color="#ff9a34" stop-opacity=".1"/><stop offset="1" stop-color="#ffd79a" stop-opacity=".17"/></radialGradient>
+        <linearGradient id="brass"><stop offset="0" stop-color="#59401f"/><stop offset=".35" stop-color="#f6dca6"/><stop offset=".6" stop-color="#b9935a"/><stop offset="1" stop-color="#4a3418"/></linearGradient>
+        <filter id="far" x="-40%" y="-90%" width="180%" height="280%"><feGaussianBlur stdDeviation="14"/></filter><filter id="near" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="5"/></filter><filter id="edge" x="-10%" y="-20%" width="120%" height="140%"><feGaussianBlur stdDeviation="1"/></filter>
+      </defs>
+      <g class="hot">
+        <path d="M0-90V118" stroke="#2b1f14" stroke-width="9"/><path d="M-30 112H30L36 128V196A6 6 0 0 1 30 202H-30A6 6 0 0 1-36 196V128Z" fill="url(#brass)"/><path d="M-36 142H36M-36 158H36M-36 174H36" stroke="#3a2a15" stroke-width="3"/><rect x="34" y="146" width="16" height="9" rx="3" fill="#b9935a"/>
+        <path d="M-42 202C-42 268-212 300-212 438A212 212 0 0 0 212 438C212 300 42 268 42 202Z" fill="url(#glass)" stroke="#ffdea5" stroke-opacity=".5" stroke-width="2.4"/>
+        <g fill="none" stroke="#fff3d6" stroke-width="7" stroke-linecap="round" filter="url(#near)"><path d="M-176 392C-168 330-120 300-84 278" stroke-opacity=".34"/><path d="M176 500C160 560 118 594 74 610" stroke-opacity=".2"/></g>
+        <path d="M-11 202V296Q0 312 11 296V202" fill="#ffdca0" fill-opacity=".12" stroke="#ffe2af" stroke-opacity=".4" stroke-width="1.8"/><path d="M-5 214V292C-8 340-150 330-174 478M5 214V292C8 340 158 330 176 469" fill="none" stroke="#c99b5b" stroke-width="2.4" stroke-linecap="round"/>
+        <g transform="translate(-174 362) scale(1.367)" fill="none" stroke-linecap="round" stroke-linejoin="round"><use href="#ahson" stroke="#ff6a10" stroke-width="17" stroke-opacity=".5" filter="url(#far)"/><use href="#ahson" stroke="#ff9d2e" stroke-width="8" stroke-opacity=".9" filter="url(#near)"/><use href="#ahson" stroke="#ffc25e" stroke-width="4.2"/><use href="#ahson" stroke="#fffaf0" stroke-width="2"/></g>
+      </g>
+      <g class="ghost" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M-42 202C-42 268-212 300-212 438A212 212 0 0 0 212 438C212 300 42 268 42 202Z" stroke="#bec8ff" stroke-opacity=".07" stroke-width="2.4"/>
+        <g transform="translate(-174 362) scale(1.367)"><use href="#ahson" stroke="#4a55ff" stroke-width="11" stroke-opacity=".4" filter="url(#near)"/><use href="#ahson" stroke="#93a0ff" stroke-width="3.6" stroke-opacity=".7" filter="url(#edge)"/></g>
+      </g>
+    </svg>
     <svg aria-hidden="true">
       <defs>
-        <radialGradient id="glow"><stop offset="0" stop-color="#fff3d0"/><stop offset=".18" stop-color="#ffd98a" stop-opacity=".85"/><stop offset=".5" stop-color="#ffb85c" stop-opacity=".25"/><stop offset="1" stop-color="#ffb85c" stop-opacity="0"/></radialGradient>
         <linearGradient id="chain" gradientUnits="userSpaceOnUse" x1="0" y1="40" x2="0" y2="300"><stop offset="0" stop-color="#b9935a" stop-opacity="0"/><stop offset="1" stop-color="#d9b577"/></linearGradient>
         <radialGradient id="brasslit" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#f6dca6"/><stop offset=".5" stop-color="#b9935a"/><stop offset="1" stop-color="#59401f"/></radialGradient>
       </defs>
-      <g class="bulb" id="bulb">
-        <circle class="halo" r="260" cy="62" fill="url(#glow)"/>
-        <path d="M0-80V-4" stroke="#15100c" stroke-width="7"/><rect x="-17" y="-8" width="34" height="34" rx="4" fill="#3a2a1a"/><path d="M-17 2H17M-17 10H17M-17 18H17" stroke="#7a5c34" stroke-width="2"/>
-        <path d="M-14 26C-14 44-36 50-36 78A36 36 0 0 0 36 78C36 50 14 44 14 26Z" fill="#fff0c4" fill-opacity=".9" stroke="#ffe3a0" stroke-width="2"/>
-        <path d="M-9 30L-13 72 -7 62 0 74 7 62 13 72 9 30" fill="none" stroke="#ff9d2e" stroke-width="3" stroke-linejoin="round"/>
-      </g>
+      <path id="swag" fill="none" stroke="#c9a467" stroke-width="4.6" stroke-linecap="round" stroke-dasharray="0 7.4"/>
       <path id="chainp" fill="none" stroke="url(#chain)" stroke-width="4.6" stroke-linecap="round" stroke-dasharray="0 7.4"/>
       <g id="knob"><path d="M-3-14H3L5-6C12 0 13 10 11 18 9 24-9 24-11 18-13 10-12 0-5-6Z" fill="url(#brasslit)"/><ellipse cy="20" rx="8" ry="2.4" fill="#3d2b14"/></g>
     </svg>
@@ -578,7 +667,7 @@ html.haunted .reach{display:block}
 
 <div class="game" id="game" role="dialog" aria-modal="true" aria-labelledby="g-title" inert>
   <div class="felt">
-    <header><h2 id="g-title">One hand, you against me</h2><button id="g-close">put it back ✕</button></header>
+    <header role="none"><h2 id="g-title">One hand, you against me</h2><button id="g-close">put it back ✕</button></header>
     <div class="seat" id="g-me"><div class="who">Ahson<small id="g-ms"></small></div><div class="hold" id="g-mh"></div><div class="say" id="g-say"></div></div>
     <div class="mid"><div class="pot"><i aria-hidden="true"></i><span id="g-pot"></span></div><div class="board" id="g-board"></div></div>
     <div class="seat" id="g-you"><div class="who">You<small id="g-ys"></small></div><div class="hold" id="g-yh"></div><div class="say" id="g-has"></div></div>
@@ -587,22 +676,34 @@ html.haunted .reach{display:block}
   </div>
 </div>
 
+<div class="visit" id="visit" role="dialog" aria-modal="true" aria-labelledby="v-title" tabindex="-1" inert>
+  <canvas id="v-dark" aria-hidden="true"></canvas><canvas id="v-line" aria-hidden="true"></canvas><div id="v-tags" aria-hidden="true"></div>
+  <p class="hud" aria-hidden="true">your visit, <em id="v-time"></em> &nbsp;/&nbsp; <span id="v-how"></span></p>
+  <div class="readout"><button class="shutit" id="v-close">put it back ✕</button>
+    <h2 id="v-title">What I'd change <em>after your visit.</em></h2>
+    <p id="v-sum"></p><dl id="v-rows"></dl>
+    <div class="ship"><button id="v-go"></button><p id="v-foot"></p></div></div>
+</div>
+<div class="moved trial" id="trial"><p role="status" id="trialp"></p></div>
+
 <!-- ══ FILES ═══════════════════════════════════════════════ -->
 <section class="sheet" id="f-work" hidden role="dialog" aria-modal="true" aria-labelledby="h-work">
   <div class="file"><span>File 01 · the laptop</span><button data-close>put it back ✕</button></div>
   <h2 id="h-work">What I <em>shipped.</em></h2>
-  <p class="lede">I do the whole job: find the problem, size it, write the requirements, get Engineering, Legal and Compliance to yes, and stay until it launches. Five things from this year, then six I built on my own time.</p>
+  <p class="lede">I do the whole job: find the problem, size it, write the requirements, get Engineering, Legal and Compliance to yes, and stay until it launches. Six things from this year, then six I built on my own time.</p>
 
-  <article class="case"><div><div class="k">Gemini · product manager intern</div><h3>Rebuilt the recovery service</h3></div><div class="big">8<small>person team,<br>I ran the standup</small></div>
-    <div class="body"><dl class="dl"><dt>Problem</dt><dd>When an account goes negative, or a card account turns out to be fraudulent, the exchange has to recover what it is owed. The service that does that was due a rebuild.</dd><dt>Owned</dt><dd>The PRD, the success metrics and the v1, v2, v3 roadmap that Engineering, Risk and Legal adopted as their 6 to 9 month plan. Sized the problem in SQL and sorted 20+ feature ideas into launch blockers, P1 and P2.</dd><dt>Shipped</dt><dd>Launched in November 2026. The collections strategy that follows it is what I am writing now.</dd></dl></div></article>
-  <article class="case"><div><div class="k">Gemini · credit card</div><h3>A new reward on the card, pitch to sign-off</h3></div><div class="big">7<small>open decisions closed<br>in one review</small></div>
-    <div class="body"><dl class="dl"><dt>Problem</dt><dd>A kind of reward the card had never offered.</dd><dt>Owned</dt><dd>Helped pitch it, then owned requirements and design: five customer and admin surfaces in Figma, the data model engineers build from, the edge cases, and the operations tool with dual-control approvals and a full audit trail.</dd><dt>Outcome</dt><dd>Taken through Engineering, Legal, Compliance and Marketing. Launch deck delivered after compliance review.</dd></dl></div></article>
+  <article class="case"><div><div class="k">Gemini · product manager intern</div><h3>Rebuilt the recovery service</h3></div><div class="bigs"><div class="big">On time<small>launched<br>November 2026</small></div><div class="big">8<small>person team,<br>I ran the standup</small></div></div>
+    <div class="body"><dl class="dl"><dt>Problem</dt><dd>When an account goes negative, or a card account turns out to be fraudulent, the company has to recover what it is owed. The service that does that was due a rebuild.</dd><dt>Owned</dt><dd>The PRD, the success metrics and the v1, v2, v3 roadmap that Engineering, Risk and Legal adopted as their 6 to 9 month plan. Sized the problem in SQL and sorted 20+ feature ideas into launch blockers, P1 and P2.</dd><dt>Shipped</dt><dd>Cut the first version to what the old service already did, so the team launched on schedule. Then wrote and presented Gemini's first collections strategy, for balances the service cannot recover, and proposed a 1,000-account pilot judged on net recovery after fees.</dd></dl></div></article>
+  <article class="case"><div><div class="k">Gemini · credit card</div><h3>Equity rewards on the card, pitch to sign-off</h3></div><div class="bigs"><div class="big">1st<small>of its kind<br>on the card</small></div><div class="big">7<small>open decisions closed<br>in one review</small></div></div>
+    <div class="body"><dl class="dl"><dt>Problem</dt><dd>Rewards on the card were crypto only. Equity was a kind it had never offered.</dd><dt>Owned</dt><dd>Helped pitch it, then owned requirements and design: five customer and admin surfaces in Figma, the data model engineers build from, the edge cases, and the operations tool with dual-control approvals and a full audit trail.</dd><dt>Outcome</dt><dd>Taken through Engineering, Legal, Compliance and Marketing. Launch deck delivered after compliance review.</dd></dl></div></article>
   <article class="case"><div><div class="k">Uber · strategy &amp; operations</div><h3>Reserve airport pickup</h3></div><div class="big">2<small>airports<br>launched</small></div>
     <div class="body"><dl class="dl"><dt>Owned</dt><dd>Requirements, the rider experience with product and design, the pickup geofences, release criteria across legal and airport operations, and the test plan.</dd><dt>Shipped</dt><dd>Live at Billy Bishop and Edmonton.</dd></dl></div></article>
-  <article class="case"><div><div class="k">Uber · built solo</div><h3>A lead-intelligence tool for sales</h3></div><div class="big">3<small>sales teams,<br>every Monday</small></div>
+  <article class="case"><div><div class="k">Uber · strategy</div><h3>Sized a new market, fixed an old model</h3></div><div class="bigs"><div class="big">$1.3B<small>a year, sized for<br>the first time</small></div><div class="big">7-figure<small>marketing budget<br>re-aimed</small></div></div>
+    <div class="body"><dl class="dl"><dt>Sized</dt><dd>A government mobility market of about $1.3B a year, from 15+ interviews across Transit, Health and Uber for Business. Presented the recommendation to Uber Canada leadership.</dd><dt>Fixed</dt><dd>The national model steering a seven-figure marketing budget was counting commuters as riders. Rebuilt it in SQL on where riders actually live, and reset where the money should go.</dd></dl></div></article>
+  <article class="case"><div><div class="k">Uber · built solo</div><h3>A lead-intelligence tool for sales</h3></div><div class="big">3<small>sales teams off<br>manual research</small></div>
     <div class="body"><dl class="dl"><dt>Problem</dt><dd>Three sales teams were researching their accounts by hand every week.</dd><dt>Owned</dt><dd>Discovery interviews, requirements, the build with AI coding tools, and the production handoff.</dd><dt>Shipped</dt><dd>Runs unattended every Monday and surfaces expiring contracts and dropped RFPs.</dd></dl></div></article>
   <article class="case"><div><div class="k">Uber · growth</div><h3>An acquisition experiment for Courier</h3></div><div class="big">A/B<small>designed, sized<br>and cleared</small></div>
-    <div class="body"><dl class="dl"><dt>Owned</dt><dd>Two customer segments, the redemption forecast, the sample sizes and the treatment split, then legal and French-language approval.</dd><dt>Found</dt><dd>The national model steering marketing spend was counting commuters as riders. Rebuilt it in SQL on where riders actually live.</dd></dl></div></article>
+    <div class="body"><dl class="dl"><dt>Owned</dt><dd>Two customer segments, the redemption forecast, the sample sizes and the treatment split, then legal and French-language approval.</dd></dl></div></article>
 
   <h3 class="sub">On my own time: <em>six bets, six verdicts.</em></h3>
   <p style="margin-bottom:22px">Each starts with a person and a decision, and was judged by a test written before the result was known. Four of the six came back against my own premise.</p>
@@ -639,6 +740,7 @@ html.haunted .reach{display:block}
   <article class="case"><div><div class="k">Head of Investments</div><h3>DormDAO</h3></div><div class="big">$130K<small>student fund</small></div>
     <div class="body"><p>Directing capital allocation for a student fund backed by Collab+Currency, a <strong>$550M</strong> crypto venture firm.</p></div></article>
   <article class="case"><div><div class="k">Director of Finance</div><h3>Waterloo Blockchain</h3></div><div></div><div class="body"><p>Plus the Digital Asset Investment Club and Laurier Consulting Club, and case competitions when there is one to enter.</p></div></article>
+  <article class="case"><div><div class="k">Case competition</div><h3>Waymo x Uber market expansion</h3></div><div class="big">1st<small>place</small></div></article>
   <p class="hand" style="margin-top:26px">size the bet. be wrong cheaply.</p>
 </section>
 
@@ -646,19 +748,19 @@ html.haunted .reach{display:block}
   <div class="file"><span>File 03 · the boarding pass</span><button data-close>put it back ✕</button></div>
   <h2 id="h-route">Toronto, Waterloo, <em>New York.</em></h2>
   <p class="lede">Seven legs.</p>
-<div class="leg now"><div class="yr">2026</div><div class="dot"></div><div><div class="co">Gemini · New York</div><h3>Product Manager Intern</h3><p>PM on an 8-person team. Led product for the rebuild of the recovery service through launch, and took a new credit-card reward from pitch to compliance sign-off.</p></div></div>
+<div class="leg now"><div class="yr">2026</div><div class="dot"></div><div><div class="co">Gemini · New York</div><h3>Product Manager Intern</h3><p>PM on an 8-person team. Led product for the rebuild of the recovery service, launched on time, and took equity rewards on the credit card from pitch to compliance sign-off.</p></div></div>
   <div class="leg"><div class="yr">2026</div><div class="dot"></div><div><div class="co">Uber · Toronto</div><h3>Strategy &amp; Operations Intern</h3><p>Launched Reserve airport pickup at two airports, ran an acquisition experiment for Uber Courier end to end, and built a lead-intelligence tool three sales teams use every week.</p></div></div>
   <div class="leg"><div class="yr">2026</div><div class="dot"></div><div><div class="co">1Password · remote</div><h3>Finance Intern</h3><p>Finance operations.</p></div></div>
   <div class="leg"><div class="yr">2026</div><div class="dot"></div><div><div class="co">DormDAO · Waterloo</div><h3>Head of Investments</h3><p>See the notebook.</p></div></div>
   <div class="leg"><div class="yr">2025</div><div class="dot"></div><div><div class="co">Books Beyond</div><h3>Finance &amp; Operations Analyst</h3><p>Built the KPI dashboards and forecasting model the team now runs on, compressing the reporting cycle by 60%.</p></div></div>
   <div class="leg"><div class="yr">2024</div><div class="dot"></div><div><div class="co">HotTakes · remote</div><h3>Business Development Intern</h3><p>Turned user feedback and behavioural data into 15+ prioritised requirements, user stories and acceptance criteria that shaped the V2 roadmap of a consumer app.</p></div></div>
-  <div class="leg"><div class="yr">2022–23</div><div class="dot"></div><div><div class="co">ArenaX Labs · Toronto</div><h3>AI Operations &amp; Automation Analyst</h3><p>Wrote the Python pipelines that replaced manual operational workflows at a machine-learning games studio, cutting overhead by 70%.</p></div></div>
+  <div class="leg"><div class="yr">2022–23</div><div class="dot"></div><div><div class="co">ArenaX Labs · Toronto</div><h3>AI Operations &amp; Automation Analyst</h3><p>Wrote the Python pipelines that replaced manual operational workflows at a machine-learning games studio, cutting overhead by 70%, and removed 2,300+ fraudulent accounts, protecting $100K+ in user assets.</p></div></div>
 </section>
 
 <section class="sheet" id="f-about" hidden role="dialog" aria-modal="true" aria-labelledby="h-about">
   <div class="file"><span>File 00 · the name tag</span><button data-close>put it back ✕</button></div>
   <h2 id="h-about">Hello. <em>I'm Ahson.</em></h2>
-  <p class="lede">I am a product manager intern at Gemini, where I led product for a service rebuild through launch and took a new credit-card reward from pitch to compliance sign-off. Before that, strategy and operations at Uber. I am finishing a BBA with a minor in computer science at Wilfrid Laurier.</p>
+  <p class="lede">I am a product manager intern at Gemini, where I led product for a service rebuild through launch and took equity rewards on the credit card from pitch to compliance sign-off. Before that, strategy and operations at Uber. I am finishing a BBA with a minor in computer science at Wilfrid Laurier.</p>
   <p>The work I want is <strong>product</strong>: deciding what gets built and for whom, writing it down so engineers can build it, and owning it until it is live. <strong>AI strategy and deployment</strong> is the same job done on site: sit with the people who run an operation, find the one decision software could actually improve, then prove whether it did.</p>
   <p>Everything on this desk is mine: the projects, the route, the bad poker hand. Move the lamp around.</p>
   <p style="margin-top:22px"><span class="stamp">Open to product and AI strategy roles · summer 2027</span></p>
@@ -699,6 +801,9 @@ const root = document.documentElement, stage = $('#stage');
 const objs = $$('.obj:not(.static)');
 const tallq = matchMedia('(max-aspect-ratio:1/1),(max-height:500px) and (pointer:coarse)'), tall = () => tallq.matches;   // the desk as a tall scroll: phones, mostly
 const act = {};                                                  // objects that do something before they open a file
+/* what gets counted: the visit, then each file or moment the first time it is opened. It shows up in Vercel as a page called /work, /resume, /poker-hand and so on */
+const once = new Set(), count = name => { if (once.has(name)) return; once.add(name); window.va('pageview', { route: '/' + name, path: '/' + name }); };
+count(''); addEventListener('file', e => { if (e.detail) count(e.detail); });
 
 /* ══ SOUND ═══════════════════════════════════════════════════
    Every sound is worked out here from scratch, so there is nothing to download and nobody else's recording.
@@ -826,22 +931,26 @@ const hears = $$('#snd,#hear'), said = () => hears.forEach(b => { b.setAttribute
 hears.forEach(b => b.addEventListener('click', () => { snd.set(!snd.on); said(); snd('flip', b); })); said();
 
 /* ── the lamp: a pool of light that eases toward the pointer ── */
-let tx = innerWidth * .5, ty = innerHeight * .36, lx = tx, ly = ty, touch = false;
+let tx = innerWidth * .5, ty = innerHeight * .36, lx = tx, ly = ty, touch = false, pace = .12, pinned = false, meant = null;
+const spot = (x, y) => { const r = stage.getBoundingClientRect(), t = tall(); return [r.left + r.width * x / (t ? 600 : 1600), r.top + r.height * y / (t ? 2640 : 1000)]; };   // a place on the desk, in pixels
+/* the first thing the light lands on is my name. It waits there long enough to be read, then drifts to the work, or to wherever you have gone */
+function greet() { [lx, ly] = [tx, ty] = tall() ? spot(236, 186) : spot(262, 191); pinned = true; meant = null; }
+function letGo() { if (!pinned) return; pinned = false; pace = meant ? .07 : .035; if (tall()) settle(); else [tx, ty] = meant || spot(850, 290); setTimeout(() => { pace = .12; }, 2600); }
 addEventListener('pointerdown', e => { touch = e.pointerType === 'touch'; }, { capture: true, passive: true });
 /* a finger carries the lamp, scrolling or not. Let go after a scroll and it settles where you read; let go without one and it stays put */
-let finger = false, from = 0; const settle = () => { tx = innerWidth * .5; ty = innerHeight * .42; };
-const carry = e => { if (!finger) return; const t = e.touches[0]; tx = t.clientX; ty = t.clientY - 24; };   // just above the fingertip, so the finger does not hide it
+let finger = false, from = 0; const settle = () => { const left = root.scrollHeight - innerHeight - scrollY; tx = innerWidth * .5; ty = innerHeight * (.42 + (tall() ? .32 * Math.max(0, 1 - left / (innerHeight * .4)) : 0)); };   // at the end of the scroll it comes down to the last things on the desk
+const carry = e => { if (!finger) return; pinned = false; pace = .12; const t = e.touches[0]; tx = t.clientX; ty = t.clientY - 24; };   // just above the fingertip, so the finger does not hide it
 addEventListener('touchstart', e => {
-  finger = tall() && e.touches.length === 1 && !e.target.closest('.switches,.sheet,.scrim') && !/unlit|haunted|close-up/.test(root.className);
+  finger = tall() && e.touches.length === 1 && !e.target.closest('.switches,.sheet,.scrim,.visit') && !/unlit|haunted|close-up/.test(root.className);
   touch = true; from = scrollY; carry(e);
 }, { passive: true });
 addEventListener('touchmove', carry, { passive: true });
 ['touchend', 'touchcancel'].forEach(n => addEventListener(n, () => { if (finger && Math.abs(scrollY - from) > 4) settle(); finger = false; }, { passive: true }));
-addEventListener('pointermove', e => { if (e.pointerType === 'touch') { touch = true; return; } tx = e.clientX; ty = e.clientY; });
-addEventListener('scroll', () => { if (!finger && (touch || tall())) settle(); }, { passive: true });
+addEventListener('pointermove', e => { if (e.pointerType === 'touch') { touch = true; return; } if (pinned) { meant = [e.clientX, e.clientY]; return; } tx = e.clientX; ty = e.clientY; });
+addEventListener('scroll', () => { if (!finger && (touch || tall())) { pinned = false; settle(); } }, { passive: true });
 objs.forEach(o => o.addEventListener('focus', () => {            // tabbing moves the lamp
   if (!o.matches(':focus-visible')) return;
-  const r = o.getBoundingClientRect(); tx = r.left + r.width / 2; ty = r.top + r.height / 2;
+  const r = o.getBoundingClientRect(); pinned = false; tx = r.left + r.width / 2; ty = r.top + r.height / 2;
 }));
 const needle = $('#needle'), scr = $('#scr'), phone = $('#phone'), hx = $('#hx'), hy = $('#hy');
 /* a phone has less to spare: nothing is worked out under the black, nothing off the screen, and nothing that has not moved */
@@ -850,7 +959,7 @@ const to = (el, k, v) => { if (el.style.getPropertyValue(k) !== v) el.style.setP
 ['load', 'pageshow', 'file'].forEach(n => addEventListener(n, () => { seen = ''; }));
 function frugal() {
   const c = root.classList; if (c.contains('unlit') && !c.contains('dawn')) return;
-  const ease = (a, b) => RM || Math.abs(b - a) < .6 ? b : a + (b - a) * .12; lx = ease(lx, tx); ly = ease(ly, ty);
+  const ease = (a, b) => RM || Math.abs(b - a) < .6 ? b : a + (b - a) * pace; lx = ease(lx, tx); ly = ease(ly, ty);
   const now = [lx.toFixed(1), ly.toFixed(1), Math.round(scrollY), innerWidth, innerHeight].join(); if (now === seen && !c.contains('haunted') && !$('.drag')) return; seen = now;
   const s = scr.getBoundingClientRect(), p = phone.getBoundingClientRect(), n = needle.getBoundingClientRect(), all = objs.map(o => [o, o.getBoundingClientRect()]).filter(q => near(q[1]));
   to(root, '--lx', lx.toFixed(1) + 'px'); to(root, '--ly', ly.toFixed(1) + 'px');
@@ -867,7 +976,7 @@ function frugal() {
 function frame() {
   if (root.classList.contains('close-up')) return requestAnimationFrame(frame);   // the desk holds still while the laptop is up close
   if (tall()) { frugal(); return requestAnimationFrame(frame); }
-  lx += (tx - lx) * (RM ? 1 : .12); ly += (ty - ly) * (RM ? 1 : .12);
+  lx += (tx - lx) * (RM ? 1 : pace); ly += (ty - ly) * (RM ? 1 : pace);
   root.style.setProperty('--lx', lx + 'px'); root.style.setProperty('--ly', ly + 'px');
   // screens are emissive: keep their glow glued to them, even when dragged
   let r = scr.getBoundingClientRect();
@@ -915,10 +1024,34 @@ objs.forEach(o => {
   o.addEventListener('click', e => { if (moved) { moved = false; e.preventDefault(); return; } if (act[o.id]?.(e)) return; openFile(o.dataset.open, o, o.dataset.hit); });
 });
 
+/* ── the browser's Back: whatever is open goes back on the desk, instead of the whole site going away.
+   A file also gets an address of its own, so it can be linked to and is still open after a reload ── */
+const putBack = {}, onDesk = id => $(`[data-open="${id}"]`), place = document.title;   // how to put back each thing Back can close
+const steps = (() => {
+  history.scrollRestoration = 'manual';                           // closing something leaves the page exactly where it was, and a reload starts at the top, where my name is
+  let asked = -1e4; const at = () => history.state?.on || null, addr = f => location.pathname + location.search + (f ? '#' + f : '');
+  addEventListener('popstate', e => {
+    const mine = performance.now() - asked < 1000, on = e.state?.on; asked = -1e4;
+    if (mine && !on) { if (current) steps.on(current.id.slice(2), true); return; }          // closed with the button: the page is already right
+    if (e.hasUAVisualTransition) { root.classList.add('instant'); setTimeout(() => root.classList.remove('instant'), 80); }   // a phone's back swipe has already moved the picture
+    if (!on) Object.values(putBack).forEach(f => f());
+    else if (document.getElementById('f-' + on)) openFile(on, onDesk(on), null, true);      // and Forward picks it up again
+  });
+  return {
+    on(name, file) { try { history[at() ? 'replaceState' : 'pushState']({ on: name }, '', addr(file && name)); } catch {} },
+    off() { if (at()) { asked = performance.now(); history.back(); } },
+    arrive() {                                                    // someone who came straight to a file still has the desk underneath it
+      const id = location.hash.slice(1), s = id && document.getElementById('f-' + id); if (!s) { if (at()) history.replaceState(null, ''); return; }
+      if (at() !== id) { history.replaceState(null, '', addr()); steps.on(id, true); } openFile(id, onDesk(id), null, true);
+    }
+  };
+})();
+
 /* ── files ── */
 let current = null, opener = null;
-function openFile(id, from, hit) {
-  const s = $('#f-' + id); if (!s) return;
+function openFile(id, from, hit, stepped) {
+  const s = $('#f-' + id); if (!s || s === current) return;
+  if (!stepped) steps.on(id, true); document.title = $('h2', s).textContent.replace(/\.$/, '') + ' · Ahson Noaman';
   if (current) current.classList.remove('on'); else if (from?.dataset.open === id) feel(from, 2);   // the thing itself, then its file
   snd('slide', s, { wait: .07 });
   current = s; opener = from; s.hidden = false; s.scrollTop = 0;
@@ -927,14 +1060,15 @@ function openFile(id, from, hit) {
   dispatchEvent(new CustomEvent('file', { detail: id }));
   if (hit) setTimeout(() => $('.hobby.hit', s)?.scrollIntoView({ block: 'center', behavior: RM ? 'auto' : 'smooth' }), 420);
 }
-function closeFile() {
-  if (!current) return; const s = current; current = null; snd('back', opener);
+function closeFile(stepped) {
+  if (!current) return; const s = current; current = null; snd('back', opener); document.title = place; if (!stepped) steps.off();
   s.classList.remove('on'); document.body.classList.remove('open'); dispatchEvent(new CustomEvent('file', { detail: null }));
   setTimeout(() => { if (current !== s) s.hidden = true; }, 520); opener?.focus({ preventScroll: true });
 }
-$('#scrim').addEventListener('click', closeFile);
+putBack.file = () => closeFile(true);
+$('#scrim').addEventListener('click', () => closeFile());
 $$('[data-goto]').forEach(b => b.addEventListener('click', () => openFile(b.dataset.goto, opener)));
-$$('[data-close]').forEach(b => b.addEventListener('click', closeFile));
+$$('[data-close]').forEach(b => b.addEventListener('click', () => closeFile()));
 addEventListener('keydown', e => {
   if (e.key === 'Escape') closeFile();
   if (e.key === 'Tab' && current) {                              // keep focus inside the open file
@@ -1030,7 +1164,7 @@ const shut = () => { black.classList.remove('hole'); black.style.opacity = 1; };
 (() => {
   if (!root.classList.contains('unlit')) return;
   const intro = $('#intro'), cord = $('#cord'), chainp = $('#chainp'), knob = $('#knob'), bulb = $('#bulb');
-  const N = 18; let W, H, L, seg, ax, ay = 34, pts, held = null, tug = 0, gone = false, raf, grab = null;
+  const N = 18; let W, H, L, seg, ax, ay = 34, gx, k = 1, pts, held = null, tug = 0, gone = false, raf, grab = null, give = 1;   // the chain hangs at ax, the bulb beside it at gx, drawn at a scale of k
   /* A phone lets a page make sound after a tap, but not after a drag, and a pull is a drag. So on a phone the cord waits up in the dark:
      the first tap brings it rattling down, and from then on the pull is heard the moment it happens, as it is with a mouse. */
   let still = matchMedia('(hover:none) and (pointer:coarse)').matches && !RM && snd.on && !!(window.AudioContext || window.webkitAudioContext), calm = 0, touches = 0, down = null;
@@ -1043,14 +1177,16 @@ const shut = () => { black.classList.remove('hole'); black.style.opacity = 1; };
   };
   function size() {
     if (pts && (held || tug || gone)) return;                     // a phone's address bar comes and goes; not in the middle of a pull
-    W = innerWidth; H = innerHeight; L = Math.min(430, Math.max(190, H * .5)); seg = L / (N - 1); ax = W / 2;
+    W = innerWidth; H = innerHeight; L = Math.min(430, Math.max(190, H * .5)); seg = L / (N - 1);
+    k = Math.max(.4, Math.min(.92, H * .6 / 650, W * .62 / 424)); ax = W < 700 ? W - Math.max(40, W * .13) : Math.max(W / 2, 424 * k + 104); gx = ax - 212 * k - (W < 700 ? 30 : 64);
     pts = Array.from({ length: N }, (_, i) => ({ x: ax + i * 1.6, y: ay + i * seg, px: ax + i * 1.6 - (RM ? 0 : i * .10), py: ay + i * seg }));
     if (RM) pts.forEach(p => { p.x = p.px = ax; });
-    bulb.setAttribute('transform', `translate(${ax} ${ay})`);
+    intro.style.setProperty('--k', k); intro.style.setProperty('--gx', gx + 'px'); $('#swag').setAttribute('d', `M${gx + 52 * k} ${151 * k}C${gx + 110 * k} ${190 * k} ${ax - 34} ${ay + 34} ${ax} ${ay - 6}`);
   }
   function sim() {
-    for (const p of pts) { const vx = (p.x - p.px) * .994, vy = (p.y - p.py) * .994; p.px = p.x; p.py = p.y; p.x += vx; p.y += vy + .42; }
-    const end = pts[N - 1], slack = held || tug ? 1.28 : 1;
+    const air = gone && !tug ? .95 : .994;                        // after the pull it is let back gently, so it dangles instead of flying off
+    for (const p of pts) { const vx = (p.x - p.px) * air, vy = (p.y - p.py) * air; p.px = p.x; p.py = p.y; p.x += vx; p.y += vy + .42; }
+    const end = pts[N - 1], slack = give = held || tug ? 1.28 : gone ? give + (1 - give) * .09 : 1;
     if (held) { end.x += (held.x - end.x) * .6; end.y += (held.y - end.y) * .6; }
     if (tug) { tug--; end.y += 9; }
     for (let k = 0; k < 14; k++) {
@@ -1110,15 +1246,22 @@ const shut = () => { black.classList.remove('hole'); black.style.opacity = 1; };
     cancelAnimationFrame(raf); clearTimeout(nudge); removeEventListener('keydown', key); removeEventListener('resize', size);
     root.classList.remove('unlit', 'dawn'); hush(false); intro.remove(); black.style.opacity = ''; shut();
   }
+  /* long enough to read a name. A click or a key says it has been read */
+  const read = ms => new Promise(done => { const go = () => { clearTimeout(t); removeEventListener('pointerdown', go, true); removeEventListener('keydown', go, true); done(); }, t = setTimeout(go, ms); addEventListener('pointerdown', go, true); addEventListener('keydown', go, true); });
   async function light() {
-    if (gone) return; gone = true; held = null; snd('pull', cord);
-    lx = ax; ly = Math.min(H * .4, ay + 200); if (tall()) { tx = lx; ty = ly; } root.classList.add('dawn');
-    if (RM) { black.style.transition = 'opacity .5s'; black.style.opacity = 0; intro.style.opacity = 0; snd('glow', bulb, { wait: .08 }); await sleep(520); black.style.transition = ''; return end(); }
-    const on = (v, d) => { intro.classList.toggle('lit', v > 0); black.style.opacity = 1 - d; };
-    on(1, .28); snd('spark', bulb, { wait: .07 }); await sleep(90); on(0, 0); await sleep(210);      // it catches, drops, catches, holds
-    on(1, .5); snd('spark', bulb); await sleep(120); on(0, 0); await sleep(330);
-    on(1, .12); snd('glow', bulb); intro.classList.add('up');
-    await spread(ax, ay + 70, 1250); end();
+    if (gone) return; gone = true; held = null; snd('pull', cord); root.classList.add('dawn'); greet();
+    if (RM) {                                                     // no flicker and nothing moves: the name, then the desk
+      snd('glow', bulb, { wait: .08 }); intro.classList.add('lit'); await read(1300);
+      black.style.transition = intro.style.transition = 'opacity .5s'; black.style.opacity = 0; intro.style.opacity = 0; await sleep(520); black.style.transition = ''; end(); return setTimeout(letGo, 900);
+    }
+    const on = (v, d) => { intro.classList.toggle('lit', v > 0); black.style.opacity = 1 - d; }; intro.classList.add('after');
+    on(1, .16); snd('spark', bulb, { wait: .07 }); await sleep(90); on(0, 0); await sleep(270);      // it catches, drops, catches, holds. Two flashes, then it stays on
+    on(1, .24); snd('spark', bulb); await sleep(130); on(0, 0); await sleep(460);
+    on(1, .1); intro.classList.add('burn'); snd('glow', bulb); await read(950);
+    const g = $('.ghost', bulb).lastElementChild, b = bulb.getBoundingClientRect(), eyes = document.createElementNS('http://www.w3.org/2000/svg', 'svg');   // the name, where you were looking
+    eyes.setAttribute('class', 'still-there'); eyes.setAttribute('viewBox', '-330 0 660 760'); Object.assign(eyes.style, { left: gx - 330 * k + 'px', top: 0, width: 660 * k + 'px', height: 760 * k + 'px' }); eyes.append($('defs', bulb).cloneNode(true), g.cloneNode(true));
+    intro.classList.add('up'); black.before(eyes); setTimeout(() => eyes.remove(), 2000);
+    await spread(gx, 430 * k, 1250); end(); setTimeout(letGo, 1100);
   }
   $$('[data-skip]', intro).forEach(b => b.addEventListener('click', () => { gone = true; end(); openFile(b.dataset.skip, $(`[data-open="${b.dataset.skip}"]`)); }));
   hush(true); size(); raf = requestAnimationFrame(loop);
@@ -1142,15 +1285,17 @@ const shut = () => { black.classList.remove('hole'); black.style.opacity = 1; };
   };
   addEventListener('resize', () => haunts.forEach(h => { if (h.at) put(h, h.at); }));
   /* open any file and, behind it, whatever moved is back where it belongs */
-  addEventListener('file', e => { if (e.detail) setTimeout(() => { if (!busy) haunts.forEach(h => { if (h.at) { h.o.style.transition = 'none'; put(h, 0); requestAnimationFrame(() => { h.o.style.transition = ''; }); } }); }, 620); });
+  const home = () => { if (!busy) haunts.forEach(h => { if (h.at) { h.o.style.transition = 'none'; put(h, 0); requestAnimationFrame(() => { h.o.style.transition = ''; }); } }); };
+  addEventListener('file', e => { if (e.detail) setTimeout(home, 620); }); addEventListener('tidy', home);
   const centre = o => { const r = o.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
   const hide = () => { note.classList.remove('on'); clearTimeout(timer); };
   const linger = () => { clearTimeout(timer); timer = setTimeout(() => note.matches(':hover,:focus-within') ? linger() : hide(), 12000); };
   $('#movedb').addEventListener('click', () => { hide(); openFile('off', tickets, 'horror'); });
 
   async function show(byKey) {
+    count('late-show');
     busy = true; hide(); hush(true);
-    const h = tall() ? haunts[0] : haunts[turn++ % 2], to = h.at ? 0 : 1;
+    const h = tall() ? haunts[0] : haunts[$('.front') ? 1 : turn++ % 2], to = h.at ? 0 : 1;
     const flick = async (o, ms) => { black.style.opacity = o; await sleep(ms); };
     shut(); black.style.opacity = 0; root.classList.add('haunted');
     h.o.style.transition = 'none';
@@ -1297,16 +1442,180 @@ const called = ([c, a, b]) => [`${WORD[a]} high`, `a pair of ${many(a)}`, `two p
     else if (w < 0) { el('say').textContent = 'told you.'; verdict('You lost to seven-deuce.', same ? `We both had ${called(b.v)}, and mine was better.` : `My ${called(b.v).replace(/^an? /, '')} ${beat(b.v)} your ${called(a.v).replace(/^an? /, '')}.`); }
     else { el('say').textContent = 'friends?'; verdict('Split pot, with seven-deuce.', `We both had ${called(a.v)}.`); }
   }
-  function close(quiet) {
-    if (game.inert) return; run++; game.classList.remove('on'); game.inert = true; if (!quiet) snd('back', cards); hush(false); if (!quiet) cards.focus({ preventScroll: true });
+  function close(quiet, stepped) {
+    if (game.inert) return; run++; if (!quiet && !stepped) steps.off(); game.classList.remove('on'); game.inert = true; if (!quiet) snd('back', cards); hush(false); if (!quiet) cards.focus({ preventScroll: true });
   }
   act.cards = () => {
+    count('poker-hand');
     const r = cards.getBoundingClientRect(); felt.style.setProperty('--ox', (r.left + r.width / 2) / innerWidth * 100 + '%'); felt.style.setProperty('--oy', (r.top + r.height / 2) / innerHeight * 100 + '%');
-    game.inert = false; game.classList.add('on'); feel(cards, 2); snd('thud', felt, { wait: .16 }); hush(true); hands = 0; $('#moved').classList.remove('on'); el('close').focus({ preventScroll: true }); acts.tabIndex = -1; acts.focus({ preventScroll: true }); deal(); return true;
+    game.inert = false; game.classList.add('on'); steps.on('cards'); feel(cards, 2); snd('thud', felt, { wait: .16 }); hush(true); hands = 0; $('#moved').classList.remove('on'); el('close').focus({ preventScroll: true }); acts.tabIndex = -1; acts.focus({ preventScroll: true }); deal(); return true;
   };
+  putBack.game = () => close(false, true);
   el('close').addEventListener('click', () => close());
   game.addEventListener('click', e => { if (e.target === game) close(); });
   addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+})();
+
+/* ── 5. your visit, played back: where the light went, what was opened, the one change I would make, and a test of it.
+   It is worked out on this page from what happened on this page. It is not saved, not sent, and gone when the page is ── */
+(() => {
+  const tally = $('#tally'), visit = $('#visit'), strip = $('#trial'), shade = $('#v-dark'), ink = $('#v-line'), tags = $('#v-tags'), go = $('#v-go'), gloom = $('.dark'), laptop = $('#laptop'), game = $('#game');
+  /* the files, in the order I would want them read: [the thing on the desk, what to call it, why it matters, its label] */
+  const FILES = {
+    work: ['#laptop', 'the laptop', 'What I shipped is on it', 'the work'],
+    route: ['[data-open="route"]', 'the boarding pass', 'It lists every place I have worked', 'the route'],
+    resume: ['[data-open="resume"]', 'the resume', 'It is this whole desk on one page', 'resume'],
+    contact: ['[data-open="contact"]', 'the phone', 'It is how to reach me', 'contact'],
+    about: ['[data-open="about"]', 'the sticky note', 'Behind it is who I am and what I am looking for', 'about'],
+    ledger: ['[data-open="ledger"]', 'the notebook', 'It covers six years of trading', 'the ledger'],
+    off: ['[data-hit="hike"]', 'the trail map', 'Behind it is what I do when I am not working', 'off hours']
+  };
+  const all = Object.keys(FILES), thing = id => $(FILES[id][0]), call = id => FILES[id][1], cap = t => t[0].toUpperCase() + t.slice(1), LONG = 30000;
+  const path = [], opened = {}, failed = [];                       // path: [x, y, moments spent there, drawn from the last point or not, a file opened here]
+  let total = 0, last = performance.now(), pen = false, theirs = false, bright = false, run = 0, hurry = false, told = 0, test = null, put = [], pick = null, list = [], box, W, H, D, P;
+
+  /* ── taking notes ── */
+  ['pointermove', 'touchmove', 'scroll', 'keydown'].forEach(n => addEventListener(n, () => { if (!root.classList.contains('unlit')) theirs = true; }, { passive: true }));   // the light only counts once they are the one moving it
+  $('#sw').addEventListener('click', () => { bright ||= document.body.classList.contains('room'); });
+  tallq.addEventListener('change', () => { path.length = 0; pen = false; });
+  setInterval(() => {
+    const now = performance.now(), dt = now - last; last = now;
+    if (document.hidden || dt > 1500 || root.classList.contains('unlit') || !visit.inert) return;
+    total += dt; if (current) opened[current.id.slice(2)].ms += dt;
+    if (current || !game.inert || root.classList.contains('haunted')) { pen = false; return; }   // reading a file is not moving the light
+    if (test) { test.left -= dt; strip.style.setProperty('--left', Math.max(0, test.left / LONG)); if (test.left <= 0) result(false); }
+    if (!theirs || pinned) return;
+    const r = stage.getBoundingClientRect(), t = tall(), x = (lx - r.left) / r.width * (t ? 600 : 1600), y = (ly - r.top) / r.height * (t ? 2640 : 1000), q = path[path.length - 1];
+    if (pen && Math.hypot(x - q[0], y - q[1]) < (t ? 3 : 6)) q[2]++; else { path.push([x, y, 1, pen]); pen = true; }
+    if (path.length > 2400) for (let i = 1200; i > 1; i -= 2) if (path[i][3] && !path[i][4]) { path[i - 1][2] += path[i][2]; path.splice(i, 1); }   // a long visit is remembered a little less exactly
+  }, 60);
+  const left = () => all.filter(id => !opened[id]);
+  addEventListener('file', e => {
+    const id = e.detail; if (!id) { if (test?.won) result(true); return; }
+    if (!opened[id]) { opened[id] = { ms: 0, o: opener?.dataset.open === id ? opener : thing(id) }; if (path.length && pen) path[path.length - 1][4] = id; }
+    const n = all.length - left().length; $('#count').textContent = `${n} of ${all.length} files opened`; $('#countsr').textContent = `Your visit so far: ${n} of ${all.length} files opened. Watch it back.`;
+    if (test?.id === id) test.won = Math.max(1, Math.round((LONG - test.left) / 1000)); if (test?.won || !test) strip.classList.remove('on');
+  });
+
+  /* ── what to say ── */
+  const secs = ms => Math.max(1, Math.round(ms / 1000)), clock = ms => Math.floor(secs(ms) / 60) + ':' + String(secs(ms) % 60).padStart(2, '0');
+  const spoken = ms => { const t = secs(ms), m = Math.floor(t / 60); return m ? `${m} min ${t % 60} s` : `${t} second${t > 1 ? 's' : ''}`; };
+  function words() {
+    const rest = left(), seen = all.filter(id => opened[id]), next = rest.filter(id => !failed.includes(id)), h = $('#v-title'), sum = $('#v-sum'), rows = [];
+    const most = seen.slice().sort((a, b) => opened[b].ms - opened[a].ms)[0]; pick = next[0] || null;
+    sum.textContent = !seen.length ? `You have been here for ${spoken(total)} and have not opened a file yet.` : `You opened ${seen.length} of ${all.length} files in ${spoken(total)}${seen.length > 1 ? `, and spent the longest on ${call(most)}` : ''}.`;
+    h.innerHTML = 'What I\'d change <em>after your visit.</em>'; go.hidden = false;
+    if (pick) {
+      const why = `${FILES[pick][2]}, and you have not opened it.`;
+      rows.push(['P0', pick === 'work' ? `Put a flag on the laptop that says "start here". ${why}` : `Leave ${call(pick)} on the laptop's keyboard, where you can't miss it. ${why}`]);
+      rows.push(['P1', bright ? 'Start with the room lights on. You switched them on yourself, so the desk may be too dark.'
+        : next[1] ? `Then ${call(next[1])}, which you have not opened either. One change at a time, so I know which one worked.`
+        : 'Check that the other files still get opened. If this one only takes clicks away from them, nothing got better.']);
+      rows.push(['Cut', failed.length ? `${failed[failed.length - 1] === 'work' ? 'The flag on the laptop' : `Moving ${call(failed[failed.length - 1])}`} again. I tried it, and you left it alone for ${LONG / 1000} seconds.` : 'A guided tour that points at everything. It would slow down anyone who already knows what they want.']);
+      go.textContent = 'Ship the P0'; $('#v-foot').textContent = `The test: if you open it within ${LONG / 1000} seconds, ${pick === 'work' ? 'the flag' : 'it'} stays. If not, it ${pick === 'work' ? 'comes off' : 'goes back'}.`;
+    } else if (rest.length) {
+      h.innerHTML = 'Nothing more <em>to change.</em>'; sum.textContent += ` I tried to get you to open ${rest.map(call).join(', ').replace(/, ([^,]*)$/, ' and $1')}, and it did not work, so the desk stays as it is.`; go.hidden = true; $('#v-foot').textContent = '';
+    } else { h.innerHTML = 'You opened <em>everything.</em>'; sum.textContent = `All ${all.length} files, in ${spoken(total)}. There is nothing left for me to move, so the next step is to talk.`; go.textContent = 'Say hi'; $('#v-foot').textContent = 'Email is fastest.'; }
+    $('#v-rows').replaceChildren(...rows.flatMap(([k, t]) => { const a = document.createElement('dt'), b = document.createElement('dd'); a.textContent = k; a.className = k.toLowerCase(); b.textContent = t; return [a, b]; })); $('#v-rows').hidden = !rows.length;
+    $('#v-time').textContent = clock(total); $('#v-how').textContent = path.length ? 'the line is where you moved the light. it is not saved or sent anywhere' : 'you have not moved the light yet';
+  }
+
+  /* ── the picture: dark everywhere the light never went ── */
+  function label() {
+    const s = stage.getBoundingClientRect(), t = tall(), u = s.width / (t ? 600 : 1600);
+    const list = all.map(id => { const o = opened[id]?.o || thing(id), r = (t ? o : $('.tape', o)).getBoundingClientRect(), d = document.createElement('div'), i = document.createElement('i'); d.className = 'tag' + (opened[id] ? '' : ' no'); d.dataset.id = id; d.append(FILES[id][3], i); i.textContent = opened[id] ? clock(opened[id].ms) : 'not opened'; return { d, x: (r.left + r.width / 2 - s.left) / u, y: (r.top + r.height / 2 - s.top) / u, o }; });
+    tags.replaceChildren(...list.map(q => q.d)); return list;
+  }
+  function fit() {                                                 // where the desk is on the screen. A phone gets to see all of it at once, small
+    W = innerWidth; H = innerHeight; D = Math.min(2, devicePixelRatio || 1);
+    if (tall()) { const top = $('.hud', visit).offsetHeight + 24, k = Math.min(1, (H - top - 10) / stage.offsetHeight); box = { x: 14, y: top, u: stage.offsetWidth * k / 600 }; stage.style.transform = `translate(${14 - stage.offsetLeft}px,${scrollY + top}px) scale(${k})`; }
+    else { const r = stage.getBoundingClientRect(); box = { x: r.left, y: r.top, u: r.width / 1600 }; }
+    shade.width = Math.ceil(W / 4); shade.height = Math.ceil(H / 4); ink.width = W * D; ink.height = H * D;
+    const q = shade.getContext('2d'); q.fillStyle = 'rgba(5,3,2,.97)'; q.fillRect(0, 0, W, H);
+    P = path.map(([x, y, n, j, id]) => [box.x + x * box.u, box.y + y * box.u, n, j, id]);
+  }
+  function glow([x, y, n]) {
+    const q = shade.getContext('2d'), r = box.u * (tall() ? 190 : 300) / 4, a = Math.min(.88, 1 - .962 ** n); q.globalCompositeOperation = 'destination-out'; x /= 4; y /= 4;
+    const g = q.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(0,0,0,${a})`); g.addColorStop(.4, `rgba(0,0,0,${a * .6})`); g.addColorStop(1, 'rgba(0,0,0,0)'); q.fillStyle = g; q.fillRect(x - r, y - r, r * 2, r * 2);
+  }
+  function trace(n, x, y) {                                        // the light's path up to here, as one line
+    const q = ink.getContext('2d'), w = tall() ? .7 : 1; q.setTransform(D, 0, 0, D, 0, 0); q.clearRect(0, 0, W, H); q.lineJoin = q.lineCap = 'round'; q.beginPath();
+    for (let i = 0; i <= n; i++) { const p = P[i], b = P[i - 1]; if (!i || !p[3]) q.moveTo(p[0], p[1]); else q.quadraticCurveTo(b[0], b[1], (b[0] + p[0]) / 2, (b[1] + p[1]) / 2); if (i === n || !P[i + 1][3]) q.lineTo(p[0], p[1]); }
+    if (x !== undefined && P[n + 1]?.[3]) q.lineTo(x, y);
+    for (const [c, l] of [['rgba(255,150,46,.09)', 13], ['rgba(255,176,80,.2)', 5.5], ['rgba(255,230,184,.92)', 1.7]]) { q.strokeStyle = c; q.lineWidth = l * w; q.stroke(); }
+    q.fillStyle = '#fff3d6'; for (let i = 0; i <= n; i++) if (P[i][4]) { q.beginPath(); q.arc(P[i][0], P[i][1], 4.2 * w, 0, 7); q.fill(); }
+  }
+  const show = id => tags.querySelector(`[data-id="${id}"]`)?.classList.add('on');
+  function seat() {                                            // each label goes where the thing's own label is. On a phone, down the side of the small desk
+    if (tall()) { let y = 0; list.map(q => q).sort((a, b) => a.y - b.y).forEach(q => { y = Math.max(y + 27, box.y + q.y * box.u); q.d.style.left = box.x + 600 * box.u + 10 + 'px'; q.d.style.top = y + 'px'; }); return; }
+    const c = $('.readout', visit), top = H - c.offsetHeight - parseFloat(getComputedStyle(c).bottom) - 24, side = W - c.offsetWidth - parseFloat(getComputedStyle(c).right) - 24;
+    const laid = []; list.forEach(q => {
+      const half = q.d.offsetWidth / 2, h = q.d.offsetHeight + 5; let x = box.x + q.x * box.u, y = box.y + q.y * box.u; if (x + half > side && y > top) y = top - 4; x = Math.max(half + 6, Math.min(W - half - 6, x));
+      for (let hit; (hit = laid.find(b => Math.abs(b.y - y) < h && Math.abs(b.x - x) < b.half + half + 5));) x = hit.x - hit.half - half - 6;
+      laid.push({ x, y, half }); q.d.style.left = x + 'px'; q.d.style.top = y + 'px';
+    });
+  }
+
+  const target = () => { if (!pick) return null; const r = thing(pick).getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+  async function watch() {
+    if (test) result(null); strip.classList.remove('on'); $('#moved').classList.remove('on');
+    const id = ++run, live = () => id === run, next = () => new Promise(requestAnimationFrame);
+    words(); list = label(); fit(); seat(); hurry = RM; told = 0;
+    visit.classList.remove('told'); visit.inert = false; visit.classList.add('on'); root.classList.add('replay'); steps.on('visit'); feel(tally, 2); snd('dies', tally, { soft: .35 }); hush(true);
+    const sx = lx, sy = ly; pinned = true; meant = null; visit.style.setProperty('--vr', '17vmax'); trace(-1); visit.focus({ preventScroll: true });
+    await sleep(RM ? 0 : tall() ? 750 : 450); if (!live()) return; gloom.style.transition = 'none'; gloom.style.opacity = 0;
+    if (P.length) {
+      const cost = P.map((p, i) => i ? (p[3] ? Math.hypot(p[0] - P[i - 1][0], p[1] - P[i - 1][1]) : 90) + Math.min(p[2], 14) * 5 : 0); for (let i = 1; i < cost.length; i++) cost[i] += cost[i - 1];
+      const sum = cost[cost.length - 1] || 1, ms = Math.min(4200, 1300 + sum * .55); let i = 0, done = -1, t0 = performance.now();
+      while (!hurry && live()) { const k = Math.min(1, (performance.now() - t0) / 480), e = k * k * (3 - 2 * k); tx = lx = sx + (P[0][0] - sx) * e; ty = ly = sy + (P[0][1] - sy) * e; if (k === 1) break; await next(); }   // the light goes back to where they started
+      t0 = performance.now();
+      while (live()) {
+        const k = hurry ? 1 : Math.min(1, (performance.now() - t0) / ms), at = k * sum; while (i < P.length - 1 && cost[i + 1] <= at) i++;
+        while (done < i) { glow(P[++done]); if (P[done][4]) show(P[done][4]); }
+        const a = P[i], b = P[i + 1] || a, f = b === a ? 0 : (at - cost[i]) / (cost[i + 1] - cost[i] || 1); tx = lx = a[0] + (b[0] - a[0]) * f; ty = ly = a[1] + (b[1] - a[1]) * f; trace(i, lx, ly); if (k === 1) break; await next();
+      }
+    }
+    if (!live()) return; for (const q of list.sort((a, b) => a.x - b.x)) { if (q.d.classList.contains('on')) continue; q.d.classList.add('on'); if (!hurry) { snd('set', q.o, { soft: .5 }); await sleep(90); } if (!live()) return; }
+    await sleep(hurry ? 0 : 260); const fx = lx, fy = ly, t0 = performance.now();   // and last, it goes to the thing I would change
+    while (live()) { const k = hurry ? 1 : Math.min(1, (performance.now() - t0) / 700), e = k * k * (3 - 2 * k), [x, y] = target() || [fx, fy]; tx = lx = fx + (x - fx) * e; ty = ly = fy + (y - fy) * e; visit.style.setProperty('--vr', pick ? 17 - 3 * e + 'vmax' : Math.max(.01, 17 - 17 * e) + 'vmax'); if (k === 1) break; await next(); }
+    await sleep(hurry ? 0 : tall() ? 1000 : 350); if (!live()) return; if (W !== innerWidth || H !== innerHeight) redo(); told = performance.now(); visit.classList.add('told'); snd('page', $('.readout', visit)); (go.hidden ? $('#v-close') : go).focus({ preventScroll: true });
+  }
+  function close(stepped) {
+    if (visit.inert) return; run++; if (!stepped) steps.off(); visit.inert = true; visit.classList.remove('on'); root.classList.remove('replay'); stage.style.transform = ''; hush(false);
+    gloom.style.opacity = ''; void gloom.offsetWidth; gloom.style.transition = ''; pen = false; pinned = false; if (tall()) settle(); else if (meant) [tx, ty] = meant; snd('back', tally); tally.focus({ preventScroll: true });
+  }
+  act.tally = () => { count('your-visit'); watch(); return true; }; putBack.visit = () => close(true);
+  $('#v-close').addEventListener('click', () => close());
+  visit.addEventListener('pointerdown', () => { if (!told) hurry = true; });
+  visit.addEventListener('click', e => { if (told && performance.now() - told > 600 && !e.target.closest('.readout')) close(); });
+  addEventListener('keydown', e => { if (visit.inert) return; if (e.key === 'Escape') close(); else if (!told && (e.key === 'Enter' || e.key === ' ')) { hurry = true; e.preventDefault(); } });
+  const redo = () => { fit(); seat(); P.forEach(glow); trace(P.length - 1); const c = target(); if (c) [tx, ty] = [lx, ly] = c; };
+  addEventListener('resize', () => { if (!visit.inert) { if (told) redo(); else hurry = true; } put.forEach(place); });
+  tallq.addEventListener('change', () => { if (!visit.inert) close(); });
+
+  /* ── the one change, and its test ── */
+  function place(o, i) {                                          // on the laptop's keyboard, the way you leave something for someone who must not miss it
+    const t = tall(), u = stage.clientWidth / (t ? 600 : 1600), g = n => parseFloat(o.style.getPropertyValue(n)), w = t ? g('--mw') : g('--w'), h = o.offsetHeight / u, tag = t ? 462 : 722, x = w < 240 ? tag : t ? 300 : h > 200 ? 780 : 850, y = (t ? 798 : 320) + h / 2;
+    o.style.setProperty('--tx', (tag - x + w / 2) / w * 100 + '%');
+    o.style.setProperty('--dx', (x + i * 26 - g(t ? '--mx' : '--x') - w / 2) * u + 'px'); o.style.setProperty('--dy', (y + i * 20 - g(t ? '--my' : '--y') - h / 2) * u + 'px');
+  }
+  const tell = (text, ms) => { $('#trialp').textContent = text; strip.classList.add('on'); clearTimeout(tell.t); if (ms) tell.t = setTimeout(() => strip.classList.remove('on'), ms); };
+  const glide = o => { if (RM) return; o.style.transition = 'transform .8s cubic-bezier(.35,.9,.3,1)'; setTimeout(() => { o.style.transition = ''; }, 850); };
+  async function ship() {
+    const id = pick, o = thing(id), flag = id === 'work'; close(); dispatchEvent(new Event('tidy')); test = { id, o, flag, left: LONG, was: ['--dx', '--dy', '--r'].map(k => o.style.getPropertyValue(k)) };
+    if (tall()) scrollTo({ top: Math.max(0, stage.offsetWidth / 600 * 880 - innerHeight * .46), behavior: RM ? 'auto' : 'smooth' }); else { pinned = true; meant = null; [tx, ty] = spot(850, 400); setTimeout(letGo, 2400); }
+    strip.style.setProperty('--left', 1); await sleep(RM ? 0 : 450); if (test?.o !== o) return;
+    if (flag) { laptop.classList.add('flagged'); snd('set', laptop); } else { feel(o, 0); glide(o); o.classList.add('front'); put.push(o); o.style.setProperty('--r', '-3deg'); place(o, put.length - 1); setTimeout(() => feel(o, 1), RM ? 0 : 620); }
+    tell(flag ? `The laptop has a flag on it now. If you open it in the next ${LONG / 1000} seconds, the flag stays.` : `${cap(call(id))} is on the keyboard now. If you open it in the next ${LONG / 1000} seconds, it stays there.`); o.focus({ preventScroll: true }); if (!tall()) [tx, ty] = spot(850, 400);
+  }
+  function result(yes) {                                          // null: never mind, they are watching it back again
+    const { id, o, flag, was, won } = test; test = null; strip.style.setProperty('--left', 0);
+    if (yes) return tell(`You opened it after ${won} second${won > 1 ? 's' : ''}, so ${flag ? 'the flag' : 'it'} stays. One visitor proves nothing, so next I would test it on more people.`, 10000);
+    if (yes === false) failed.push(id);
+    if (flag) laptop.classList.remove('flagged'); else { put = put.filter(q => q !== o); glide(o); ['--dx', '--dy', '--r'].forEach((k, i) => o.style.setProperty(k, was[i])); setTimeout(() => { if (!put.includes(o)) o.classList.remove('front'); feel(o, 1); }, RM ? 0 : 620); }
+    if (yes === false) tell(`${LONG / 1000} seconds and it was not opened, so ${flag ? 'the flag comes off' : 'it goes back'}. That is what the test was for.`, 9000);
+  }
+  go.addEventListener('click', () => { if (pick) return ship(); close(); openFile('contact', thing('contact')); });
 })();
 
 /* ── 4. the projects, running on the laptop. Real data from each repo, in projects.json ── */
@@ -1633,6 +1942,7 @@ const called = ([c, a, b]) => [`${WORD[a]} high`, `a pair of ${many(a)}`, `two p
       };
     }
   };
+  const BOARD = 'A roadmap board: twenty-odd ideas sorted into v1, v2 and v3, then v1 ships and feedback comes back';
   const SRC = { triage: 'triage', probe: 'probe', flightops: 'flight', sybil: 'sybil', roadmap: 'road', preseason: 'season' };
 
   /* one canvas, one thing on it, and the pointer and keys that go with it */
@@ -1642,7 +1952,7 @@ const called = ([c, a, b]) => [`${WORD[a]} high`, `a pair of ${many(a)}`, `two p
     function tick(now) {
       raf = requestAnimationFrame(tick); fit(); if (!w || !h) return; const dt = last ? cap(now - last, 0, 50) : 16; last = now; if (fresh) { t0 = now; fresh = false; }
       c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; c.fillStyle = BG; c.fillRect(0, 0, w, h);
-      if (v) { c.save(); v.draw(c, w, h, now - t0, dt); c.restore(); } else c.drawImage(scr, 0, 0, w, h);
+      if (v) { c.save(); v.draw(c, w, h, now - t0, dt); c.restore(); } else { c.drawImage(scr, 0, 0, w, h); prompt(c, w, h, 'work', '20+ ideas → P0 · P1 · P2 → shipped'); }
       const k = RM ? 1 : cap((now - t0) / 380);                    // the screen refreshes from the top
       if (k < 1) { const y = ease(k) * h; c.fillStyle = BG; c.fillRect(0, y, w, h - y); c.fillStyle = `rgba(${T},${.7 * (1 - k)})`; c.fillRect(0, y - 1, w, 2); }
     }
@@ -1652,9 +1962,9 @@ const called = ([c, a, b]) => [`${WORD[a]} high`, `a pair of ${many(a)}`, `two p
     ['pointerup', 'pointercancel'].forEach(n => cv.addEventListener(n, () => { down = false; v?.up?.(); }));
     cv.addEventListener('pointerleave', () => { if (!down) v?.out?.(); });
     cv.addEventListener('keydown', e => { const k = { x: { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key] || 0, enter: e.key === 'Enter' || e.key === ' ' }; if (v?.key?.(k)) { e.preventDefault(); e.stopPropagation(); } });
-    cv.setAttribute('role', 'img');
+    cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', BOARD);
     return {
-      show(n, data) { if (n === name) return; name = n; down = false; v = n ? made[n] ||= make[n](data[SRC[n]]) : null; fresh = true; cv.style.cursor = ''; cv.tabIndex = v ? 0 : -1; cv.setAttribute('aria-label', v ? v.label : 'The roadmap board from the desk'); },
+      show(n, data) { if (n === name) return; name = n; down = false; v = n ? made[n] ||= make[n](data[SRC[n]]) : null; fresh = true; cv.style.cursor = ''; cv.tabIndex = v ? 0 : -1; cv.setAttribute('aria-label', v ? v.label : BOARD); },
       run() { if (!raf) { last = 0; raf = requestAnimationFrame(tick); } }, stop() { cancelAnimationFrame(raf); raf = 0; }
     };
   }
@@ -1665,7 +1975,7 @@ const called = ([c, a, b]) => [`${WORD[a]} high`, `a pair of ${many(a)}`, `two p
   laptop.addEventListener('pointerenter', load); laptop.addEventListener('focus', load);
 
   /* wide windows: the laptop comes off the desk and sits beside the file */
-  const lap = document.createElement('div'); lap.className = 'lap'; lap.append($('svg', laptop).cloneNode(true), document.createElement('canvas'), document.createElement('i'));
+  const lap = document.createElement('div'); lap.className = 'lap'; lap.setAttribute('role', 'region'); lap.setAttribute('aria-label', 'The laptop, up close'); lap.append($('svg', laptop).cloneNode(true), document.createElement('canvas'), document.createElement('i'));
   $$('[id]', lap).forEach(e => { if (e.id !== 'kr') e.removeAttribute('id'); }); $('#scrim').after(lap);
   const big = Screen($('canvas', lap)); let shown = false, panes = null, open = false, move = null;
   const room = () => { const free = innerWidth - Math.min(680, innerWidth * .94), W = Math.min(free - 52, (innerHeight - 44) * 460 / 430, 1120); return W >= 400 && innerWidth > innerHeight ? { W, x: (free - W) / 2, y: (innerHeight - W * 430 / 460) / 2 } : null; };
@@ -1707,6 +2017,7 @@ const called = ([c, a, b]) => [`${WORD[a]} high`, `a pair of ${many(a)}`, `two p
     else if (was) { root.classList.remove('close-up'); lift(false); panes?.forEach(p => p.s.stop()); }
   });
 })();
+steps.arrive();
 </script>
 </body>
 </html>
