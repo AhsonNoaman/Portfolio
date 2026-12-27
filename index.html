@@ -1060,7 +1060,7 @@ function openFile(id, from, hit, stepped) {
   snd('slide', s, { wait: .07 });
   current = s; opener = from; s.hidden = false; s.scrollTop = 0;
   $$('.hobby', s).forEach(h => h.classList.toggle('hit', !!hit && h.dataset.k === hit));
-  requestAnimationFrame(() => { s.classList.add('on'); document.body.classList.add('open'); $('[data-close]', s).focus({ preventScroll: true }); });
+  requestAnimationFrame(() => { if (current !== s) return; s.classList.add('on'); document.body.classList.add('open'); $('[data-close]', s).focus({ preventScroll: true }); });   // unless it was put back before the first frame
   dispatchEvent(new CustomEvent('file', { detail: id }));
   if (hit) setTimeout(() => $('.hobby.hit', s)?.scrollIntoView({ block: 'center', behavior: RM ? 'auto' : 'smooth' }), 420);
 }
