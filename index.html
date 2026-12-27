@@ -162,8 +162,8 @@ body.open .scrim{opacity:1;pointer-events:auto}
 @media (max-aspect-ratio:1/1),(max-height:500px) and (pointer:coarse){
   body{overflow:hidden auto}
   .wrap{position:relative;inset:auto;display:block}
-  .stage{width:100vw;aspect-ratio:600/2640}
-  .obj{left:calc(var(--mx)/600*100%);top:calc(var(--my)/2640*100%);width:calc(var(--mw)/600*100%)}
+  .stage{width:100vw;aspect-ratio:600/2830}
+  .obj{left:calc(var(--mx)/600*100%);top:calc(var(--my)/2830*100%);width:calc(var(--mw)/600*100%)}
   .tape{font-size:2.3cqw;padding:1.3cqw 2cqw 1.1cqw;top:calc(100% + 2cqw)}
   #laptop .prompt{font-size:2.2cqw} #laptop .prompt i{width:1.3cqw;height:2.5cqw}
   :root{--lr:min(62vmax,110vw);--oy:100px}                                                              /* the same small pool of light as on a laptop, with the room dark around it */
@@ -295,6 +295,76 @@ html.haunted .reach{display:block}
 .pane{grid-column:1/-1;position:relative;margin:10px 0 4px;aspect-ratio:10/11;border-radius:10px;overflow:hidden;background:#06090a;box-shadow:0 0 0 5px #15171a,0 10px 24px rgba(0,0,0,.35)}
 .pane canvas{display:block;width:100%;height:100%;touch-action:pan-y;outline:0}
 .pane canvas:focus-visible{box-shadow:inset 0 0 0 2px var(--teal)}
+
+/* ── your call: a folder with one of my decisions in it ──── */
+.inked{opacity:0}.inked.on{opacity:1}
+.call{position:fixed;inset:0;z-index:22;display:grid;place-items:center;padding:14px;overflow:hidden auto;overscroll-behavior:contain;color:var(--ink);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;
+  background:radial-gradient(ellipse 62vw 70vh at 50% 46%,rgba(74,46,24,.5) 0,rgba(12,7,4,.86) 70%,rgba(5,3,2,.93) 100%)}
+.call.on{opacity:1;visibility:visible}
+.folder{--gap:clamp(10px,1.9vh,20px);position:relative;width:min(1060px,100%);display:grid;grid-template-columns:1fr 1fr;perspective:2400px;
+  transform:translate(var(--fx,0),var(--fy,0)) scale(.22) rotate(-3deg);transition:transform .5s cubic-bezier(.2,.85,.2,1)}
+.call.on .folder{transform:none}
+.pg{position:relative;display:flex;flex-direction:column;padding:clamp(18px,3.4vh,34px) clamp(20px,2.7vw,36px) clamp(16px,2.8vh,28px);background:linear-gradient(90deg,rgba(28,25,21,0) 93%,rgba(28,25,21,.13)),var(--paper);
+  box-shadow:0 0 0 9px #c3a165,0 0 0 10px #a5834a,0 34px 80px rgba(0,0,0,.7)}
+.pg.two{background:linear-gradient(270deg,rgba(28,25,21,0) 93%,rgba(28,25,21,.13)),var(--paper)}
+.leaf{position:relative;z-index:1;display:grid;transform-style:preserve-3d;transform-origin:100% 50%;transform:rotateY(180deg);transition:transform .85s cubic-bezier(.45,.05,.2,1) .2s}
+.call.on .leaf{transform:none}
+.leaf>*{-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.cover{position:absolute;inset:-9px;transform:rotateY(180deg);background:#c3a165;box-shadow:inset 0 0 0 1px #a5834a;display:grid;place-items:center}
+.cover i{font:400 60px/1 var(--serif);color:#3a2816}
+.call h2{font:400 clamp(38px,6.6vh,58px)/.95 var(--serif);letter-spacing:-.02em}.call h2 em{color:var(--red)}
+.call h3{font:400 clamp(25px,3.5vh,30px)/1 var(--hand);color:var(--red-deep);margin-top:var(--gap)}
+.pg.two h3{margin:4px 0 0;padding-right:120px}
+.call p{font-size:15.5px;line-height:1.5;color:#3a342b;margin-top:5px}
+.shut{position:absolute;z-index:2;right:clamp(20px,2.7vw,36px);top:clamp(18px,3.4vh,34px);font:500 11px/1.5 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);border-bottom:1px solid currentColor;white-space:nowrap}
+.shut:hover{color:var(--red)}
+#c-line{display:block;width:100%;height:clamp(112px,20vh,172px);margin-top:10px;touch-action:pan-y;cursor:ew-resize;outline:0;border-radius:4px}
+#c-line:focus-visible,.shut:focus-visible,.score button:focus-visible,.why button:focus-visible,.rs:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.ends{display:flex;justify-content:space-between;font:500 11px/1 var(--mono);color:var(--ink-2);margin-top:6px}
+.score{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:end;margin-top:var(--gap)}
+.score b{display:block;font:400 clamp(46px,8.4vh,66px)/.9 var(--serif);font-variant-numeric:tabular-nums}
+.score small{display:block;font:500 11px/1.3 var(--mono);color:var(--ink-2);margin-top:6px}
+.score .bad b{color:var(--red)}
+.score .bad{opacity:0;transition:opacity .3s}.measured .score .bad{opacity:1}
+.score button{position:absolute;left:calc(50% + 8px);bottom:4px;min-height:46px;padding:0 20px;border-radius:4px;background:var(--red);color:#fff;font:500 13px/1 var(--mono);box-shadow:0 3px 0 var(--red-deep)}
+.score button:hover{background:#d24336}.score button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--red-deep)}
+.measured .score button{display:none}
+.gauge{position:relative;height:10px;margin:14px 0 24px;border-radius:2px;background:rgba(28,25,21,.1);opacity:0;transition:opacity .3s .1s}.measured .gauge{opacity:1}
+.gauge i{position:absolute;inset:0 auto 0 0;width:calc(var(--v,0)*100%/.3);background:var(--red);border-radius:2px}
+.gauge s{position:absolute;left:33.33%;top:-5px;bottom:-5px;width:2px;margin-left:-1px;background:var(--ink)}
+.gauge span{position:absolute;left:33.33%;top:18px;margin-left:-1px;font:500 11px/1 var(--mono);color:var(--ink);white-space:nowrap}
+#c-say{min-height:3em}
+.zone{position:relative;flex:1;display:grid;min-height:134px;margin-top:4px}.zone>*{grid-area:1/1}
+.rack{display:flex;justify-content:center;align-items:end;gap:clamp(14px,2.4vw,34px);opacity:0;transform:translateY(16px);visibility:hidden;transition:opacity .35s,transform .45s cubic-bezier(.2,.9,.25,1.2),visibility .35s}
+.measured .rack{opacity:1;transform:none;visibility:visible}
+.called .rack{opacity:0;visibility:hidden;transition-delay:.5s}
+.rs{position:relative;width:138px;transition:transform .25s cubic-bezier(.2,.9,.25,1.3);filter:drop-shadow(0 7px 7px rgba(28,25,21,.35));-webkit-tap-highlight-color:transparent}
+.rs svg{display:block;width:100%;height:auto;overflow:visible}
+.rs.yes{transform:rotate(-3deg)}.rs.no{transform:rotate(3deg)}
+.rs:hover,.rs:focus-visible{transform:translateY(-7px)}
+.called .rs{pointer-events:none}
+.fly{position:fixed;z-index:40;margin:0;pointer-events:none;transform-origin:50% 100%}
+.sign{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px}
+.box{position:relative;height:clamp(66px,10.4vh,88px);border:1.5px dashed rgba(91,83,71,.55);border-radius:3px;display:grid;place-items:center}
+.box>span{position:absolute;left:10px;bottom:5px;font:400 21px/1 var(--hand);color:var(--ink-2)}
+.mark{position:relative;font:700 clamp(17px,2.1vw,23px)/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;padding:9px 12px 8px;border:3px solid;border-radius:5px;color:var(--red);mix-blend-mode:multiply;transform:rotate(var(--t,-6deg));margin:-10px 0 0 6px}
+.mark.yes{color:#2c7a5e}
+.mark::after{content:"";position:absolute;inset:-5px;mix-blend-mode:normal;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='90'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.42' numOctaves='3' seed='11'/><feColorMatrix values='0 0 0 0 .937  0 0 0 0 .902  0 0 0 0 .824  0 0 0 9 -5.2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.why{opacity:0;visibility:hidden;transition:opacity .5s;align-self:center}.why.on{opacity:1;visibility:visible}
+.why h4{font:400 clamp(27px,3.9vh,34px)/1.02 var(--serif)}
+.why p+p{margin-top:7px}
+.why .links{margin-top:13px}
+@media (max-width:860px),(max-aspect-ratio:1/1){
+  .call{place-items:start center;padding:12px 12px 28px}.folder{grid-template-columns:1fr;max-width:600px}
+  .leaf,.call.on .leaf{transform:none;transition:none}.cover{display:none}
+  .pg{background:var(--paper);padding:22px 20px 20px}.pg.two{background:var(--paper);box-shadow:0 0 0 9px #c3a165,0 34px 80px rgba(0,0,0,.7);clip-path:inset(0 -10px -100px -10px)}
+  .shut{position:sticky;top:0;order:-1}.pg.two h3{padding:0}
+  .call h2{font-size:46px}.call h3,.pg.two h3{font-size:28px;margin-top:18px}
+  .score b{font-size:58px}.zone{min-height:150px;margin-top:10px}.rs{width:min(138px,40vw)}.box{height:84px}.mark{font-size:clamp(15px,4.7vw,22px)}#c-line{height:150px}
+  .why .links button,.why .links a{padding:12px 0 5px}
+}
+@media (prefers-reduced-motion:reduce){.folder,.leaf,.call,.rack,.why,.rs{transition:none!important}}
 </style>
 <script>
 /* start in the dark, unless they are coming back from another page of this site */
@@ -322,7 +392,7 @@ html.haunted .reach{display:block}
   <div class="obj static" style="--x:1010;--y:500;--w:120;--mx:214;--my:300;--mw:110;filter:none" aria-hidden="true">
     <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="none" stroke="#120a05" stroke-width="5" opacity=".42" stroke-dasharray="210 14 60 8"/><circle cx="60" cy="60" r="46" fill="none" stroke="#120a05" stroke-width="1.5" opacity=".3"/></svg>
   </div>
-  <div class="obj static" style="--x:604;--y:500;--w:230;--r:-14deg;--mx:40;--my:2440;--mw:240" aria-hidden="true">
+  <div class="obj static" style="--x:604;--y:500;--w:230;--r:-14deg;--mx:40;--my:2630;--mw:240" aria-hidden="true">
     <svg viewBox="0 0 230 16"><rect x="0" y="2" width="180" height="12" rx="6" fill="#17191c"/><rect x="150" y="2" width="34" height="12" fill="#b9935a"/><path d="M184 2 L216 6 L226 8 L216 10 L184 14Z" fill="#2a2c30"/><rect x="18" y="0" width="70" height="3" rx="1.5" fill="#b9935a"/></svg>
   </div>
 
@@ -354,7 +424,7 @@ html.haunted .reach{display:block}
   </button>
 
   <!-- notebook: trading + DormDAO -->
-  <button class="obj" data-open="ledger" style="--x:322;--y:104;--w:262;--r:-5deg;--mx:30;--my:1360;--mw:275">
+  <button class="obj" data-open="ledger" style="--x:322;--y:104;--w:262;--r:-5deg;--mx:30;--my:1550;--mw:275">
     <svg viewBox="0 0 262 332" aria-hidden="true">
       <rect x="0" y="0" width="262" height="332" rx="9" fill="#15171a"/><rect x="9" y="6" width="246" height="320" rx="4" fill="#efe6d2"/>
       <defs><pattern id="dots" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r=".9" fill="#b7ab92"/></pattern></defs>
@@ -383,7 +453,7 @@ html.haunted .reach{display:block}
   </button>
 
   <!-- printed page: the resume -->
-  <button class="obj" data-open="resume" style="--x:252;--y:448;--w:118;--r:-7deg;--mx:34;--my:1012;--mw:104">
+  <button class="obj" data-open="resume" style="--x:252;--y:448;--w:118;--r:-7deg;--mx:34;--my:1202;--mw:104">
     <svg viewBox="0 0 118 153" aria-hidden="true">
       <rect width="118" height="153" fill="#f4f1ea"/><rect width="118" height="153" fill="none" stroke="#000" stroke-opacity=".08"/>
       <text x="59" y="22" text-anchor="middle" font-family="Instrument Serif,serif" font-size="14" fill="#1c1915">Ahson Noaman</text>
@@ -417,8 +487,22 @@ html.haunted .reach{display:block}
     <span class="tape"><b>01</b>the work</span><span class="sr">The work: what I shipped</span>
   </button>
 
+  <!-- the decision slip: make one of my calls -->
+  <button class="obj" id="slip" style="--x:884;--y:502;--w:226;--r:-2deg;--mx:150;--my:1030;--mw:330">
+    <svg viewBox="0 0 226 100" aria-hidden="true">
+      <path d="M0 2L226 0V98L0 100Z" fill="#efe6d2"/><path d="M0 2L226 0V7L0 9Z" fill="#c4372b"/>
+      <text x="13" y="54" font-family="Instrument Serif,serif" font-size="41" fill="#1c1915">Ship it?</text>
+      <g fill="none" stroke="#5b5347" stroke-width="1" stroke-dasharray="3 3"><path d="M13 65H100V92H13ZM110 65H197V92H110Z"/></g>
+      <g font-family="Nanum Pen Script,cursive" font-size="15" fill="#5b5347"><text x="19" y="83">you</text><text x="116" y="83">Ahson</text></g>
+      <g id="slip-you" class="inked"><rect x="14" y="67" width="85" height="23" rx="2" fill="#efe6d2"/><text x="56" y="83" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="11.5" transform="rotate(-4 56 79)"></text></g>
+      <g id="slip-me" class="inked"><rect x="111" y="67" width="85" height="23" rx="2" fill="#efe6d2"/><text x="153" y="83" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="11.5" fill="#c4372b" transform="rotate(3 153 79)">DON'T SHIP</text></g>
+      <g transform="translate(182 36) rotate(38)"><rect x="-27" y="17" width="54" height="17" rx="3" fill="#7a4b28"/><rect x="-27" y="31" width="54" height="5" rx="1.5" fill="#c4372b"/><rect x="-9" y="9" width="18" height="9" fill="#b9935a"/><path d="M-7 10C-6 0-14-4-14-15A14 13 0 0 1 14-15C14-4 6 0 7 10Z" fill="#8a5630"/><path d="M-9-17A9 8 0 0 1 0-24" fill="none" stroke="#d9a878" stroke-width="2.4" stroke-linecap="round" opacity=".7"/></g>
+    </svg>
+    <span class="tape" style="--tr:1deg"><b>11</b>your call</span><span class="sr">Make one of my product calls: ship it, or don't</span>
+  </button>
+
   <!-- boarding pass: the route -->
-  <button class="obj" data-open="route" style="--x:1124;--y:72;--w:410;--r:5deg;--mx:150;--my:1100;--mw:420">
+  <button class="obj" data-open="route" style="--x:1124;--y:72;--w:410;--r:5deg;--mx:150;--my:1290;--mw:420">
     <svg viewBox="0 0 410 164" aria-hidden="true">
       <path d="M8 0H294a8 8 0 0 0 16 0H402a8 8 0 0 1 8 8V156a8 8 0 0 1-8 8H310a8 8 0 0 0-16 0H8a8 8 0 0 1-8-8V8a8 8 0 0 1 8-8Z" fill="#efe6d2"/>
       <rect x="0" y="0" width="410" height="30" fill="#c4372b" clip-path="inset(0 round 8px 8px 0 0)"/>
@@ -440,7 +524,7 @@ html.haunted .reach{display:block}
   </button>
 
   <!-- phone: contact -->
-  <button class="obj" id="phone" data-open="contact" style="--x:1150;--y:300;--w:128;--r:-5deg;--mx:410;--my:1378;--mw:140">
+  <button class="obj" id="phone" data-open="contact" style="--x:1150;--y:300;--w:128;--r:-5deg;--mx:410;--my:1568;--mw:140">
     <svg viewBox="0 0 128 262" aria-hidden="true">
       <rect x="0" y="0" width="128" height="262" rx="22" fill="#0c0d0f" stroke="#3a3c40" stroke-width="2"/>
       <rect x="7" y="7" width="114" height="248" rx="16" fill="#101820"/>
@@ -453,7 +537,7 @@ html.haunted .reach{display:block}
   </button>
 
   <!-- name tag: about -->
-  <button class="obj" data-open="about" style="--x:1326;--y:328;--w:226;--r:7deg;--mx:320;--my:1744;--mw:240">
+  <button class="obj" data-open="about" style="--x:1326;--y:328;--w:226;--r:7deg;--mx:320;--my:1934;--mw:240">
     <svg viewBox="0 0 226 150" aria-hidden="true">
       <rect x="0" y="0" width="226" height="150" rx="12" fill="#efe6d2"/><path d="M12 0H214a12 12 0 0 1 12 12V56H0V12A12 12 0 0 1 12 0Z" fill="#c4372b"/>
       <rect x="0" y="134" width="226" height="16" fill="#c4372b" clip-path="inset(0 round 0 0 12px 12px)"/>
@@ -465,7 +549,7 @@ html.haunted .reach{display:block}
   </button>
 
   <!-- 7-2 offsuit and a few chips -->
-  <button class="obj" id="cards" data-open="off" data-hit="poker" style="--x:104;--y:622;--w:256;--r:-3deg;--mx:36;--my:1806;--mw:250">
+  <button class="obj" id="cards" data-open="off" data-hit="poker" style="--x:104;--y:622;--w:256;--r:-3deg;--mx:36;--my:1996;--mw:250">
     <svg viewBox="0 0 256 210" aria-hidden="true">
       <g transform="rotate(-11 70 110)"><rect x="18" y="20" width="106" height="150" rx="9" fill="#efe6d2" stroke="#cfc3a6"/><text x="29" y="52" font-family="Instrument Serif,serif" font-size="32" fill="#1c1915">7</text><text x="28" y="74" font-size="20" fill="#1c1915">♣</text><text x="71" y="118" text-anchor="middle" font-size="58" fill="#1c1915">♣</text></g>
       <g transform="rotate(9 150 110)"><rect x="96" y="14" width="106" height="150" rx="9" fill="#efe6d2" stroke="#cfc3a6"/><text x="107" y="46" font-family="Instrument Serif,serif" font-size="32" fill="#c4372b">2</text><text x="106" y="68" font-size="20" fill="#c4372b">♦</text><text x="149" y="112" text-anchor="middle" font-size="58" fill="#c4372b">♦</text></g>
@@ -476,7 +560,7 @@ html.haunted .reach{display:block}
   </button>
 
   <!-- ticket stubs: horror -->
-  <button class="obj" id="tickets" data-open="off" data-hit="horror" style="--x:440;--y:580;--w:290;--r:-3deg;--mx:322;--my:2000;--mw:268">
+  <button class="obj" id="tickets" data-open="off" data-hit="horror" style="--x:440;--y:580;--w:290;--r:-3deg;--mx:322;--my:2190;--mw:268">
     <svg viewBox="0 0 300 262" aria-hidden="true">
       <defs><path id="stub" d="M0 0H232V30a9 9 0 0 0 0 18V78H0V48a9 9 0 0 0 0-18Z"/></defs>
       <g transform="translate(40 4) rotate(5)"><use href="#stub" fill="#d9cdb0"/><text x="18" y="24" font-family="JetBrains Mono,monospace" font-size="8" letter-spacing="2" fill="#5b5347">ADMIT ONE · HORROR</text><text x="18" y="60" font-family="Instrument Serif,serif" font-size="32" fill="#1c1915">INCANTATION</text></g>
@@ -487,7 +571,7 @@ html.haunted .reach{display:block}
   </button>
 
   <!-- trail map + compass -->
-  <button class="obj" data-open="off" data-hit="hike" style="--x:800;--y:590;--w:330;--r:2deg;--mx:30;--my:2104;--mw:282">
+  <button class="obj" data-open="off" data-hit="hike" style="--x:800;--y:642;--w:330;--r:2deg;--mx:30;--my:2294;--mw:282">
     <svg viewBox="0 0 330 262" aria-hidden="true">
       <path d="M6 14L112 4L218 16L324 6V244L218 256L112 244L6 254Z" fill="#e6dcc2"/>
       <path d="M112 4V244M218 16V256" stroke="#b9ad90" stroke-width="1.5"/><path d="M112 4L218 16V256L112 244Z" fill="#000" opacity=".045"/>
@@ -511,7 +595,7 @@ html.haunted .reach{display:block}
   </button>
 
   <!-- the plate -->
-  <button class="obj" data-open="off" data-hit="lift" style="--x:1262;--y:574;--w:300;--mx:340;--my:2330;--mw:240">
+  <button class="obj" data-open="off" data-hit="lift" style="--x:1262;--y:574;--w:300;--mx:340;--my:2520;--mw:240">
     <svg viewBox="0 0 300 300" aria-hidden="true">
       <defs><radialGradient id="iron" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#3a3b3e"/><stop offset=".6" stop-color="#1e1f21"/><stop offset="1" stop-color="#121314"/></radialGradient>
         <path id="arcT" d="M150 150m-112 0a112 112 0 1 1 224 0"/><path id="arcB" d="M150 150m-124 0a124 124 0 0 0 248 0"/></defs>
@@ -587,6 +671,31 @@ html.haunted .reach{display:block}
   </div>
 </div>
 
+<!-- ══ YOUR CALL: one of my decisions, handed to whoever is reading ══ -->
+<div class="call" id="call" role="dialog" aria-modal="true" aria-labelledby="c-title" inert>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><linearGradient id="knobw" x1="0" x2="1"><stop offset="0" stop-color="#5d3719"/><stop offset=".35" stop-color="#a86e40"/><stop offset="1" stop-color="#53300f"/></linearGradient></defs></svg>
+  <div class="folder">
+    <div class="leaf"><div class="pg">
+      <h2 id="c-title">Ship it, or <em>don't?</em></h2>
+      <h3>find the decision.</h3>
+      <p>A complaint to a bank gets closed with an explanation, or goes to someone who can grant relief. I built an AI agent that can do the closing. How much of the queue would you give it?</p>
+      <h3>build for the person making it.</h3>
+      <p>That person is a support lead, so they get one line to drag. Everything right of it closes with nobody looking.</p>
+      <canvas id="c-line" tabindex="0" role="slider" aria-label="The line. Complaints right of it are closed without a person" aria-valuemin="0" aria-valuemax="100"></canvas>
+      <div class="ends" aria-hidden="true"><span>agent least sure</span><span>most sure</span></div>
+    </div><div class="cover" aria-hidden="true"><i>Ship it?</i></div></div>
+    <div class="pg two">
+      <button class="shut" id="c-close">put it back ✕</button>
+      <h3>then measure if it helped.</h3>
+      <div class="score"><div><b id="c-share">58%</b><small>closed without a person</small></div><div class="bad"><b id="c-wrong">17.6%</b><small>closed wrongly</small></div><button id="c-go">Measure it</button></div>
+      <div class="gauge" aria-hidden="true"><i id="c-fill"></i><s></s><span>10%, the most a support lead might accept</span></div>
+      <p id="c-say" role="status"></p>
+      <div class="zone"><div class="rack" id="c-rack"><button class="rs yes" data-call="yes"><svg viewBox="0 0 150 128" aria-hidden="true"><path d="M62 74C64 58 48 52 48 32A27 25 0 0 1 102 32C102 52 86 58 88 74Z" fill="url(#knobw)"/><path d="M56 28A19 17 0 0 1 74 13" fill="none" stroke="#e3b88a" stroke-width="4" stroke-linecap="round" opacity=".65"/><rect x="57" y="72" width="36" height="11" rx="2" fill="#b9935a"/><rect x="57" y="75" width="36" height="2.4" fill="#e6c88e" opacity=".7"/><rect x="4" y="82" width="142" height="33" rx="5" fill="#efe6d2"/><rect x="4" y="82" width="142" height="33" rx="5" fill="none" stroke="#7a4b28" stroke-width="4"/><rect x="8" y="115" width="134" height="9" rx="2" fill="#2c7a5e"/><text x="75" y="104" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="15" letter-spacing="1.4" fill="#1f5a45">SHIP IT</text></svg><span class="sr">Ship it</span></button><button class="rs no" data-call="no"><svg viewBox="0 0 150 128" aria-hidden="true"><path d="M62 74C64 58 48 52 48 32A27 25 0 0 1 102 32C102 52 86 58 88 74Z" fill="url(#knobw)"/><path d="M56 28A19 17 0 0 1 74 13" fill="none" stroke="#e3b88a" stroke-width="4" stroke-linecap="round" opacity=".65"/><rect x="57" y="72" width="36" height="11" rx="2" fill="#b9935a"/><rect x="57" y="75" width="36" height="2.4" fill="#e6c88e" opacity=".7"/><rect x="4" y="82" width="142" height="33" rx="5" fill="#efe6d2"/><rect x="4" y="82" width="142" height="33" rx="5" fill="none" stroke="#7a4b28" stroke-width="4"/><rect x="8" y="115" width="134" height="9" rx="2" fill="#c4372b"/><text x="75" y="104" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="15" letter-spacing="1.4" fill="#a32a20">DON'T SHIP</text></svg><span class="sr">Don't ship</span></button></div><div class="why" id="c-why" role="status"></div></div>
+      <div class="sign"><div class="box" id="c-you"><span>you</span></div><div class="box" id="c-me"><span>Ahson</span></div></div>
+    </div>
+  </div>
+</div>
+
 <!-- ══ FILES ═══════════════════════════════════════════════ -->
 <section class="sheet" id="f-work" hidden role="dialog" aria-modal="true" aria-labelledby="h-work">
   <div class="file"><span>File 01 · the laptop</span><button data-close>put it back ✕</button></div>
@@ -609,7 +718,7 @@ html.haunted .reach{display:block}
 
   <article class="case" data-run="triage"><div><div class="k">01 · support operations</div><h3>triage</h3></div><div class="big">0.22<small>calibration error<br>target was 0.02</small></div>
     <div class="body"><dl class="dl"><dt>Operator</dt><dd>A support lead deciding how much of the complaint queue can close without a person.</dd><dt>Decision</dt><dd>Close with an explanation, or escalate to someone who can grant relief.</dd><dt>The call</dt><dd>Not ready to ship. On 396,952 real CFPB complaints its confidence was miscalibrated, and no setting kept wrong closures under 10%. The deliverable became the curve that shows a support lead exactly that.</dd></dl>
-    <div class="links"><a href="https://ahsonnoaman.github.io/triage/" target="_blank" rel="noopener">Drag the threshold ↗</a><a href="https://github.com/AhsonNoaman/triage" target="_blank" rel="noopener">Repository ↗</a></div></div></article>
+    <div class="links"><button data-make>Make this call yourself</button><a href="https://ahsonnoaman.github.io/triage/" target="_blank" rel="noopener">Drag the threshold ↗</a><a href="https://github.com/AhsonNoaman/triage" target="_blank" rel="noopener">Repository ↗</a></div></div></article>
 
   <article class="case" data-run="probe"><div><div class="k">02 · AI security</div><h3>probe</h3></div><div class="big">+74 pt<small>generalisation gap<br>on a held-out search</small></div>
     <div class="body"><dl class="dl"><dt>Operator</dt><dd>A team about to ship a tool-using agent and asking whether its defences hold.</dd><dt>Decision</dt><dd>Is this hardened, or only hardened against the attacks we already found?</dd><dt>The call</dt><dd>Do not sign off on defences tested only against known attacks. Four layers cut attack success from 100% to 26%, then a search they had never seen went straight through the one door they do not cover.</dd></dl>
@@ -761,10 +870,12 @@ const snd = (() => {
     crawl: [1.3, o => { let at = .1, g = .25; for (let k = 0; k < 4; k++) { for (let i = 0; i < 4; i++) finger(o, at + i * .042 + rnd() * .012, g * (1 - i * .12)); at += .29 - k * .02; g += .22; } }],
     drag: [.7, o => { rub(o, 0, .62, { from: 380, to: 620, q: 2.2, grain: 1, rate: 46, rise: .25 }); rub(o, 0, .62, { from: 2300, to: 2900, q: 1.5, grain: 1, rate: 60, rise: .3, g: .35 }); }],
     seen: [1.5, 22050, o => { const n = o.length; for (const [f, a] of [[622, .2], [659, .2], [1318, .15], [1397, .15], [1976, .07], [2093, .06]]) for (let i = 0; i < n; i++) { const s = i / SR; o[i] += Math.sin(TAU * f * s + 3.4 * Math.sin(TAU * 6.3 * s) * Math.min(1, s * 3)) * a * Math.min(1, s / .012) * Math.exp(-s * 3.4) * Math.min(1, (n - i) / 3000); } rub(o, 0, .3, { from: 1900, to: 700, q: .8, g: .3, rise: .06 }); }],
-    scurry: [.5, o => { let at = 0; for (let i = 0; i < 11; i++) { finger(o, at, .9 - i * .07); at += .028 + rnd() * .018; } }]
+    scurry: [.5, o => { let at = 0; for (let i = 0; i < 11; i++) { finger(o, at, .9 - i * .07); at += .028 + rnd() * .018; } }],
+    /* the decision */
+    stamp: [.5, o => { wood(o, 0, 1, .8); ring(o, 0, [[74, .07, .9]]); snap(o, 0, 1250, .8); rub(o, .2, .13, { from: 700, to: 2300, q: 1.1, grain: .5, g: .22, rise: .7 }); }]
   };
   /* how loud each one is on the desk, 1 being the loudest thing on the page, and how much of the room comes back with it */
-  const LEVEL = { chain: [.13, .2], pull: [.5, .2], spark: [.2, .2], glow: [.34, .4], flip: [.4, .15], lift: [.16, .15], set: [.26, .2], slide: [.2, .15], back: [.26, .2], page: [.18, .15], thud: [.42, .2], key: [.24, .1], buzz: [.15, .05], iron: [.42, .35], card: [.24, .12], turn: [.3, .12], chip: [.28, .2], stack: [.34, .25], rake: [.3, .25], sputter: [.28, .3], dies: [.42, .5], dark: [.38, .3], crawl: [.34, .8], drag: [.4, .7], seen: [.3, .9], scurry: [.3, .8] };
+  const LEVEL = { chain: [.13, .2], pull: [.5, .2], spark: [.2, .2], glow: [.34, .4], flip: [.4, .15], lift: [.16, .15], set: [.26, .2], slide: [.2, .15], back: [.26, .2], page: [.18, .15], thud: [.42, .2], key: [.24, .1], buzz: [.15, .05], iron: [.42, .35], card: [.24, .12], turn: [.3, .12], chip: [.28, .2], stack: [.34, .25], rake: [.3, .25], sputter: [.28, .3], dies: [.42, .5], dark: [.38, .3], crawl: [.34, .8], drag: [.4, .7], seen: [.3, .9], scurry: [.3, .8], stamp: [.55, .25] };
 
   const raw = {}, lately = {}; let bufs = {}, ctx = null, out, air, on = true;
   try { on = localStorage.getItem('sound') !== 'off'; } catch {}
@@ -797,7 +908,7 @@ const snd = (() => {
   document.addEventListener('visibilitychange', () => document.hidden ? rest() : wake());
   addEventListener('pagehide', rest); addEventListener('pageshow', e => { if (e.persisted) wake(); });
   /* made ahead of time in quiet moments: the lamp's first, the rest once the desk is lit. The long dark one is made in the dark */
-  addEventListener('load', () => { const q = Object.keys(MADE).filter(n => n !== 'dark'), idle = window.requestIdleCallback || (f => setTimeout(f, 60)); (function next() { if (!q.length) return; if (!on || (q.length < 21 && root.classList.contains('unlit'))) return setTimeout(next, 600); idle(() => { sample(q.shift()); setTimeout(next, 30); }); })(); });
+  addEventListener('load', () => { const q = Object.keys(MADE).filter(n => n !== 'dark'), idle = window.requestIdleCallback || (f => setTimeout(f, 60)); (function next() { if (!q.length) return; if (!on || (q.length < 22 && root.classList.contains('unlit'))) return setTimeout(next, 600); idle(() => { sample(q.shift()); setTimeout(next, 30); }); })(); });
 
   /* play one. from: the thing it comes from, so it is heard from that side of the desk */
   const LATE = { chain: 600, glow: 1500, dark: 2500 };            // a long sound can come in late; a short one that has missed its moment is dropped
@@ -1002,7 +1113,7 @@ addEventListener('keydown', e => {
   document.fonts?.ready.then(() => requestAnimationFrame(draw)) ?? requestAnimationFrame(draw);
 })();
 
-/* ══ THREE MOMENTS ═══════════════════════════════════════════ */
+/* ══ FOUR MOMENTS ════════════════════════════════════════════ */
 root.dataset.ready = 1;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const black = $('#black'), behind = $$('.wrap,.switch');
@@ -1129,7 +1240,7 @@ const shut = () => { black.classList.remove('hole'); black.style.opacity = 1; };
   const tickets = $('#tickets'), stubs = $$('svg > g', tickets), us = $('#us'), reach = $('#reach'), note = $('#moved');
   /* where each thing goes, in stage units: [desk x, y, turn, portrait x, y] */
   const tag = $('.obj[data-open="about"][style*="--x:1326"]'), cal = $('.obj[data-hit="run"]');
-  const haunts = [{ o: tag, name: 'name tag', to: [736, 333, -17, 50, 2436] }, { o: cal, name: 'calendar', to: [1140, 652, -9, 60, 222] }];
+  const haunts = [{ o: tag, name: 'name tag', to: [736, 333, -17, 50, 2626] }, { o: cal, name: 'calendar', to: [1140, 652, -9, 60, 222] }];
   haunts.forEach(h => { h.r = h.o.style.getPropertyValue('--r'); });
   let turn = 0, busy = false, seen = false, timer;
   const px = (h, k) => {                                          // k: 0 home, 1 away, .5 on the way
@@ -1309,7 +1420,124 @@ const called = ([c, a, b]) => [`${WORD[a]} high`, `a pair of ${many(a)}`, `two p
   addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
 })();
 
-/* ── 4. the projects, running on the laptop. Real data from each repo, in projects.json ── */
+/* triage: the queue as dots, left to right by how sure the agent said it was, and what a line through it would do */
+function queue(D) {
+  /* the eval judged 250 of each kind and weighted them back to the real queue. Each dot is one 500th of that queue */
+  const whole = (D.wn + D.wh) * 250, quota = [D.wn * 500 / whole, D.wh * 500 / whole], sum = [0, 0], seq = [];
+  for (const [t, ok, bad] of D.rows) [ok, bad].forEach((n, b) => { const was = Math.round(sum[b]); sum[b] += n * quota[b]; for (let i = Math.round(sum[b]) - was; i--;) seq.push({ t, b, k: (seq.length * 7919 % 97) / 97, on: 0 }); });
+  seq.sort((a, b) => a.t - b.t || a.k - b.k); seq.forEach((s, i) => s.at = .3 * s.t + .7 * i / seq.length);
+  const stops = [[-.02, 0]]; seq.forEach((s, i) => { if (i && s.t !== seq[i - 1].t) stops.push([(s.at + seq[i - 1].at) / 2, s.t]); });
+  const tally = at => { let a = 0, b = 0; for (const [t, ok, bad] of D.rows) if (t >= at - 1e-9) { a += ok; b += bad; } const n = a * D.wn + b * D.wh; return { wrong: b * D.wh / n, share: n / (250 * D.wn + 250 * D.wh) }; };
+  return { seq, stops, tally };
+}
+let projectData = null; const projects = () => projectData ||= fetch('projects.json').then(r => { if (!r.ok) throw 0; return r.json(); }).catch(e => { projectData = null; throw e; });
+
+/* ── 4. your call: triage, before I tell you what I decided ── */
+(() => {
+  const call = $('#call'), slip = $('#slip'), folder = $('.folder', call), el = id => $('#c-' + id), cv = el('line'), c = cv.getContext('2d');
+  const INK = '28,25,21', RED = '196,55,43', PAPER = '#efe6d2', cap = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  let run = 0, on = false, q = null, stop, f, lo, hi, dots = [], size = '', touched, measured = 0, shown = 0, raf = 0, last = 0, held = false, tick = 0, wave = 0;
+  const live = id => id === run, nap = ms => sleep(RM ? 0 : ms), pos = (v, w) => w * .03 + v * w * .94;
+  const near = v => q.stops.reduce((m, s) => Math.abs(s[0] - v) < Math.abs(m[0] - v) ? s : m), pct = n => (n * 100).toFixed(1) + '%';
+
+  function lay(w, h) {                                            // every dot falls as close to the middle as the ones before it allow
+    size = w + 'x' + h; const d = Math.sqrt(w * h * (w < 380 ? .00112 : .00098)); dots = [];
+    for (const s of q.seq) {
+      const x = pos(s.at, w), by = dots.filter(o => Math.abs(o.x - x) < d); let y = 0, k = 0;
+      while (by.some(o => (o.x - x) ** 2 + (o.y - y) ** 2 < d * d * .9)) { k++; y = (k % 2 ? 1 : -1) * Math.ceil(k / 2) * d * .25; }
+      dots.push(Object.assign(s, { x, y }));
+    }
+    dots.r = d / 2.4;
+  }
+  function draw(now) {
+    raf = on ? requestAnimationFrame(draw) : 0; const w = cv.clientWidth, h = cv.clientHeight, d = Math.min(2, devicePixelRatio || 1); if (!q || !w || !h) return;
+    if (cv.width !== Math.round(w * d) || cv.height !== Math.round(h * d)) { cv.width = Math.round(w * d); cv.height = Math.round(h * d); } c.setTransform(d, 0, 0, d, 0, 0);
+    if (size !== w + 'x' + h) lay(w, h); const dt = last ? cap(now - last, 0, 50) : 16; last = now;
+    if (!touched && !RM) { stop = near(.64 + Math.sin(now / 1500) * .15); tell(); }
+    f = RM ? stop[0] : f + (stop[0] - f) * cap(dt / 70); if (measured) wave = RM ? 1 : cap(wave + dt / 900);
+    const x = pos(f, w), mid = h / 2;
+    c.clearRect(0, 0, w, h); c.fillStyle = `rgba(${INK},.055)`; c.fillRect(x, 0, w - x, h);
+    for (const s of dots) {
+      s.on += ((s.t >= stop[1] - 1e-9 ? 1 : 0) - s.on) * (RM ? 1 : cap(dt / 110)); const red = s.b && measured && s.at < wave * 1.1 + .02, r = dots.r * (.86 + .16 * s.on + (red ? .12 : 0));
+      c.beginPath(); c.arc(s.x, mid + s.y, r, 0, 6.2832); c.fillStyle = `rgba(${red ? RED : INK},${.16 + (red ? .14 : 0) + s.on * (red ? .7 : .66)})`; c.fill();
+    }
+    c.fillStyle = `rgb(${INK})`; c.fillRect(x - 1, 0, 2, h); c.beginPath(); c.roundRect(x - 10, mid - 21, 20, 42, 10); c.fill();
+    c.strokeStyle = PAPER; c.lineWidth = 1.8; c.lineCap = 'round'; c.lineJoin = 'round'; c.beginPath(); c.moveTo(x - 3, mid - 4.5); c.lineTo(x - 6.5, mid); c.lineTo(x - 3, mid + 4.5); c.moveTo(x + 3, mid - 4.5); c.lineTo(x + 6.5, mid); c.lineTo(x + 3, mid + 4.5); c.stroke();
+    if (measured) { const v = q.tally(stop[1]).wrong; shown = RM || Math.abs(v - shown) < .0004 ? v : shown + (v - shown) * cap(dt / 130); el('wrong').textContent = pct(shown); el('fill').style.setProperty('--v', cap(shown, 0, .3).toFixed(4)); }
+  }
+  const best = () => stop[1] === .85;
+  function tell() {
+    const n = q.tally(stop[1]), s = Math.round(n.share * 100) + '%'; if (el('share').textContent !== s) el('share').textContent = s;
+    cv.setAttribute('aria-valuenow', Math.round(n.share * 100)); cv.setAttribute('aria-valuetext', `${s} closed without a person` + (measured ? `, ${pct(n.wrong)} closed wrongly` : ''));
+    if (measured && !call.classList.contains('called')) { const t = best() ? 'That is as low as it goes. Your call.' : hi - lo > .5 ? 'The lowest it gets is 12.6%. Your call.' : 'The red ones got relief, so they needed a person. Drag the line and try to get under 10%. Then make your call.'; if (el('say').textContent !== t) el('say').textContent = t; }
+  }
+  function set(v) {
+    const was = stop; stop = near(cap(v)); touched = true; if (measured) { lo = Math.min(lo, stop[0]); hi = Math.max(hi, stop[0]); }
+    if (was !== stop && performance.now() - tick > 60) { tick = performance.now(); snd('key', cv, { soft: .35 }); } tell();
+  }
+  const at = e => { const r = cv.getBoundingClientRect(); return ((e.clientX - r.left) / r.width - .03) / .94; };
+  cv.addEventListener('pointerdown', e => { if (!q || call.classList.contains('called')) return; held = true; cv.setPointerCapture(e.pointerId); set(at(e)); });
+  cv.addEventListener('pointermove', e => { if (held) set(at(e)); });
+  ['pointerup', 'pointercancel'].forEach(n => cv.addEventListener(n, () => { held = false; }));
+  cv.addEventListener('keydown', e => {
+    const k = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key]; if (!k || !q || call.classList.contains('called')) return; e.preventDefault();
+    set(q.stops[cap(q.stops.indexOf(stop) + k, 0, q.stops.length - 1)][0]);
+  });
+
+  el('go').addEventListener('click', () => {
+    if (!q || measured) return; measured = 1; touched = true; wave = shown = 0; lo = hi = stop[0]; call.classList.add('measured'); snd('rake', cv, { soft: .7 }); snd('slide', el('rack'), { wait: .5 }); tell();
+    cv.focus({ preventScroll: true });
+  });
+
+  /* one stamp comes down: up off the rack, over the box, and onto the paper */
+  async function press(id, from, box, yes, tilt) {
+    const mark = document.createElement('div'); mark.className = 'mark' + (yes ? ' yes' : ''); mark.textContent = yes ? 'Ship it' : "Don't ship"; mark.style.setProperty('--t', tilt + 'deg');
+    const b = box.getBoundingClientRect(), w = 138, h = w * 128 / 150;
+    const put = () => { box.append(mark); snd('stamp', box); if (!RM) box.closest('.pg').animate([{ transform: 'none' }, { transform: 'translateY(4px) rotate(.25deg)' }, { transform: 'none' }], { duration: 190, easing: 'ease-out' }); };
+    if (RM) return put();
+    const s = from.cloneNode(true); s.className = 'rs fly'; s.removeAttribute('data-call'); s.tabIndex = -1; s.setAttribute('aria-hidden', 'true'); const x = b.left + b.width / 2 - w / 2, y = b.top + b.height / 2 - h + 14;
+    Object.assign(s.style, { left: x + 'px', top: y + 'px', width: w + 'px' }); const r = from.getBoundingClientRect(), off = from.dataset.call && r.width ? [r.left - x, r.top - y] : [120, -innerHeight * .7]; call.append(s); from.style.visibility = 'hidden';
+    const go = (k, ms, ease) => s.animate(k, { duration: ms, easing: ease, fill: 'forwards' }).finished.catch(() => {});
+    snd('lift', box); await go([{ transform: `translate(${off[0]}px,${off[1]}px)` }, { transform: `translate(0,-74px) rotate(${tilt}deg) scale(1.12)` }], 420, 'cubic-bezier(.3,0,.2,1)');
+    if (live(id)) await go([{ transform: `translate(0,-74px) rotate(${tilt}deg) scale(1.12)` }, { transform: `rotate(${tilt}deg)` }], 95, 'cubic-bezier(.7,0,1,1)');
+    if (live(id)) { put(); await sleep(170); await go([{ transform: `rotate(${tilt}deg)`, opacity: 1 }, { transform: `translate(26px,-120px) rotate(${tilt + 10}deg)`, opacity: 0 }], 330, 'cubic-bezier(.3,0,.6,1)'); }
+    s.remove();
+  }
+  async function decide(yes, from) {
+    if (call.classList.contains('called')) return; const id = run, found = best(); call.classList.add('called'); el('say').textContent = ''; folder.tabIndex = -1; folder.focus({ preventScroll: true });
+    el('you').scrollIntoView({ block: 'nearest', behavior: RM ? 'auto' : 'smooth' }); await nap(tall() ? 260 : 0);
+    await press(id, from, el('you'), yes, -5); if (!live(id)) return; await nap(620); if (!live(id)) return;
+    await press(id, $('.rs.no', call), el('me'), false, 4); if (!live(id)) return;
+    const w = el('why'), p = t => Object.assign(document.createElement('p'), { textContent: t }), h = Object.assign(document.createElement('h4'), { textContent: yes ? "I'd have talked you out of it." : "I didn't ship it either." }), links = Object.assign(document.createElement('div'), { className: 'links' });
+    const link = (t, f) => { const b = document.createElement('button'); b.textContent = t; b.addEventListener('click', f); return b; };
+    links.append(link('Read the case', () => { close(true); openFile('work', slip); setTimeout(() => $('[data-run="triage"]').scrollIntoView({ block: 'start', behavior: RM ? 'auto' : 'smooth' }), 640); }), link(yes ? 'Argue with me' : 'Say hi', () => { close(true); openFile('contact', slip); }));
+    w.replaceChildren(h, p(`${found ? 'You found the best line there is, and it' : 'The best line there is'} still gets 12.6% wrong. That is one in eight closed complaints that should have reached a person.`), p('So I shipped the line you just dragged, not the agent. A support lead sees what each setting costs before signing off on one.'), links);
+    w.classList.add('on'); folder.focus({ preventScroll: true });
+    const t = $('#slip-you'); $('text', t).textContent = yes ? 'SHIP IT' : "DON'T SHIP"; $('text', t).setAttribute('fill', yes ? '#2c7a5e' : '#c4372b'); t.classList.add('on'); $('#slip-me').classList.add('on');
+    if (tall()) { await nap(80); w.scrollIntoView({ block: 'center', behavior: RM ? 'auto' : 'smooth' }); }
+  }
+  $$('.rs', call).forEach(b => b.addEventListener('click', () => decide(b.dataset.call === 'yes', b)));
+
+  function close(quiet) {
+    if (call.inert) return; run++; on = false; call.classList.remove('on'); call.inert = true; hush(false); $$('.fly', call).forEach(s => s.remove()); if (!quiet) { snd('back', slip); slip.focus({ preventScroll: true }); }
+  }
+  async function open() {
+    const id = ++run, r = slip.getBoundingClientRect(); folder.style.setProperty('--fx', r.left + r.width / 2 - innerWidth / 2 + 'px'); folder.style.setProperty('--fy', cap(r.top + r.height / 2 - innerHeight / 2, -innerHeight, innerHeight) + 'px');
+    call.classList.remove('measured', 'called'); el('why').classList.remove('on'); el('why').replaceChildren(); $$('.mark', call).forEach(m => m.remove()); $$('.rs', call).forEach(b => { b.style.visibility = ''; }); el('say').textContent = '';
+    measured = 0; touched = false; held = false; last = 0; call.scrollTop = 0; el('fill').style.setProperty('--v', 0); void folder.offsetWidth;
+    call.inert = false; call.classList.add('on'); hush(true); snd('page', slip); if (!tall()) snd('slide', call, { wait: .32 }); el('close').focus({ preventScroll: true });
+    try { const D = (await projects()).triage; if (!live(id)) return; q ||= queue(D); } catch { if (live(id)) { close(true); openFile('work', slip); } return; }
+    stop = near(.64); f = stop[0]; for (const s of q.seq) s.on = 0; on = true; tell(); if (!raf) raf = requestAnimationFrame(draw);
+  }
+  act.slip = () => { open(); return true; };
+  slip.addEventListener('pointerenter', () => projects().catch(() => {})); slip.addEventListener('focus', () => projects().catch(() => {}));
+  $('[data-make]').addEventListener('click', () => { closeFile(); open(); });
+  el('close').addEventListener('click', () => close());
+  call.addEventListener('click', e => { if (e.target === call) close(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+})();
+
+/* ── 5. the projects, running on the laptop. Real data from each repo, in projects.json ── */
 (() => {
   const BG = '#06090a', T = '111,211,180', R = '232,86,66', Y = '241,213,107', P = '239,230,210';
   const MONO = '"JetBrains Mono",monospace', SERIF = '"Instrument Serif",Georgia,serif';
@@ -1343,11 +1571,7 @@ const called = ([c, a, b]) => [`${WORD[a]} high`, `a pair of ${many(a)}`, `two p
   const make = {
     /* triage: 500 judged complaints, placed by how sure the agent said it was */
     triage(D) {
-      /* the eval judged 250 of each kind and weighted them back to the real queue. Each dot is one 500th of that queue */
-      const whole = (D.wn + D.wh) * 250, quota = [D.wn * 500 / whole, D.wh * 500 / whole], sum = [0, 0], seq = [];
-      for (const [t, ok, bad] of D.rows) [ok, bad].forEach((n, b) => { const was = Math.round(sum[b]); sum[b] += n * quota[b]; for (let i = Math.round(sum[b]) - was; i--;) seq.push({ t, b, k: (seq.length * 7919 % 97) / 97, on: 0 }); });
-      seq.sort((a, b) => a.t - b.t || a.k - b.k); seq.forEach((s, i) => s.at = .3 * s.t + .7 * i / seq.length);
-      const stops = [[-.02, 0]]; seq.forEach((s, i) => { if (i && s.t !== seq[i - 1].t) stops.push([(s.at + seq[i - 1].at) / 2, s.t]); });
+      const { seq, stops, tally: count } = queue(D);
       const snap = f => stops.reduce((m, q) => Math.abs(q[0] - f) < Math.abs(m[0] - f) ? q : m), pos = (f, w) => w * .05 + f * w * .92;
       let stop = snap(.64), f = stop[0], dots = [], size = '', lo = f, hi = f, touched = false;
       function lay(w, h) {
@@ -1359,7 +1583,7 @@ const called = ([c, a, b]) => [`${WORD[a]} high`, `a pair of ${many(a)}`, `two p
         }
         dots.r = r; dots.mid = h * .57; dots.tall = Math.max(...dots.map(q => Math.abs(q.y))) + r * 4;
       }
-      const tally = () => { let a = 0, b = 0; for (const [t, ok, bad] of D.rows) if (t >= stop[1] - 1e-9) { a += ok; b += bad; } const n = a * D.wn + b * D.wh; return { wrong: b * D.wh / n, share: n / (250 * D.wn + 250 * D.wh) }; };
+      const tally = () => count(stop[1]);
       const set = v => { stop = snap(v); touched = true; lo = Math.min(lo, stop[0]); hi = Math.max(hi, stop[0]); };
       return {
         label: 'triage: the complaint queue in a row, from the one the agent was least sure of to the one it was surest of. Arrow keys move the line that decides which are closed without a person. Red ones were closed wrongly. No setting gets wrong closures under 10%; the lowest is 12.6%.',
@@ -1660,7 +1884,7 @@ const called = ([c, a, b]) => [`${WORD[a]} high`, `a pair of ${many(a)}`, `two p
   }
 
   let data = null, asked = null;
-  const load = () => asked ||= fetch('projects.json').then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => data = d).catch(() => { asked = null; });
+  const load = () => asked ||= projects().then(d => data = d).catch(() => { asked = null; });
   const laptop = $('#laptop'), work = $('#f-work'), cases = $$('[data-run]', work);
   laptop.addEventListener('pointerenter', load); laptop.addEventListener('focus', load);
 
