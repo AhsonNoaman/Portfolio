@@ -300,7 +300,7 @@ html.haunted .reach{display:block}
 .inked{opacity:0}.inked.on{opacity:1}
 .call{position:fixed;inset:0;z-index:22;display:grid;place-items:center;padding:14px;overflow:hidden auto;overscroll-behavior:contain;color:var(--ink);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;
   background:radial-gradient(ellipse 62vw 70vh at 50% 46%,rgba(74,46,24,.5) 0,rgba(12,7,4,.86) 70%,rgba(5,3,2,.93) 100%)}
-.call.on{opacity:1;visibility:visible}
+.call.on{opacity:1;visibility:visible;transition:opacity .3s}
 .folder{--gap:clamp(10px,1.9vh,20px);position:relative;width:min(1060px,100%);display:grid;grid-template-columns:1fr 1fr;perspective:2400px;
   transform:translate(var(--fx,0),var(--fy,0)) scale(.22) rotate(-3deg);transition:transform .5s cubic-bezier(.2,.85,.2,1)}
 .call.on .folder{transform:none}
@@ -311,7 +311,7 @@ html.haunted .reach{display:block}
 .call.on .leaf{transform:none}
 .leaf>*{-webkit-backface-visibility:hidden;backface-visibility:hidden}
 .cover{position:absolute;inset:-9px;transform:rotateY(180deg);background:#c3a165;box-shadow:inset 0 0 0 1px #a5834a;display:grid;place-items:center}
-.cover i{font:400 60px/1 var(--serif);color:#3a2816}
+.cover i{font:400 60px/1 var(--serif);color:#3a2816;text-align:center}.cover small{display:block;font:400 27px/1 var(--hand);margin-top:12px}
 .call h2{font:400 clamp(38px,6.6vh,58px)/.95 var(--serif);letter-spacing:-.02em}.call h2 em{color:var(--red)}
 .call h3{font:400 clamp(25px,3.5vh,30px)/1 var(--hand);color:var(--red-deep);margin-top:var(--gap)}
 .pg.two h3{margin:4px 0 0;padding-right:120px}
@@ -333,7 +333,7 @@ html.haunted .reach{display:block}
 .gauge i{position:absolute;inset:0 auto 0 0;width:calc(var(--v,0)*100%/.3);background:var(--red);border-radius:2px}
 .gauge s{position:absolute;left:33.33%;top:-5px;bottom:-5px;width:2px;margin-left:-1px;background:var(--ink)}
 .gauge span{position:absolute;left:33.33%;top:18px;margin-left:-1px;font:500 11px/1 var(--mono);color:var(--ink);white-space:nowrap}
-#c-say{min-height:3em}
+#c-say{min-height:3em}.called #c-say{display:none}
 .zone{position:relative;flex:1;display:grid;min-height:134px;margin-top:4px}.zone>*{grid-area:1/1}
 .rack{display:flex;justify-content:center;align-items:end;gap:clamp(14px,2.4vw,34px);opacity:0;transform:translateY(16px);visibility:hidden;transition:opacity .35s,transform .45s cubic-bezier(.2,.9,.25,1.2),visibility .35s}
 .measured .rack{opacity:1;transform:none;visibility:visible}
@@ -488,7 +488,7 @@ html.haunted .reach{display:block}
   </button>
 
   <!-- the decision slip: make one of my calls -->
-  <button class="obj" id="slip" style="--x:884;--y:502;--w:226;--r:-2deg;--mx:150;--my:1030;--mw:330">
+  <button class="obj" id="slip" style="--x:916;--y:500;--w:214;--r:-2deg;--mx:150;--my:1030;--mw:330">
     <svg viewBox="0 0 226 100" aria-hidden="true">
       <path d="M0 2L226 0V98L0 100Z" fill="#efe6d2"/><path d="M0 2L226 0V7L0 9Z" fill="#c4372b"/>
       <text x="13" y="54" font-family="Instrument Serif,serif" font-size="41" fill="#1c1915">Ship it?</text>
@@ -683,7 +683,7 @@ html.haunted .reach{display:block}
       <p>That person is a support lead, so they get one line to drag. Everything right of it closes with nobody looking.</p>
       <canvas id="c-line" tabindex="0" role="slider" aria-label="The line. Complaints right of it are closed without a person" aria-valuemin="0" aria-valuemax="100"></canvas>
       <div class="ends" aria-hidden="true"><span>agent least sure</span><span>most sure</span></div>
-    </div><div class="cover" aria-hidden="true"><i>Ship it?</i></div></div>
+    </div><div class="cover" aria-hidden="true"><i>Ship it?<small>Ahson Noaman</small></i></div></div>
     <div class="pg two">
       <button class="shut" id="c-close">put it back ✕</button>
       <h3>then measure if it helped.</h3>
@@ -1436,7 +1436,7 @@ let projectData = null; const projects = () => projectData ||= fetch('projects.j
 (() => {
   const call = $('#call'), slip = $('#slip'), folder = $('.folder', call), el = id => $('#c-' + id), cv = el('line'), c = cv.getContext('2d');
   const INK = '28,25,21', RED = '196,55,43', PAPER = '#efe6d2', cap = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-  let run = 0, on = false, q = null, stop, f, lo, hi, dots = [], size = '', touched, measured = 0, shown = 0, raf = 0, last = 0, held = false, tick = 0, wave = 0;
+  let run = 0, on = false, q = null, stop, f, lo, hi, moved = false, dots = [], size = '', touched, measured = 0, shown = 0, raf = 0, last = 0, held = false, tick = 0, wave = 0;
   const live = id => id === run, nap = ms => sleep(RM ? 0 : ms), pos = (v, w) => w * .03 + v * w * .94;
   const near = v => q.stops.reduce((m, s) => Math.abs(s[0] - v) < Math.abs(m[0] - v) ? s : m), pct = n => (n * 100).toFixed(1) + '%';
 
@@ -1465,14 +1465,14 @@ let projectData = null; const projects = () => projectData ||= fetch('projects.j
     c.strokeStyle = PAPER; c.lineWidth = 1.8; c.lineCap = 'round'; c.lineJoin = 'round'; c.beginPath(); c.moveTo(x - 3, mid - 4.5); c.lineTo(x - 6.5, mid); c.lineTo(x - 3, mid + 4.5); c.moveTo(x + 3, mid - 4.5); c.lineTo(x + 6.5, mid); c.lineTo(x + 3, mid + 4.5); c.stroke();
     if (measured) { const v = q.tally(stop[1]).wrong; shown = RM || Math.abs(v - shown) < .0004 ? v : shown + (v - shown) * cap(dt / 130); el('wrong').textContent = pct(shown); el('fill').style.setProperty('--v', cap(shown, 0, .3).toFixed(4)); }
   }
-  const best = () => stop[1] === .85;
+  const best = () => moved && stop[1] === .85;
   function tell() {
     const n = q.tally(stop[1]), s = Math.round(n.share * 100) + '%'; if (el('share').textContent !== s) el('share').textContent = s;
     cv.setAttribute('aria-valuenow', Math.round(n.share * 100)); cv.setAttribute('aria-valuetext', `${s} closed without a person` + (measured ? `, ${pct(n.wrong)} closed wrongly` : ''));
     if (measured && !call.classList.contains('called')) { const t = best() ? 'That is as low as it goes. Your call.' : hi - lo > .5 ? 'The lowest it gets is 12.6%. Your call.' : 'The red ones got relief, so they needed a person. Drag the line and try to get under 10%. Then make your call.'; if (el('say').textContent !== t) el('say').textContent = t; }
   }
   function set(v) {
-    const was = stop; stop = near(cap(v)); touched = true; if (measured) { lo = Math.min(lo, stop[0]); hi = Math.max(hi, stop[0]); }
+    const was = stop; stop = near(cap(v)); touched = moved = true; if (measured) { lo = Math.min(lo, stop[0]); hi = Math.max(hi, stop[0]); }
     if (was !== stop && performance.now() - tick > 60) { tick = performance.now(); snd('key', cv, { soft: .35 }); } tell();
   }
   const at = e => { const r = cv.getBoundingClientRect(); return ((e.clientX - r.left) / r.width - .03) / .94; };
@@ -1485,7 +1485,7 @@ let projectData = null; const projects = () => projectData ||= fetch('projects.j
   });
 
   el('go').addEventListener('click', () => {
-    if (!q || measured) return; measured = 1; touched = true; wave = shown = 0; lo = hi = stop[0]; call.classList.add('measured'); snd('rake', cv, { soft: .7 }); snd('slide', el('rack'), { wait: .5 }); tell();
+    if (!q || measured) return; if (!moved) stop = near(.64); measured = 1; touched = true; wave = shown = 0; lo = hi = stop[0]; call.classList.add('measured'); snd('rake', cv, { soft: .7 }); snd('slide', el('rack'), { wait: .5 }); tell();
     cv.focus({ preventScroll: true });
   });
 
@@ -1511,7 +1511,7 @@ let projectData = null; const projects = () => projectData ||= fetch('projects.j
     const w = el('why'), p = t => Object.assign(document.createElement('p'), { textContent: t }), h = Object.assign(document.createElement('h4'), { textContent: yes ? "I'd have talked you out of it." : "I didn't ship it either." }), links = Object.assign(document.createElement('div'), { className: 'links' });
     const link = (t, f) => { const b = document.createElement('button'); b.textContent = t; b.addEventListener('click', f); return b; };
     links.append(link('Read the case', () => { close(true); openFile('work', slip); setTimeout(() => $('[data-run="triage"]').scrollIntoView({ block: 'start', behavior: RM ? 'auto' : 'smooth' }), 640); }), link(yes ? 'Argue with me' : 'Say hi', () => { close(true); openFile('contact', slip); }));
-    w.replaceChildren(h, p(`${found ? 'You found the best line there is, and it' : 'The best line there is'} still gets 12.6% wrong. That is one in eight closed complaints that should have reached a person.`), p('So I shipped the line you just dragged, not the agent. A support lead sees what each setting costs before signing off on one.'), links);
+    w.replaceChildren(h, p(`${found ? 'You found the best line there is, and it' : 'The best line there is'} still gets 12.6% wrong. That is one in eight that should have reached a person.`), p(`So I shipped the line${moved ? ' you just dragged' : ''}, not the agent. A support lead sees what each setting costs before signing off on one.`), links);
     w.classList.add('on'); folder.focus({ preventScroll: true });
     const t = $('#slip-you'); $('text', t).textContent = yes ? 'SHIP IT' : "DON'T SHIP"; $('text', t).setAttribute('fill', yes ? '#2c7a5e' : '#c4372b'); t.classList.add('on'); $('#slip-me').classList.add('on');
     if (tall()) { await nap(80); w.scrollIntoView({ block: 'center', behavior: RM ? 'auto' : 'smooth' }); }
@@ -1524,7 +1524,7 @@ let projectData = null; const projects = () => projectData ||= fetch('projects.j
   async function open() {
     const id = ++run, r = slip.getBoundingClientRect(); folder.style.setProperty('--fx', r.left + r.width / 2 - innerWidth / 2 + 'px'); folder.style.setProperty('--fy', cap(r.top + r.height / 2 - innerHeight / 2, -innerHeight, innerHeight) + 'px');
     call.classList.remove('measured', 'called'); el('why').classList.remove('on'); el('why').replaceChildren(); $$('.mark', call).forEach(m => m.remove()); $$('.rs', call).forEach(b => { b.style.visibility = ''; }); el('say').textContent = '';
-    measured = 0; touched = false; held = false; last = 0; call.scrollTop = 0; el('fill').style.setProperty('--v', 0); void folder.offsetWidth;
+    measured = 0; touched = moved = false; held = false; last = 0; call.scrollTop = 0; el('fill').style.setProperty('--v', 0); void folder.offsetWidth;
     call.inert = false; call.classList.add('on'); hush(true); snd('page', slip); if (!tall()) snd('slide', call, { wait: .32 }); el('close').focus({ preventScroll: true });
     try { const D = (await projects()).triage; if (!live(id)) return; q ||= queue(D); } catch { if (live(id)) { close(true); openFile('work', slip); } return; }
     stop = near(.64); f = stop[0]; for (const s of q.seq) s.on = 0; on = true; tell(); if (!raf) raf = requestAnimationFrame(draw);
